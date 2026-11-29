@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="description" content="Free biomedical engineering education. Explore the science inside medical devices through explanations, interactive laboratories, and engineering concepts."/><meta name="theme-color" content="#0B2A5B"/><meta property="og:title" content="Inside MedTech | How medical devices work"/><meta property="og:description" content="Free biomedical engineering education. Explore the science inside medical devices through explanations, interactive laboratories, and engineering concepts."/><meta property="og:type" content="website"/><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/><title>Inside MedTech | How medical devices work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/site.css"/>
+<style>
+
+h1{font-size:clamp(2.8rem,4.9vw,4.5rem);line-height:1.03;letter-spacing:-.03em}h2{font-size:clamp(2rem,3.6vw,3rem)}h3{font-size:1.4rem}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:0 2rem}
+.hero{padding-top:clamp(3rem,6vw,5.5rem);padding-bottom:clamp(3rem,6vw,5rem);align-items:center}.hero .t{grid-column:1/7}.hero .f{grid-column:7/13}
+.lede{font-size:1.3rem;line-height:1.55;color:var(--mute);max-width:30em;margin-top:1.5rem}.actions{display:flex;gap:2rem;align-items:center;margin-top:2.2rem;flex-wrap:wrap}.tl{color:var(--atl);font-weight:500;text-underline-offset:.3em}
+.fig{margin:0}.fb{border:1px solid var(--rule);padding:1.2rem 1.2rem 1rem}.ft{display:flex;justify-content:space-between;font:500 .875rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:.7rem;margin-bottom:1rem}
+.fig svg{display:block;width:100%;height:auto}figcaption{font:400 .9375rem/1.55 var(--sans);color:var(--mute);margin-top:.9rem;max-width:46em}
+.n text{font:400 17px var(--mono);fill:var(--ink)}.n .l{stroke:var(--steel);stroke-width:1.3;fill:none}
+.trace{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s cubic-bezier(.5,0,.3,1) .9s forwards}.hs{opacity:0;animation:show .8s ease .1s forwards}.hs.nf{opacity:1;animation:none}.fade{opacity:0;animation:show .9s ease 3.3s forwards}
+.hs text{font:500 15px var(--sans);fill:#0B2A5B}.hs .sub{font:400 13px var(--mono);fill:#4A5F7A}.hs.sm text{font-size:14px}.hs .lr{fill:#B5301F}.hs .lb{fill:#1C55B0}
+.hs .ld{stroke:#5C7A9A;stroke-width:1.3;fill:none}
+.hs .beat{transform-box:fill-box;transform-origin:center;animation:beat 1.1s ease-in-out infinite}.hs .flow{animation:flow 1.6s linear infinite}.hs .ph{stroke-dasharray:5 11;animation:ph 1.3s linear infinite}.hs .dim{animation:dim 1.1s ease-in-out infinite}
+@keyframes beat{0%,55%,100%{transform:scaleY(1)}16%{transform:scaleY(1.34)}34%{transform:scaleY(1.04)}42%{transform:scaleY(1.14)}}@keyframes flow{to{transform:translateX(-36px)}}@keyframes ph{to{stroke-dashoffset:-32}}@keyframes dim{0%,55%,100%{opacity:1}16%{opacity:.62}34%{opacity:.95}42%{opacity:.8}}
+.strip{margin-top:.8rem;border-top:1px solid var(--rule);padding-top:.7rem}.sh{display:flex;justify-content:space-between;font:500 .8125rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:.3rem}
+.sg text{font:500 14px var(--sans);fill:#0B2A5B;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.sg .m{font:400 13px var(--mono);fill:#4A5F7A}.sg .lk{stroke:#0B2A5B;stroke-opacity:.5;stroke-width:1.2;fill:none}
+.ro{font:500 .9375rem/1.5 var(--mono);color:var(--ink);margin-top:.8rem;min-height:3em;border-top:1px solid var(--rule);padding-top:.7rem}.ro i{font-style:normal;font-weight:600}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes show{to{opacity:1}}@media (prefers-reduced-motion:reduce){.trace{animation:none;stroke-dashoffset:0}.hs{animation:none;opacity:1}.fade{animation:none;opacity:1}.hs *{animation:none!important}}
+.labs{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--atl);border-bottom:1px solid var(--rule)}
+.labs a{display:flex;flex-direction:column;gap:.55rem;padding:1.1rem 1.1rem 1.3rem;min-height:140px;border-left:1px solid var(--rule);text-decoration:none;color:var(--atl)}.labs a:first-child{border-left:0;padding-left:0}.labs a:hover{background:var(--tint)}
+.labs b{font:500 1.3rem/1.15 var(--serif)}.st{display:flex;align-items:center;gap:.55rem;color:var(--mute);margin-top:auto;font-size:.8125rem}.st::before{content:"";width:9px;height:9px;border:1.5px solid var(--steel)}.open .st{color:var(--cob)}.open .st::before{background:var(--cob);border-color:var(--cob)}
+.sec{padding-top:clamp(4rem,8vw,7rem)}.feat .t{grid-column:1/6}.feat .f{grid-column:6/13}.feat h2{font-size:clamp(2.8rem,5vw,4.6rem);line-height:1.02;letter-spacing:-.03em;margin:1rem 0 0}
+
+.up .t{grid-column:1/5}.up .l{grid-column:5/13}.up .t p{color:var(--mute);margin-top:1rem;max-width:22em}
+.index{list-style:none;padding:0;border-bottom:1px solid var(--rule)}.index li{display:grid;grid-template-columns:1fr 9rem 9.5rem;gap:1.5rem;align-items:center;padding:1.5rem 0;border-top:1px solid var(--rule)}.index p{color:var(--mute);font-size:1.0625rem;margin-top:.3rem;max-width:32em}.index svg{display:block;width:100%;color:var(--cob)}.wv small{display:block;font:400 .8125rem/1.3 var(--mono);color:var(--mute);margin-top:.4rem}.index li:target{background:var(--tint)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;margin-top:3rem}.steps li{position:relative;border-top:2px solid var(--atl);padding-top:1.3rem}.steps li::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;background:var(--cob)}.steps p{color:var(--mute);font-size:1.0625rem;margin-top:.4rem}
+.mis .s{grid-column:1/8}.mis .d{grid-column:9/13}.mis .s p.big{font:400 clamp(2rem,3.7vw,3.2rem)/1.15 var(--serif);color:var(--atl);letter-spacing:-.02em;margin-top:1.2rem}.mis .d p+p{margin-top:1rem}.aud{list-style:none;padding:0;margin-top:1.6rem;border-top:1px solid var(--rule)}.aud li{padding:.6rem 0;border-bottom:1px solid var(--rule);font-weight:500}
+.gl{stroke:#E3E9F1;stroke-width:1}.gm{stroke:#C9D3E0;stroke-width:1.2}.at{font:400 14px var(--mono);fill:var(--mute)}.tt{font:italic 17px var(--serif);fill:var(--mute)}.lb{font:500 15px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
+@media (max-width:900px){.g{display:block}.hero .f,.feat .f,.up .l{margin-top:2.5rem}.labs{grid-template-columns:1fr 1fr}.labs a{border-left:0;border-top:1px solid var(--rule);padding-left:0;min-height:0}.index li{grid-template-columns:1fr;gap:.6rem}.index .wv{max-width:9rem}.steps{grid-template-columns:1fr;gap:1.8rem}.steps li{border-top:0;border-left:2px solid var(--atl);padding:0 0 0 1.3rem}.steps li::before{top:0;left:-6px}.mis .d{margin-top:2rem}}
+</style></head><body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="site-header"></header><script src="assets/site.js"></script>
+<main id="main">
+<section class="wrap g hero" id="top"><div class="t"><p class="kicker">Free educational platform</p><h1 style="margin-top:1.2rem">Understand the technology behind human health.</h1>
+<p class="lede">Explore the science, engineering, and innovation behind the medical devices that shape modern healthcare.</p>
+<p class="actions"><a class="btn" href="#feature">Explore the first laboratory</a><a class="tl" href="#method">How you will learn</a></p></div>
+<figure class="fig f"><div class="fb"><div class="ft"><span>Finger-clip photoplethysmography</span></div>
+<div id="hero" class="hs"></div>
+<div class="strip"><div class="sh"><span>Signal at the photodiode</span><span>Synthetic example</span></div><div id="strip"></div></div></div>
+<figcaption>Schematic, not to scale. Light crosses the fingertip. The photodiode measures what the blood does not absorb, and each heartbeat changes it.</figcaption></figure></section>
+<nav class="wrap labs" id="labs" aria-label="Laboratory index"><a class="open" href="#feature"><b>Pulse oximeter</b><span class="st">Open</span></a><a href="#lab-ecg"><b>Electro&shy;cardiography</b><span class="st">In development</span></a><a href="#lab-emg"><b>Prosthetics</b><span class="st">In development</span></a><a href="#lab-amp"><b>Biosensors</b><span class="st">In development</span></a><a href="#lab-echo"><b>Medical imaging</b><span class="st">In development</span></a><a href="#lab-chirp"><b>Hearing technology</b><span class="st">In development</span></a></nav>
+<section class="wrap g sec feat" id="feature" aria-labelledby="feat"><div class="t"><p class="kicker">Featured laboratory</p><h2 id="feat">Inside a Pulse Oximeter</h2>
+<p class="lede">Discover how light, biological signals, and electrical engineering work together to measure blood oxygen saturation.</p>
+
+<p class="actions"><a class="btn" href="pulse-oximeter.html">Explore the module</a></p></div>
+<figure class="fig f"><div class="fb"><div class="ft"><span>Hemoglobin absorption, 600 to 1000 nm</span></div><div id="abs"></div><p class="ro" id="absr" aria-live="polite">Move across the chart, or focus it and use the arrow keys, to read values.</p></div>
+<figcaption>At 660 nm, deoxygenated hemoglobin absorbs roughly ten times more light than oxygenated. Near 940 nm the order reverses. Values are rounded approximations for illustration, not measured data.</figcaption></figure></section>
+<section class="wrap g sec up" id="explore" aria-labelledby="ex"><div class="t"><p class="kicker">Upcoming laboratories</p><h2 id="ex" style="margin-top:1rem">Explore biomedical engineering</h2><p>Five more laboratories are in development. None are open yet.</p></div><div class="l"><ol class="index" id="index"></ol></div></section>
+<section class="wrap sec" id="method" aria-labelledby="me"><p class="kicker">Learning approach</p><h2 id="me" style="margin-top:1rem;max-width:16em">Every laboratory follows the same path</h2><ol class="steps" id="chain"></ol></section>
+<section class="wrap g sec mis" id="mission" aria-labelledby="mi"><div class="s"><p class="kicker">Mission</p><h2 id="mi" class="sr">Mission</h2><p class="big">Understanding the technology behind healthcare should not depend on where you study.</p></div>
+<div class="d" style="padding-top:2.2rem"><p>Biomedical engineering sits behind every hospital visit, yet few people get to see how any of it works. We want to change that.</p><p><span data-brand>Inside MedTech</span> is free to use, with no accounts and no fees.</p><ul class="aud"><li>Independent learners</li><li>Schools and teachers</li><li>Libraries</li><li>STEM organizations</li></ul></div></section>
+</main>
+<footer class="foot" id="site-footer"></footer>
+<script src="assets/spectra.js"></script>
+<script>
+const UP=[['Electrocardiography','ecg','How electrodes, amplifiers, and filters turn the heart’s electrical activity into a trace.','ECG-like trace'],['Prosthetics and motor control','emg','Reading muscle signals to move an artificial hand.','EMG-like bursts'],['Electrochemical biosensors','amp','Why a drop of blood produces a current you can measure.','Current steps'],['Medical imaging','echo','Building an image from echoes, absorption, and resonance.','Decaying echo'],['Hearing technology','chirp','Splitting sound into frequency bands for the damaged ear.','Rising-pitch chirp']];
+const STEPS=[['Discover','Meet a real device and the problem it solves.'],['Understand','Learn the physics and biology it depends on.'],['Experiment','Change the variables in a working simulation.'],['Solve','Take on engineering design challenges.'],['Evaluate','Find where the device fails, and why.']];
+const g=(t,c,w)=>Math.exp(-(((t-c)/w)**2));
+const F={ppg:t=>{const p=t%1;return g(p,.22,.08)+.4*g(p,.55,.1)},ecg:t=>{const p=t%1;return .15*g(p,.15,.03)-.15*g(p,.27,.012)+g(p,.3,.012)-.25*g(p,.33,.015)+.3*g(p,.55,.05)},emg:t=>Math.sin(t*140)*Math.sin(t*9)**2,amp:t=>Math.exp(-(t%1)*6),echo:t=>Math.exp(-t*1.2)*Math.cos(t*50),chirp:t=>Math.sin(t*t*14)};
+function wave(k,w,h,b,d){const n=b*120,v=[],id='w'+Math.random().toString(36).slice(2,6);for(let i=0;i<=n;i++)v.push(F[k](i/120));const lo=Math.min(...v),hi=Math.max(...v),X=i=>(i/n*w).toFixed(1),Y=y=>(h-6-(y-lo)/(hi-lo||1)*(h-14)).toFixed(1),big=h>60,
+ln=v.map((y,i)=>(i?'L':'M')+X(i)+','+Y(y)).join('');let grid='';if(big){for(let i=1;i<b;i++)grid+=`<line x1="${(i/b*w).toFixed(1)}" x2="${(i/b*w).toFixed(1)}" y1="0" y2="${h}" stroke="#C9D3E0" stroke-width="1" stroke-dasharray="2 5"/>`;for(const q of [.25,.5,.75])grid+=`<line x1="0" x2="${w}" y1="${(h*q).toFixed(1)}" y2="${(h*q).toFixed(1)}" stroke="#E3E9F1" stroke-width="1"/>`}
+const frame=big?'':`<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="#fff" stroke="#C9D3E0"/><path d="M0 ${h/2}H${w}" stroke="#E7ECF3"/>${[1,2,3].map(i=>`<path d="M${w*i/4} 0V${h}" stroke="#E7ECF3" stroke-dasharray="2 4"/>`).join('')}`;
+return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">${frame}${grid}<path d="${ln}L${w},${h}L0,${h}Z" fill="currentColor" fill-opacity=".08"${d?' class="fade"':''}/><path d="${ln}" pathLength="1" ${d?'class="trace"':''} fill="none" stroke="currentColor" stroke-width="${big?2.6:2.2}" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+document.querySelectorAll('[data-wave]').forEach(e=>e.innerHTML=wave(e.dataset.wave,+e.dataset.w,+e.dataset.h,+e.dataset.beats,'draw' in e.dataset));
+document.getElementById('index').innerHTML=UP.map(([t,k,x,c],i)=>`<li id="lab-${k}"><div><h3>${t}</h3><p>${x}</p></div><span class="wv">${wave(k,160,52,3)}<small>${c}, synthetic</small></span><span class="st">In development</span></li>`).join('');
+document.getElementById('chain').innerHTML=STEPS.map(([t,d],i)=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('');
+
+function hero(first){
+ const el=document.getElementById('hero'),W=Math.max(290,Math.round(el.clientWidth||520)),sm=W<480;
+ const LM=sm?64:110,RM=12,x0=LM,x1=W-RM,Dw=x1-x0,TOP=110,BOT=318,CY=214,R=104,cx=x1-R,ir=sm?36:44,icx=x1-ir-4,icy=BOT+112,H=icy+ir+14,u='h'+Math.random().toString(36).slice(2,6);
+ const xr=x0+.40*Dw,xp=x0+.48*Dw,xi=x0+.56*Dw,jl=x0+22,jr=x0+(sm?.70:.78)*Dw;
+ const f=n=>+n.toFixed(1),fp=d=>`M${x0-24},${TOP+d}H${cx}A${R-d},${R-d} 0 0 1 ${cx},${BOT-d}H${x0-24}Z`;
+ let s=`<defs>
+${[['r','#C23B2B'],['i','#1C55B0']].map(([k,c])=>`<linearGradient id="${u}b${k}" gradientUnits="userSpaceOnUse" x1="0" y1="${TOP}" x2="0" y2="${BOT}"><stop offset="0" stop-color="${c}" stop-opacity=".62"/><stop offset=".2" stop-color="${c}" stop-opacity=".4"/><stop offset=".25" stop-color="${c}" stop-opacity=".14"/><stop offset=".52" stop-color="${c}" stop-opacity=".12"/><stop offset=".57" stop-color="${c}" stop-opacity=".34"/><stop offset=".66" stop-color="${c}" stop-opacity=".32"/><stop offset=".7" stop-color="${c}" stop-opacity=".12"/><stop offset=".78" stop-color="${c}" stop-opacity=".12"/><stop offset=".83" stop-color="${c}" stop-opacity=".36"/><stop offset="1" stop-color="${c}" stop-opacity=".6"/></linearGradient>
+`).join('')}
+<pattern id="${u}dt" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#8DA6C2" fill-opacity=".55"/><circle cx="6.5" cy="6.5" r=".8" fill="#8DA6C2" fill-opacity=".4"/></pattern>
+<pattern id="${u}hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="6" stroke="#6F8FAF" stroke-width="1" stroke-opacity=".45"/></pattern>
+<clipPath id="${u}cl"><path d="M${x0},${TOP-4}${' q7,13.5 0,27 t0,27'.repeat(4)}H${W}V${TOP-4}Z"/></clipPath>
+<clipPath id="${u}lc"><rect x="${x0-30}" y="254" width="${cx-x0+14}" height="16"/></clipPath>
+</defs>`;
+ /* finger layers */
+ s+=`<g clip-path="url(#${u}cl)"><path d="${fp(0)}" fill="#D3E0F0" stroke="#0B2A5B" stroke-width="2.2"/><path d="${fp(5)}" fill="#E9F0F9" stroke="#8FA9C6" stroke-width="1"/><path d="${fp(14)}" fill="#F7FAFD" stroke="#A9BDD6" stroke-width="1"/><path d="${fp(14)}" fill="url(#${u}dt)"/>`;
+ /* bone */
+ const bx=x0-14,be=x1-56,cyb=188,hb=t=>t<.6?24-5*(t/.6):t<.9?19+11*Math.pow((t-.6)/.3,1.6):30*Math.sqrt(Math.max(0,1-Math.pow((t-.9)/.1,2))),
+  pts=k=>{const a=[],b=[];for(let i=0;i<=70;i++){const t=i/70,h=hb(t)*k;a.push([bx+t*(be-bx),cyb-h*.92]);b.unshift([bx+t*(be-bx),cyb+h*1.06])}return a.concat(b)},
+  poly=k=>'M'+pts(k).map(p=>f(p[0])+','+f(p[1])).join('L')+'Z';
+ s+=`<path d="${poly(1)}" fill="#F6F9FD" stroke="#0B2A5B" stroke-width="1.8" stroke-linejoin="round"/><path d="${poly(.62)}" fill="#E5EDF7"/><path d="${poly(.62)}" fill="url(#${u}hx)"/><path d="${poly(.78)}" fill="none" stroke="#6F8FAF" stroke-width="1" stroke-opacity=".6"/>`;
+ /* capillaries under the nail */
+ const nx0=x0+.52*Dw;let cap='';for(let x=nx0+10;x<cx+40;x+=17)cap+=`M${f(x)},${TOP+34}v-9a3.2,3.2 0 0 1 6.4,0v9`;
+ s+=`<path d="${cap}" fill="none" stroke="#C23B2B" stroke-width="1.5" stroke-opacity=".55" stroke-linecap="round"/>`;
+ /* artery, with capillary fan at the pad */
+ const ay=262,ae=cx-4;
+ s+=`<path d="M${x0-24},${ay}H${ae}" stroke="#0B2A5B" stroke-width="22" stroke-linecap="round" fill="none"/><path d="M${x0-24},${ay}H${ae}" stroke="#F8E3DF" stroke-width="18" stroke-linecap="round" fill="none"/>`
+  +`<rect class="beat" x="${x0-24}" y="${ay-6}" width="${ae-x0+24}" height="12" rx="6" fill="#EE9C8F"/>`
+  +`<g clip-path="url(#${u}lc)"><g class="flow">${Array.from({length:Math.ceil((cx-x0+60)/36)+2},(_,i)=>`<g transform="translate(${f(x0-30+i*36+(i%2)*5)},${ay+(i%3-1)*1.6})"><ellipse rx="7" ry="4.3" fill="#B5301F"/><ellipse cx="-1.6" cy="-1.2" rx="3.2" ry="1.5" fill="#E8887A" opacity=".8"/></g>`).join('')}</g></g>`
+  +`<path d="M${ae},${ay}C${ae+30},${ay} ${ae+46},${ay-14} ${ae+58},${ay-34}M${ae},${ay}C${ae+30},${ay+2} ${ae+46},${ay+14} ${ae+54},${ay+30}M${ae-40},${ay+9}C${ae-36},${ay+20} ${ae-30},${ay+26} ${ae-26},${ay+30}M${ae-90},${ay+9}C${ae-86},${ay+18} ${ae-82},${ay+24} ${ae-80},${ay+30}M${ae-40},${ay-9}C${ae-36},${ay-18} ${ae-30},${ay-24} ${ae-26},${ay-28}" fill="none" stroke="#C23B2B" stroke-width="2" stroke-opacity=".7" stroke-linecap="round"/>`;
+ /* nail */
+ const ph=62*Math.PI/180,ne=[cx+(R-6)*Math.sin(ph),CY-(R-6)*Math.cos(ph)],nail=`M${f(nx0)},${TOP+6}H${cx}A${R-6},${R-6} 0 0 1 ${f(ne[0])},${f(ne[1])}`;
+ s+=`<path d="${nail}" fill="none" stroke="#6F8FAF" stroke-width="9" stroke-linecap="round"/><path d="${nail}" fill="none" stroke="#F4F8FD" stroke-width="6" stroke-linecap="round"/><path d="${nail}" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" transform="translate(0,-1.4)" opacity=".9"/>`;
+ /* light */
+ const beam=(x,k)=>{const side=x<xp?1:-1;return `<path class="dim" d="M${f(x-7)},${TOP}C${f(x-16)},176 ${f(xp-30*side+side*0)},250 ${f(xp-26)},${BOT}L${f(xp+26)},${BOT}C${f(xp+30)},250 ${f(x+16)},176 ${f(x+7)},${TOP}Z" fill="url(#${u}b${k})"/>`};
+ s+=beam(xr,'r')+beam(xi,'i');
+ const photon=(x0_,k,c,dash,dx)=>`<path class="ph dim" d="M${f(x0_)},${TOP}C${f(x0_+dx)},170 ${f(xp+dx*.2)},250 ${f(xp+(x0_<xp?-8:8)+dx*.3)},${BOT}" fill="none" stroke="${c}" stroke-width="2" ${dash?'':''} stroke-linecap="round" stroke-opacity=".9" ${k?'style="animation-delay:'+k+'s"':''}/>`;
+ s+=photon(xr,0,'#C23B2B',0,-4)+photon(xr+3,.4,'#C23B2B',0,10)+photon(xr-3,.8,'#C23B2B',0,-14)+photon(xi,.2,'#1C55B0',1,4)+photon(xi-3,.6,'#1C55B0',1,-10)+photon(xi+3,1,'#1C55B0',1,14);
+ s+=`</g>`;
+ /* clip jaws */
+ const jaw=(y,h,g,top)=>`<rect x="${f(jl)}" y="${y}" width="${f(jr-jl)}" height="${h}" rx="14" fill="#123673"/>`;
+ const ridges=y=>{let r='';for(let x=jl+30;x<jr-24;x+=9)r+=`M${f(x)},${y}v12`;return `<path d="${r}" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>`};
+ s+=jaw(58,52,'jw')+jaw(BOT,52,'jb')+ridges(84)+ridges(BOT+22)+`<path d="M${f(jl+14)},61H${f(jr-14)}" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/><path d="M${f(jl+14)},${BOT+49}H${f(jr-14)}" stroke="#fff" stroke-opacity=".14" stroke-width="1.4"/>`;
+ s+=`<rect x="${f(xr-26)}" y="${TOP-14}" width="${f(xi-xr+52)}" height="14" rx="3" fill="#061A3D"/><rect x="${f(xp-38)}" y="${BOT}" width="76" height="14" rx="3" fill="#061A3D"/>`;
+ /* chips and glow */
+ s+=[[xr,TOP+4,'#C23B2B'],[xi,TOP+4,'#1C55B0']].map(([x,y,c])=>`<ellipse class="dim" cx="${f(x)}" cy="${y}" rx="30" ry="22" fill="${c}" fill-opacity=".10"/><ellipse class="dim" cx="${f(x)}" cy="${y}" rx="18" ry="13" fill="${c}" fill-opacity=".18"/>`).join('')+`<ellipse class="dim" cx="${f(xp)}" cy="${BOT-4}" rx="46" ry="20" fill="#1C55B0" fill-opacity=".10"/>`;
+ s+=`<rect x="${f(xr-11)}" y="${TOP-8}" width="22" height="8" rx="2.5" fill="#C23B2B"/><rect x="${f(xi-11)}" y="${TOP-8}" width="22" height="8" rx="2.5" fill="#1C55B0"/><path d="M${f(xr-8)},${TOP-6.5}h16M${f(xi-8)},${TOP-6.5}h16" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>`;
+ s+=`<rect x="${f(xp-30)}" y="${BOT}" width="60" height="8" rx="2.5" fill="#5F82AE"/><path d="${[-20,-10,0,10,20].map(d=>`M${f(xp+d)},${BOT}v8`).join('')}" stroke="#061A3D" stroke-width="1.3"/>`;
+ /* labels */
+ const dot=(x,y)=>`<circle cx="${f(x)}" cy="${y}" r="3.2" fill="#0B2A5B"/>`,L1=(x,y,t,a,c)=>`<text class="${c||''}" x="${f(x)}" y="${y}" text-anchor="${a}">${t}</text>`;
+ let lb=`<g>`;
+ for(const [y,t,tx] of [[TOP+5,'Skin',14],[TOP+30,sm?'Tissue':'Soft tissue',22],[cyb,'Bone',24],[ay,'Artery',30]])lb+=`<path class="ld" d="M${LM-14},${y}H${x0+tx}"/>`+dot(x0+tx,y)+L1(LM-20,y+5,t,'end');
+ lb+=`<path class="ld" d="M${f(xr)},58V34H${f(xr-12)}"/>`+(sm?L1(xr-17,29,'Red LED','end','lr')+L1(xr-17,45,'660 nm','end','lr'):L1(xr-17,39,'Red LED 660 nm','end','lr'))
+  +`<path class="ld" d="M${f(xi)},58V34H${f(xi+12)}"/>`+(sm?L1(xi+17,29,'IR LED','start','lb')+L1(xi+17,45,'940 nm','start','lb'):L1(xi+17,39,'IR LED 940 nm','start','lb'))
+  +`<path class="ld" d="M${f(xp)},${BOT+52}V${BOT+66}H${f(xp+12)}"/>`+L1(xp+17,BOT+71,'Photodiode','start')
+  +(()=>{const nx=x1-34,ny=CY-Math.sqrt(R*R-(R-34)*(R-34))+2;return `<path class="ld" d="M${f(nx)},${f(ny)}V94H${f(nx+8)}"/>`+dot(nx,ny)+L1(nx+12,99,'Nail','start')})()+`</g>`;
+ s+=lb;
+
+ /* magnified view of blood */
+ const cells=[[-.55,-.42,20],[.12,-.62,-15],[.58,-.12,40],[-.14,.08,-30],[.3,.5,10],[-.58,.42,25],[.62,.62,-35]];
+ s+=`<clipPath id="${u}ic"><circle cx="${f(icx)}" cy="${icy}" r="${ir-2}"/></clipPath><circle cx="${f(icx)}" cy="${icy}" r="${ir}" fill="#FBEFEC" stroke="#0B2A5B" stroke-width="2"/><g clip-path="url(#${u}ic)">${cells.map(([a,b,r])=>`<g transform="translate(${f(icx+a*ir)},${f(icy+b*ir)}) rotate(${r}) scale(${ir/44})"><ellipse rx="14" ry="8.4" fill="#B5301F"/><ellipse rx="6.5" ry="3" fill="#E8887A" opacity=".85"/></g>`).join('')}</g>`
+  +`<path class="ld" d="M${f(icx-ir)},${icy}H${f(icx-ir-10)}"/>`
+  +L1(icx-ir-16,icy-2,'Red blood cells','end')+`<text x="${f(icx-ir-16)}" y="${icy+17}" text-anchor="end" class="sub">magnified</text>`;
+ el.className='hs'+(sm?' sm':'')+(first?'':' nf');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Cross-section of a fingertip inside a clip. A red and an infrared light source sit above the nail, and a photodiode sits below the finger pad. Light must cross skin, soft tissue, bone and an artery. With each heartbeat the artery swells, absorbs more light, and the photodiode signal dips."><title>Finger-clip photoplethysmography</title>${s}</svg>`}
+
+function strip(){
+ const el=document.getElementById('strip'),W=Math.max(280,Math.round(el.clientWidth||520)),sm=W<480,H=sm?190:206,L=10,Rm=sm?66:112,T=40,B=34,nb=5,pw=W-L-Rm,bw=pw/nb,N=nb*80;
+ const fn=t=>{const p=t%1;return g(p,.22,.08)+.4*g(p,.55,.1)},vals=[];for(let i=0;i<=N;i++)vals.push(fn(i/80));
+ const lo=Math.min(...vals),hi=Math.max(...vals),yb=H-B,ytop=T,Y=v=>yb-(v-lo)/(hi-lo)*(yb-ytop),X=i=>L+i/N*pw,f=n=>+n.toFixed(1);
+ const mean=vals.reduce((a,b)=>a+b,0)/vals.length,ym=Y(mean);
+ const ln=vals.map((v,i)=>(i?'L':'M')+f(X(i))+','+f(Y(v))).join('');
+ let grid='';for(let i=1;i<nb;i++)grid+=`<line x1="${f(L+i*bw)}" x2="${f(L+i*bw)}" y1="${ytop-8}" y2="${yb}" stroke="#C9D3E0" stroke-dasharray="2 5"/>`;
+ for(const q of [.25,.5,.75])grid+=`<line x1="${L}" x2="${f(L+pw)}" y1="${f(yb-q*(yb-ytop))}" y2="${f(yb-q*(yb-ytop))}" stroke="#E7ECF3"/>`;
+ /* landmarks on the fourth beat: its peak, its notch, and the last beat's AC range */
+ const iPk=Math.round((3+.22)*80),pk=[X(iPk),Y(vals[iPk])];
+ let iN=3*80+Math.round(.32*80),mn=1e9;for(let i=3*80+Math.round(.3*80);i<=3*80+Math.round(.5*80);i++)if(vals[i]<mn){mn=vals[i];iN=i}
+ const nt=[X(iN),Y(vals[iN])],bx=L+pw+14,top=Y(hi),bot=Y(lo);
+ let a=`<g class="fade sg">`
+  +`<line x1="${f(L)}" x2="${f(L+pw+6)}" y1="${f(ym)}" y2="${f(ym)}" stroke="#6F8FAF" stroke-width="1.5" stroke-dasharray="6 4"/>`
+  +`<path d="M${f(bx)} ${f(top+7)}V${f(bot-7)}M${f(bx-5)} ${f(top+13)}L${f(bx)} ${f(top+6)}L${f(bx+5)} ${f(top+13)}M${f(bx-5)} ${f(bot-13)}L${f(bx)} ${f(bot-6)}L${f(bx+5)} ${f(bot-13)}" fill="none" stroke="#0B2A5B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`
+  +`<line x1="${f(pk[0]+6)}" x2="${f(bx)}" y1="${f(top)}" y2="${f(top)}" stroke="#0B2A5B" stroke-opacity=".35" stroke-dasharray="2 3"/><line x1="${f(L+pw-12)}" x2="${f(bx)}" y1="${f(bot)}" y2="${f(bot)}" stroke="#0B2A5B" stroke-opacity=".35" stroke-dasharray="2 3"/>`
+  +`<text x="${f(bx+12)}" y="${f((top+bot)/2-ym>-20?top+20:(top+bot)/2+5)}">AC</text>`+(sm?'':`<text class="m" x="${f(bx+12)}" y="${f((top+bot)/2-ym>-20?top+38:(top+bot)/2+23)}">pulse</text>`)
+  +`<text x="${f(bx+12)}" y="${f(ym+5)}">DC</text>`+(sm?'':`<text class="m" x="${f(bx+12)}" y="${f(ym+23)}">baseline</text>`)
+  +`<circle cx="${f(pk[0])}" cy="${f(pk[1])}" r="4.5" fill="#fff" stroke="#0B2A5B" stroke-width="2"/><path d="M${f(pk[0])},${f(pk[1]-8)}V${f(pk[1]-20)}" class="lk"/><text x="${f(pk[0])}" y="${f(pk[1]-26)}" text-anchor="middle">Systolic peak</text>`
+  +`<circle cx="${f(nt[0])}" cy="${f(nt[1])}" r="4.5" fill="#fff" stroke="#0B2A5B" stroke-width="2"/><path d="M${f(nt[0])},${f(nt[1]+8)}V${f(yb+8)}" class="lk"/><text x="${f(nt[0])}" y="${f(yb+24)}" text-anchor="middle">${sm?'Notch':'Dicrotic notch'}</text>`
+  +`<path d="M${f(L)},${f(yb+14)}h${f(bw)}M${f(L)},${f(yb+9)}v10M${f(L+bw)},${f(yb+9)}v10" stroke="#0B2A5B" stroke-width="1.5" fill="none"/><text class="m" x="${f(L+bw+8)}" y="${f(yb+19)}">1 s</text></g>`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="A synthetic photoplethysmography trace over five heartbeats at 60 beats per minute. Each beat has a sharp systolic peak followed by a smaller bump after the dicrotic notch. The steady baseline is the DC level, and the height of the pulse above it is the AC component."><title>Synthetic photoplethysmography signal</title>${grid}<path d="${ln}L${f(L+pw)},${yb}L${L},${yb}Z" fill="#1C55B0" fill-opacity=".09" class="fade"/><path d="${ln}" pathLength="1" class="trace" fill="none" stroke="#1C55B0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>${a}</svg>`}
+let sw=0;const se=document.getElementById('strip');new ResizeObserver(()=>{const w=se.clientWidth;if(Math.abs(w-sw)>2){sw=w;strip()}}).observe(se);
+let hw=0;const he=document.getElementById('hero');new ResizeObserver(()=>{const w=he.clientWidth;if(Math.abs(w-hw)>2){const first=!hw;hw=w;hero(first)}}).observe(he);
+const ro=document.getElementById('absr'),roDef=ro.textContent,ae=document.getElementById('abs');let aw=0;
+function drawAbs(){spectraChart(ae,{interactive:true,onCursor:(l,a,b)=>{const hi=b>a;ro.innerHTML=`<i>${l} nm</i>. Deoxygenated (Hb) ${fmtE(a)}, oxygenated (HbO₂) ${fmtE(b)}. ${hi?'Oxygenated':'Deoxygenated'} absorbs about ${(Math.max(a,b)/Math.min(a,b)).toFixed(1)} times more here.`}})}
+new ResizeObserver(()=>{const w=ae.clientWidth;if(Math.abs(w-aw)>2){aw=w;drawAbs();ro.textContent=roDef}}).observe(ae);
+</script></body></html>

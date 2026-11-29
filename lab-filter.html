@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="description" content="An interactive laboratory on filtering and peak detection. Smooth a noisy pulse signal, set a threshold, find each beat, and see how a pulse rate is calculated and what filtering costs."/><meta name="theme-color" content="#0B2A5B"/><meta property="og:title" content="Filtering and Peak Detection | Inside MedTech"/><meta property="og:description" content="Clean up a noisy synthetic pulse signal, find each heartbeat, and see the trade-offs of filtering."/><meta property="og:type" content="website"/><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/><title>Filtering and Peak Detection | Inside MedTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/lab.css"/>
+<style>.ctl h4{font:500 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:1.1rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule)}.ctl h4:first-of-type{margin-top:.4rem;border-top:0;padding-top:0}.c .seg{grid-column:1/3;margin-top:.4rem}.c .seg button{flex:1}
+@media (max-width:900px){.ctl h4{display:none}}</style>
+</head><body data-page="lab"><a class="skip" href="#main">Skip to content</a><header class="nav" id="site-header"></header><script src="assets/site.js"></script>
+<main id="main">
+<header class="wrap head"><p class="kicker">Laboratory 4 of 5 · Inside a Pulse Oximeter</p><h1>Filtering and Peak Detection</h1><p class="lede">A raw pulse signal is noisy. Smooth it, set a threshold, find each beat, and see how a pulse rate is calculated. Then see what the cleaning costs.</p>
+<p class="synth"><strong>The signal and the noise are synthetic.</strong> The filters here are the simplest useful ones, chosen to teach. Real devices use more advanced methods, and nothing here is a clinical algorithm.</p><p class="actions"><a class="btn" href="#lab">Go to the simulation</a></p></header>
+<section class="wrap g sec sum" id="summary" aria-labelledby="su"><div class="t"><p class="kicker">Summary</p><h2 id="su" style="margin-top:1rem">What you will learn</h2></div><div class="d"><p>After the sensor measures the light, a processor has to turn a wobbly line into a number. It cleans the signal, finds each heartbeat, and measures the time between beats. In this laboratory you do each of those steps by hand with sliders, and you see that every step has a price.</p>
+<ul class="learn"><li>What a filter does, and how smoothing and drift removal differ</li><li>How a threshold turns a waveform into a list of heartbeats</li><li>How pulse rate is calculated from the time between beats</li><li>How noise causes extra beats and missed beats</li><li>Why filtering always trades one thing for another</li></ul></div></section>
+<section class="wrap sec" id="learn" aria-labelledby="ke"><p class="kicker">Key ideas</p><h2 id="ke" style="margin:1rem 0 2rem">Read this first</h2>
+<div class="ideas"><article><h3>What is a filter?</h3><p>A filter keeps some speeds of change in a signal and reduces others. A heartbeat repeats about once or twice a second. Noise that is much faster, or drift that is much slower, can be reduced without touching the beat.</p></article>
+<article><h3>Smoothing</h3><p>Smoothing replaces each sample with the average of its neighbors. Fast fuzz averages away. A wider window removes more fuzz, but it also rounds off the real pulse and makes it smaller.</p></article>
+<article><h3>Removing drift</h3><p>Slow drift can be removed by subtracting a running average of the surrounding few seconds. What is left changes only at the speed of the pulse.</p></article>
+<article><h3>Finding beats</h3><p>A beat is a peak that rises above a threshold. A minimum gap of 0.3 seconds between beats stops one beat from being counted twice, because a heart cannot beat much faster than that.</p></article>
+<article><h3>Pulse rate</h3><p>Pulse rate in beats per minute is 60 divided by the average time between beats, in seconds. Beats that are missed or invented change that average, so the rate becomes wrong.</p></article>
+<article class="key"><h3>Filtering has a price</h3><p>Whatever a filter removes, it may remove from the real signal too. Movement is the hardest case: it changes at about the same speed as the pulse, so no simple filter can separate them. Try it with the Walking example.</p></article></div>
+<table class="tbl"><caption>What each control does, and what it costs</caption><thead><tr><th scope="col">Control</th><th scope="col">What it helps with</th><th scope="col">What it costs</th></tr></thead><tbody>
+<tr><th scope="row">More smoothing</th><td data-l="What it helps with">Fuzz and light flicker</td><td data-l="What it costs">The pulse gets smaller and rounder, and fine detail such as the notch is lost</td></tr>
+<tr><th scope="row">Remove slow drift</th><td data-l="What it helps with">A trace that wanders up and down</td><td data-l="What it costs">Very slow real changes are removed too, and the start and end of the signal are less reliable</td></tr>
+<tr><th scope="row">Higher threshold</th><td data-l="What it helps with">Noise peaks counted as beats</td><td data-l="What it costs">Weak real beats are missed</td></tr>
+<tr><th scope="row">Lower threshold</th><td data-l="What it helps with">Catching weak beats</td><td data-l="What it costs">Noise peaks are counted as extra beats</td></tr></tbody></table></section>
+<section class="wrap sec" id="lab" aria-labelledby="lh"><p class="kicker">Simulation</p><h2 id="lh" style="margin-top:1rem">Find the heartbeats</h2>
+<ul class="try"><li>Raise the noise with all filters off. The detector finds extra beats, because noise peaks cross the threshold.</li><li>Add smoothing and watch the extra beats disappear. Then keep going and watch the pulse shrink.</li><li>Turn on drift removal, then add drift by raising the noise. The trace stays level.</li><li>Choose Walking. Try every control. Can you get all the beats?</li></ul>
+<div class="lab"><section class="chartp" aria-labelledby="ct"><div class="bar"><h3 id="ct">Raw signal and filtered signal</h3><span class="rd" id="rd" aria-hidden="true"></span></div><div id="chart"></div></section>
+<aside class="ctl" aria-label="Signal and filter controls"><h3>Controls</h3>
+<h4>The signal</h4>
+<div class="c"><label for="noise">Noise</label><output id="o-noise" for="noise"></output><input id="noise" type="range" min="0" max="100" step="5"/><small>Fuzz, drift, and light flicker together.</small></div>
+<div class="c"><label for="move">Movement</label><output id="o-move" for="move"></output><input id="move" type="range" min="0" max="100" step="5"/><small>Two bursts of finger or hand movement.</small></div>
+<h4>The filter</h4>
+<div class="c"><label for="sm">Smoothing</label><output id="o-sm" for="sm"></output><input id="sm" type="range" min="0" max="400" step="20"/><small>Width of the averaging window.</small></div>
+<div class="c"><label id="bl">Remove slow drift</label><output id="o-base"></output><div class="seg" role="group" aria-labelledby="bl"><button type="button" data-b="0" aria-pressed="true">Off</button><button type="button" data-b="1" aria-pressed="false">On</button></div><small>Subtracts the average of the surrounding 2 seconds.</small></div>
+<h4>The detector</h4>
+<div class="c"><label for="thr">Threshold</label><output id="o-thr" for="thr"></output><input id="thr" type="range" min="20" max="90" step="5"/><small>Height a peak must reach, as a share of the signal range.</small></div>
+<div class="pre" role="group" aria-labelledby="pl"><b id="pl">Example signals</b><div class="tabs" id="pre"></div></div></aside>
+<section class="read" aria-labelledby="rm"><h3 id="rm">Live measurements</h3><div class="big" aria-live="polite"><span class="v" id="rv"></span><span class="w" id="rg"></span></div><table><thead><tr><th></th><th>Result</th></tr></thead><tbody id="meas"></tbody></table><p class="note">A found beat is a detection within 0.12 seconds of a true beat. The true beats are known because the signal is synthetic. In a real device they are not, which is what makes the problem hard. Pulse size kept compares the filtered clean pulse with the original.</p><p class="why" id="why" role="status"></p></section>
+<section class="dec" aria-labelledby="dh"><h3 id="dh">How the pulse rate is calculated</h3><p>The time between each pair of neighboring beats is averaged, and 60 is divided by that average.</p><p class="calc" id="calc" style="white-space:normal"></p></section></div></section>
+<section class="wrap sec" aria-labelledby="lm"><p class="kicker">Limitations</p><h2 id="lm" style="margin:1rem 0 1rem">What this model leaves out</h2>
+<ul class="try"><li>A moving average and a running-average subtraction are the simplest filters. Real devices use better-designed band-pass filters.</li><li>The threshold here is set from the whole 10 seconds at once. A real device must decide in real time, and adapts its threshold as it goes.</li><li>The heart rate is fixed at 75 beats per minute and perfectly regular. Real pulse timing varies.</li><li>The noise patterns are fixed, so a setting always gives the same picture. Real noise differs every time.</li></ul>
+<p style="margin-top:1.2rem;max-width:42em;color:var(--mute)">For filters and sampling in more depth, read <a href="engineering-concepts.html#signal-processing">Signal processing in biomedical devices</a>.</p></section>
+<section class="wrap sec" id="check" aria-labelledby="qh"><p class="kicker">Check your understanding</p><h2 id="qh" style="margin:1rem 0 2rem">Four questions</h2><div id="quiz"></div>
+<nav class="pn" aria-label="Laboratories"><a href="lab-noise.html"><small>Previous laboratory</small><b>Noise and Signal Quality</b></a><a class="nx" href="lab-calibration.html"><small>Next laboratory</small><b>Calibration and SpO₂ Estimation</b></a></nav></section>
+</main><footer class="foot" id="site-footer"></footer><script src="assets/signal.js"></script><script src="assets/noise.js"></script><script src="assets/quiz.js"></script><script>
+const tw=t=>{const c=tw.c||(tw.c=document.createElement('canvas').getContext('2d'));c.font='500 14.5px "IBM Plex Sans",system-ui,sans-serif';return c.measureText(t).width};const $=id=>document.getElementById(id),f=(x,d)=>x.toFixed(d),HR=75;
+const DEF={noise:.4,move:0,sm:0,base:0,thr:50},st={...DEF},clean=gen(HR,.5,1,10,100);
+const PRE=[['Clean',{noise:0,move:0}],['Noisy room',{noise:.6,move:0}],['Walking',{noise:.3,move:.6}]];
+$('pre').innerHTML=PRE.map(([n],i)=>`<button type="button" data-i="${i}" aria-pressed="false">${n}</button>`).join('')+'<button type="button" id="reset">Reset</button>';
+Quiz.mount($('quiz'),[
+{q:'Smoothing removes fuzz. What else does too much smoothing do?',o:['It makes the signal noisier.','It shifts the heart rate.','It makes the real pulse smaller and rounder.','It adds light flicker.'],a:2,e:'Averaging neighbors cannot tell noise from detail. A wide window also averages away the peak of the real pulse.'},
+{q:'The threshold is set very low. What is most likely to happen?',o:['Noise peaks are counted as extra beats, so the pulse rate reads too high.','Real beats are missed, so the pulse rate reads too low.','The signal becomes smoother.','Nothing changes, because the threshold only draws a line.'],a:0,e:'A low threshold lets small noise peaks count as beats. More beats in the same time means a higher calculated rate.'},
+{q:'Why is movement harder to filter out than random fuzz?',o:['Movement is always much larger than the pulse.','Movement changes at about the same speed as the pulse, so a filter that keeps the pulse keeps the movement.','Movement only happens when the threshold is high.','Filters cannot be applied to moving signals.'],a:1,e:'Filters separate things by speed. Fuzz is much faster than a pulse, but movement overlaps it.'},
+{q:'The detected beats are 0.8 seconds apart on average. What is the pulse rate?',o:['48 beats per minute','80 beats per minute','0.8 beats per minute','75 beats per minute'],a:3,e:'Rate = 60 ÷ 0.8 = 75 beats per minute.'}]);
+function ma(a,n){if(n<=1)return a.slice();const P=[0];for(const x of a)P.push(P[P.length-1]+x);const h=n>>1,N=a.length;return a.map((_,i)=>{const lo=Math.max(0,i-h),hi=Math.min(N-1,i+h);return(P[hi+1]-P[lo])/(hi-lo+1)})}
+const nS=()=>st.sm/10+1;
+function proc(y){let z=y;if(st.base){const b=ma(y,200);z=y.map((v,i)=>v-b[i])}return ma(z,nS())}
+function peaks(z,thr){const o=[];for(let i=1;i<z.length-1;i++)if(z[i]>thr&&z[i]>z[i-1]&&z[i]>=z[i+1]){if(o.length&&i-o[o.length-1]<30){if(z[i]>z[o[o.length-1]])o[o.length-1]=i}else o.push(i)}return o}
+const truth=peaks(clean.s.map(q=>q.ac),-9);
+const pp=a=>{const c=a.slice(100,901);return Math.max(...c)-Math.min(...c)};
+function draw(r){const el=$('chart'),W=Math.max(300,Math.round(el.clientWidth||600)),sm=W<560,H=sm?320:450,L=sm?52:74,R=sm?14:20,T=sm?64:66,B=sm?52:60,gap=sm?24:30,ph=(H-T-B-gap)/2,
+ y1=T,y2=T+ph+gap,b1=y1+ph,b2=y2+ph,px=t=>L+t/10*(W-L-R),right=W-R,NAV='#0B2A5B',COB='#1C55B0',STL='#6F8FAF',
+ c1=1,h1=1.2,c2=st.base?0:1,h2=.7,py1=v=>y1+(1-(v-(c1-h1))/(2*h1))*ph,py2=v=>y2+(1-(v-(c2-h2))/(2*h2))*ph,cl=(v,c,h)=>Math.max(c-h,Math.min(c+h,v)),
+ path=(a,py,c,h)=>a.map((v,i)=>(i?'L':'M')+px(i/100).toFixed(1)+','+py(cl(v,c,h)).toFixed(1)).join('');
+ let s=`<style>.fx{font:400 14px var(--mono,ui-monospace,monospace);fill:#3D5472}.ft2{font:500 14px var(--mono,ui-monospace,monospace);fill:#3D5472}.fl{font:500 14.5px var(--sans,system-ui,sans-serif);fill:#0B2A5B}</style><defs><clipPath id="c1"><rect x="${L}" y="${y1}" width="${right-L}" height="${ph}"/></clipPath><clipPath id="c2"><rect x="${L}" y="${y2}" width="${right-L}" height="${ph}"/></clipPath></defs>`;
+ for(const [y,b] of [[y1,b1],[y2,b2]]){s+=`<line x1="${L}" x2="${right}" y1="${(y+b)/2}" y2="${(y+b)/2}" stroke="#E7ECF3"/>`;for(let t=0;t<=10;t+=sm?2:1)s+=`<line x1="${px(t)}" x2="${px(t)}" y1="${y}" y2="${b}" stroke="#E7ECF3"/>`;s+=`<path d="M${L} ${y}V${b}H${right}" fill="none" stroke="#7E9BB5" stroke-width="1.4"/>`}
+ for(let t=0;t<=10;t+=sm?2:1)s+=`<text class="fx" x="${px(t)}" y="${b2+22}" text-anchor="middle">${t}</text>`;
+ s+=`<text class="ft2" x="${(L+right)/2}" y="${H-8}" text-anchor="middle">Time (seconds)</text><text class="ft2" transform="rotate(-90 16 ${(y1+b1)/2})" x="16" y="${(y1+b1)/2}" text-anchor="middle">Raw</text><text class="ft2" transform="rotate(-90 16 ${(y2+b2)/2})" x="16" y="${(y2+b2)/2}" text-anchor="middle">Filtered</text>`;
+ if(st.move>0)for(const [a,b] of Noise.BURSTS)s+=`<rect x="${px(a)}" y="${y1}" width="${px(b)-px(a)}" height="${ph}" fill="${COB}" fill-opacity=".07"/>`;
+ s+=`<g clip-path="url(#c1)"><path d="${path(r.raw,py1,c1,h1)}" fill="none" stroke="${STL}" stroke-width="2" stroke-linejoin="round"/></g>`;
+ s+=`<g clip-path="url(#c2)"><path d="${path(r.z,py2,c2,h2)}" fill="none" stroke="${COB}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><line x1="${L}" x2="${right}" y1="${py2(r.thr)}" y2="${py2(r.thr)}" stroke="#B5301F" stroke-width="1.8" stroke-dasharray="7 5"/></g>`;
+ for(const i of truth)s+=`<path d="M${px(i/100)-5},${y2-12}h10l-5,8z" fill="${NAV}"/>`;
+ for(const i of r.pk){const v=r.z[i];if(v<c2-h2||v>c2+h2)continue;s+=`<circle cx="${px(i/100)}" cy="${py2(v)}" r="5.5" fill="#B5301F" stroke="#fff" stroke-width="2"/>`}
+ const ents=sm?[['l','Filtered',COB],['d','Threshold','#B5301F'],['c','Found','#B5301F'],['t','True beat',NAV]]:[['l','Filtered signal',COB],['d','Threshold','#B5301F'],['c','Beat found','#B5301F'],['t','True beat',NAV]];
+ let lx=L,ly=16;for(const [k,t,c] of ents){const w=22+8+tw(t)+(sm?12:22);if(lx+w>right+4){lx=L;ly+=22}
+  s+=k==='l'?`<line x1="${lx}" x2="${lx+20}" y1="${ly-5}" y2="${ly-5}" stroke="${c}" stroke-width="2.6"/>`:k==='d'?`<line x1="${lx}" x2="${lx+20}" y1="${ly-5}" y2="${ly-5}" stroke="${c}" stroke-width="1.8" stroke-dasharray="5 3"/>`:k==='c'?`<circle cx="${lx+10}" cy="${ly-5}" r="5" fill="${c}"/>`:`<path d="M${lx+4},${ly-9}h12l-6,9z" fill="${c}"/>`;
+  s+=`<text class="fl" x="${lx+28}" y="${ly}">${t}</text>`;lx+=w}
+ el.innerHTML=`<svg class="plot" viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Raw pulse signal above, and the filtered signal below. ${r.found} of ${truth.length} true beats were found with ${r.extra} extra detections."><title>Raw and filtered signal</title>${s}</svg>`}
+function run(){const lv={white:st.noise,drift:.8*st.noise,motion:st.move,flicker:.5*st.noise},r=Noise.compose(clean,lv,1),z=proc(r.v),mn=Math.min(...z),mx=Math.max(...z),thr=mn+st.thr/100*(mx-mn),pk=peaks(z,thr);
+ let found=0;const used=new Set();for(const t of truth){const j=pk.findIndex((p,k)=>!used.has(k)&&Math.abs(p-t)<=12);if(j>=0){used.add(j);found++}}
+ const iv=pk.slice(1).map((p,i)=>(p-pk[i])/100),mean=iv.length?iv.reduce((a,b)=>a+b,0)/iv.length:0,rate=mean?60/mean:null,keep=pp(proc(clean.s.map(q=>q.v)))/pp(clean.s.map(q=>q.v));
+ return{raw:r.v,z,thr,pk,found,extra:pk.length-found,missed:truth.length-found,rate,mean,keep,n:iv.length}}
+let tm=0;
+function render(){const r=run();
+ $('noise').value=Math.round(st.noise*100);$('move').value=Math.round(st.move*100);$('sm').value=st.sm;$('thr').value=st.thr;
+ $('o-noise').textContent=Math.round(st.noise*100)+'%';$('o-move').textContent=Math.round(st.move*100)+'%';$('o-sm').textContent=st.sm+' ms';$('o-thr').textContent=st.thr+'%';$('o-base').textContent=st.base?'On':'Off';
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===st.base));
+ $('pre').querySelectorAll('button[data-i]').forEach(b=>{const p=PRE[+b.dataset.i][1];b.setAttribute('aria-pressed',Math.abs(p.noise-st.noise)<1e-9&&Math.abs(p.move-st.move)<1e-9)});
+ draw(r);
+ const ok=r.missed===0&&r.extra===0;
+ $('rd').textContent=`${r.found} of ${truth.length} beats`;
+ $('rv').textContent=r.rate?f(r.rate,0)+' bpm':'No rate';$('rg').textContent=ok?'All beats found, no extras':`${r.missed} missed, ${r.extra} extra`;
+ $('meas').innerHTML=`<tr><td>True beats</td><td>${truth.length}</td></tr><tr><td>Beats found</td><td>${r.found}</td></tr><tr><td>Missed beats</td><td>${r.missed}</td></tr><tr><td>Extra detections</td><td>${r.extra}</td></tr><tr><td>Pulse rate found</td><td>${r.rate?f(r.rate,0)+' bpm':'Not enough beats'}</td></tr><tr><td>True pulse rate</td><td>${HR} bpm</td></tr><tr><td>Pulse size kept</td><td>${Math.round(r.keep*100)}%</td></tr>`;
+ $('calc').innerHTML=r.rate?`Pulse rate = 60 ÷ average time between beats = 60 ÷ ${f(r.mean,2)} s = ${f(r.rate,0)} beats per minute (from ${r.n} intervals).`:'Fewer than two beats were found, so no interval can be measured.';
+ clearTimeout(tm);tm=setTimeout(()=>{let t;
+  if(ok&&r.keep>=.85)t=st.noise===0&&st.move===0?'There is no noise, so every beat is found. Add some noise and see what happens.':'Every beat is found with no extras, and the pulse keeps most of its size. These settings work for this signal.';
+  else if(ok)t=`Every beat is found, but the smoothing has cut the pulse to ${Math.round(r.keep*100)}% of its size. A smaller pulse is harder to detect when the noise rises.`;
+  else if(r.extra>r.missed)t=`${r.extra} extra detection${r.extra>1?'s':''}: noise peaks are rising above the threshold. Try more smoothing, drift removal, or a higher threshold. The pulse rate reads ${r.rate?f(r.rate,0):'unclear'} instead of ${HR}.`;
+  else if(r.missed>0&&st.move>0)t=`${r.missed} beat${r.missed>1?'s are':' is'} missed. Movement changes at about the same speed as the pulse, so filtering that keeps the pulse keeps the movement.`;
+  else t=`${r.missed} beat${r.missed>1?'s are':' is'} missed. Try a lower threshold, less smoothing, or drift removal, so the weaker pulses cross the line.`;
+  $('why').textContent=t},350)}
+for(const k of ['noise','move'])$(k).addEventListener('input',e=>{st[k]=+e.target.value/100;render()});
+for(const k of ['sm','thr'])$(k).addEventListener('input',e=>{st[k]=+e.target.value;render()});
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.base=+b.dataset.b;render()});
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='reset')Object.assign(st,DEF);else Object.assign(st,PRE[+b.dataset.i][1]);render()});
+let lw=0;new ResizeObserver(()=>{const w=$('chart').clientWidth;if(Math.abs(w-lw)>2){lw=w;render()}}).observe($('chart').parentElement);render();
+</script></body></html>
