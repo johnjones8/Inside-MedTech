@@ -5,7 +5,7 @@
 const BRAND='Inside MedTech';
 /* Visit counter (optional). Leave empty for no counting. To turn it on, create a free account at goatcounter.com,
    choose a site code (for example 'inside-medtech'), and put that code between the quotes below. */
-const GOATCOUNTER='';
+const GOATCOUNTER='insidemedtech';
 window.IM={analytics:!!GOATCOUNTER};
 if(GOATCOUNTER){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+GOATCOUNTER+'.goatcounter.com/count';document.head.appendChild(g)}
 const NAV=[['home','Home','index.html'],['library','Explore','learning-library.html'],['lab','Laboratories','learning-library.html#laboratories'],['eng','Engineering','engineering-concepts.html'],['about','About','about.html']];
