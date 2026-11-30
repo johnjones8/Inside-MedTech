@@ -3,8 +3,8 @@
    (for example /Inside-MedTech/labs/old-page). Relative links would then point into that folder and break,
    so this sets the base address to the site root first. On github.io the root is the repository folder;
    on a custom domain it is "/". Nothing needs changing here if the site moves. */
-(function(){if(location.protocol==='file:')return;var seg=location.pathname.split('/')[1];
-var root=/\.github\.io$/i.test(location.hostname)&&seg?'/'+seg+'/':'/';
+(function(){if(location.protocol==='file:')return;var p=location.pathname,seg=p.split('/')[1];
+var root=/\/404\.html$/.test(p)?p.replace(/404\.html$/,''):/\.github\.io$/i.test(location.hostname)&&seg?'/'+seg+'/':'/';
 var b=document.createElement('base');b.href=root;document.head.appendChild(b)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="robots" content="noindex"/><meta name="theme-color" content="#0B2A5B"/><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/><title>Page not found | Inside MedTech</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet"/>
