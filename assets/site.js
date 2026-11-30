@@ -3,11 +3,16 @@
    Each page sets <body data-page="home|library|lab|eng"> so the right link is marked as current. */
 (function(){
 const BRAND='Inside MedTech';
-const NAV=[['home','Home','index.html'],['library','Explore','learning-library.html'],['lab','Laboratories','learning-library.html#laboratories'],['eng','Engineering','engineering-concepts.html'],['about','About','index.html#mission']];
+/* Visit counter (optional). Leave empty for no counting. To turn it on, create a free account at goatcounter.com,
+   choose a site code (for example 'inside-medtech'), and put that code between the quotes below. */
+const GOATCOUNTER='';
+window.IM={analytics:!!GOATCOUNTER};
+if(GOATCOUNTER){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+GOATCOUNTER+'.goatcounter.com/count';document.head.appendChild(g)}
+const NAV=[['home','Home','index.html'],['library','Explore','learning-library.html'],['lab','Laboratories','learning-library.html#laboratories'],['eng','Engineering','engineering-concepts.html'],['about','About','about.html']];
 const MARK='<svg class="sf-mark" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0B2A5B"/><path d="M6 38h10l5-12 6 24 6-30 5 18h20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="38" r="3" fill="#E5604F"/></svg>';
 const FEEDBACK='https://forms.gle/gzAK84ry24nNGTiN8';
 const COLS=[
- ['Explore',[['Home','index.html'],['Learning Library','learning-library.html'],['Laboratories','learning-library.html#laboratories'],['Engineering concepts','engineering-concepts.html'],['Mission','index.html#mission']]],
+ ['Explore',[['Home','index.html'],['Learning Library','learning-library.html'],['Laboratories','learning-library.html#laboratories'],['Engineering concepts','engineering-concepts.html'],['About','about.html']]],
  ['Inside a Pulse Oximeter',[['Module overview','pulse-oximeter.html'],['1 Light and Tissue Interaction','lab-light.html'],['2 PPG Signal Explorer','ppg-signal-explorer.html'],['3 Noise and Signal Quality','lab-noise.html'],['4 Filtering and Peak Detection','lab-filter.html'],['5 Calibration and SpO\u2082 Estimation','lab-calibration.html']]],
  ['Engineering concepts',[['Photoplethysmography','engineering-concepts.html#ppg'],['Light absorption and the Beer\u2013Lambert law','engineering-concepts.html#beer-lambert'],['Signal processing in biomedical devices','engineering-concepts.html#signal-processing'],['All concepts','engineering-concepts.html#directory']]]];
 const page=document.body.dataset.page||'';

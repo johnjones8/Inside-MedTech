@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://johnjones8.github.io/Inside-MedTech/sitemap.xml
