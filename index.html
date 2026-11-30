@@ -30,6 +30,8 @@ h1{font-size:clamp(2.8rem,4.9vw,4.5rem);line-height:1.03;letter-spacing:-.03em}h
 .mis .s{grid-column:1/8}.mis .d{grid-column:9/13}.mis .s p.big{font:400 clamp(2rem,3.7vw,3.2rem)/1.15 var(--serif);color:var(--atl);letter-spacing:-.02em;margin-top:1.2rem}.mis .d p+p{margin-top:1rem}.aud{list-style:none;padding:0;margin-top:1.6rem;border-top:1px solid var(--rule)}.aud li{padding:.6rem 0;border-bottom:1px solid var(--rule);font-weight:500}
 .gl{stroke:#E3E9F1;stroke-width:1}.gm{stroke:#C9D3E0;stroke-width:1.2}.at{font:400 14px var(--mono);fill:var(--mute)}.tt{font:italic 17px var(--serif);fill:var(--mute)}.lb{font:500 15px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
 @media (max-width:900px){.g{display:block}.hero .f,.feat .f,.up .l{margin-top:2.5rem}.labs{grid-template-columns:1fr 1fr}.labs a{border-left:0;border-top:1px solid var(--rule);padding-left:0;min-height:0}.index li{grid-template-columns:1fr;gap:.6rem}.index .wv{max-width:9rem}.steps{grid-template-columns:1fr;gap:1.8rem}.steps li{border-top:0;border-left:2px solid var(--atl);padding:0 0 0 1.3rem}.steps li::before{top:0;left:-6px}.mis .d{margin-top:2rem}}
+.hs.paused *{animation-play-state:paused!important}.hp{align-self:center;font:500 .8125rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cob);background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.35rem .7rem;min-height:32px;cursor:pointer}.hp:hover{border-color:var(--cob)}
+@media (prefers-reduced-motion:reduce){.hp{display:none}}
 </style></head><body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="site-header"></header><script src="assets/site.js"></script>
@@ -37,7 +39,7 @@ h1{font-size:clamp(2.8rem,4.9vw,4.5rem);line-height:1.03;letter-spacing:-.03em}h
 <section class="wrap g hero" id="top"><div class="t"><p class="kicker">Free educational platform</p><h1 style="margin-top:1.2rem">Understand the technology behind human health.</h1>
 <p class="lede">Explore the science, engineering, and innovation behind the medical devices that shape modern healthcare.</p>
 <p class="actions"><a class="btn" href="#feature">Explore the first laboratory</a><a class="tl" href="#method">How you will learn</a></p></div>
-<figure class="fig f"><div class="fb"><div class="ft"><span>Finger-clip photoplethysmography</span></div>
+<figure class="fig f"><div class="fb"><div class="ft"><span>Finger-clip photoplethysmography</span><button type="button" class="hp" id="hp" aria-controls="hero">Pause animation</button></div>
 <div id="hero" class="hs"></div>
 <div class="strip"><div class="sh"><span>Signal at the photodiode</span><span>Synthetic example</span></div><div id="strip"></div></div></div>
 <figcaption>Schematic, not to scale. Light crosses the fingertip. The photodiode measures what the blood does not absorb, and each heartbeat changes it.</figcaption></figure></section>
@@ -160,4 +162,6 @@ let hw=0;const he=document.getElementById('hero');new ResizeObserver(()=>{const 
 const ro=document.getElementById('absr'),roDef=ro.textContent,ae=document.getElementById('abs');let aw=0;
 function drawAbs(){spectraChart(ae,{interactive:true,onCursor:(l,a,b)=>{const hi=b>a;ro.innerHTML=`<i>${l} nm</i>. Deoxygenated (Hb) ${fmtE(a)}, oxygenated (HbO₂) ${fmtE(b)}. ${hi?'Oxygenated':'Deoxygenated'} absorbs about ${(Math.max(a,b)/Math.min(a,b)).toFixed(1)} times more here.`}})}
 new ResizeObserver(()=>{const w=ae.clientWidth;if(Math.abs(w-aw)>2){aw=w;drawAbs();ro.textContent=roDef}}).observe(ae);
-</script></body></html>
+</script><script>/* Pause or play the looping hero animation (the heartbeat and blood flow keep moving otherwise) */
+(function(){const b=document.getElementById('hp'),h=document.getElementById('hero');if(!b||!h)return;b.onclick=()=>{const p=h.classList.toggle('paused');b.textContent=p?'Play animation':'Pause animation'}})();</script>
+</body></html>

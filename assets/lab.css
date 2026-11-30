@@ -78,3 +78,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .qz label{display:flex;gap:.9rem;align-items:flex-start;min-height:52px;padding:.8rem 1rem;margin-top:.5rem;border:1.5px solid var(--rule);border-radius:8px;cursor:pointer;background:#fff}.qz label:hover{border-color:var(--cob)}.qz input{width:22px;height:22px;margin-top:.15rem;accent-color:var(--cob);flex:none}.qz label:has(input:checked){border-color:var(--cob);background:var(--tint)}.qz label:has(input:focus-visible){outline:3px solid var(--cob);outline-offset:2px}
 .qfb{margin-top:.8rem;padding:.2rem 0 .2rem 1.1rem;border-left:3px solid var(--steel);color:var(--ink);min-height:1.5em}.qz[data-r=y] .qfb{border-color:#1E7A4A}.qz[data-r=n] .qfb{border-color:#B5301F}.qfb:empty{display:none}.qs{font:500 1.0625rem var(--sans);color:var(--atl);padding-top:.4rem}
 @media (max-width:900px){.sum .d{margin-top:1.5rem}.ideas{grid-template-columns:1fr}.c small{display:none}.leg{display:none}.big .v{font-size:2.4rem}}
+
+/* readout tables: the first cell of each row is a row header (read aloud with each value); keep its original look */
+.read tbody th{font:600 1.125rem/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--atl);text-align:left;padding:.8rem .6rem .8rem 0;border-bottom:1px solid var(--rule)}
+@media (max-width:420px){.read th,.read td{padding-left:.3rem;padding-right:.3rem}.read thead th{letter-spacing:.02em;font-size:.75rem}.read tbody th{font-size:1rem}}

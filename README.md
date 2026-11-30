@@ -4,6 +4,7 @@ Free biomedical engineering education. Plain HTML, CSS and JavaScript: no build 
 
 ## Files
 - `index.html` homepage (must keep this name: it is what a web host serves at the site root)
+- `404.html` the "page not found" page (must keep this name: GitHub Pages shows it for any address that does not exist). It works out the site root by itself, so it keeps working at a deep address or on a custom domain.
 - `learning-library.html`, `engineering-concepts.html`
 - `pulse-oximeter.html` the module page that connects the five laboratories
 - `lab-light.html`, `ppg-signal-explorer.html`, `lab-noise.html`, `lab-filter.html`, `lab-calibration.html` the five Pulse Oximeter laboratories, in order

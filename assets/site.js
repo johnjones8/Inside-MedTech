@@ -25,8 +25,18 @@ function header(){const h=document.getElementById('site-header');if(!h)return;
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){close();b.focus()}})}
 function footer(){const f=document.getElementById('site-footer');if(!f)return;
  f.innerHTML=`<div class="wrap"><div class="sf-grid"><div class="sf-brand"><a class="brand" href="index.html" aria-label="${BRAND}, home">${MARK}<strong>${BRAND}</strong></a><p class="sf-tag">See the signal. Understand the system.</p><p>A free platform that teaches biomedical engineering through interactive simulations of real medical devices.</p></div>${COLS.map(([h,l])=>`<nav aria-label="${h}"><h2>${h}</h2><ul>${l.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></nav>`).join('')}</div><div class="sf-disc"><p><strong>Educational use only.</strong> ${BRAND} does not provide medical advice. Its simulations use synthetic data and simplified models, and they are not substitutes for clinical devices, clinical measurement, or professional judgment.</p></div><div class="sf-bar"><p>\u00a9 ${new Date().getFullYear()} ${BRAND}. Free for learners, schools, and libraries.</p><span class="sf-links"><a class="sf-fb" href="${FEEDBACK}" target="_blank" rel="noopener noreferrer">Send feedback<span class="sr"> (opens a Google Form in a new tab)</span> \u2197</a><button type="button" class="sf-top">Back to top \u2191</button></span></div></div>`;
- const t=f.querySelector('.sf-top');if(t)t.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ const t=f.querySelector('.sf-top');if(t)t.onclick=()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  /* move keyboard focus to the top too, so the next Tab continues from the header instead of the footer */
+  const b=document.querySelector('#site-header .brand');if(b)b.focus({preventScroll:true})};
  document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=BRAND)}
+/* Sliders: screen readers announce a slider's raw number ("660"). This copies the visible reading next to each
+   slider ("660 nm") into aria-valuetext, with short units spelled out ("660 nanometers"), and keeps it up to date. */
+const UNITS=[[/(\d)\s?%/g,'$1 percent'],[/\s?nm\b/g,' nanometers'],[/\s?µm\b/g,' micrometers'],[/\s?ms\b/g,' milliseconds'],[/\s?bpm\b/gi,' beats per minute'],[/\s?Hz\b/g,' hertz']];
+function sliders(){document.querySelectorAll('input[type=range]').forEach(i=>{
+ const o=(i.id&&document.querySelector(`output[for="${i.id}"]`))||(i.parentElement&&i.parentElement.querySelector('output'));if(!o||o.dataset.vt)return;o.dataset.vt=1;
+ const sync=()=>{const v=o.textContent.trim();if(v)i.setAttribute('aria-valuetext',UNITS.reduce((s,[a,b])=>s.replace(a,b),v));else i.removeAttribute('aria-valuetext')};
+ new MutationObserver(sync).observe(o,{childList:true,characterData:true,subtree:true});sync()})}
 header();
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',footer);else footer();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{footer();sliders()});else{footer();sliders()}
+window.addEventListener('load',sliders);
 })();
