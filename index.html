@@ -49,7 +49,7 @@ h1{font-size:clamp(2.8rem,4.9vw,4.5rem);line-height:1.03;letter-spacing:-.03em}h
 
 <p class="actions"><a class="btn" href="pulse-oximeter.html">Explore the module</a></p></div>
 <figure class="fig f"><div class="fb"><div class="ft"><span>Hemoglobin absorption, 600 to 1000 nm</span></div><div id="abs"></div><p class="ro" id="absr" aria-live="polite">Move across the chart, or focus it and use the arrow keys, to read values.</p></div>
-<figcaption>At 660 nm, deoxygenated hemoglobin absorbs roughly ten times more light than oxygenated. Near 940 nm the order reverses. Values are rounded approximations for illustration, not measured data.</figcaption></figure></section>
+<figcaption>A higher line means the blood blocks more of that color of light. At 660 nm, blood without oxygen absorbs roughly ten times more light than blood with oxygen. Near 940 nm the order reverses. Values are rounded approximations for illustration, not measured data.</figcaption></figure></section>
 <section class="wrap g sec up" id="explore" aria-labelledby="ex"><div class="t"><p class="kicker">Upcoming laboratories</p><h2 id="ex" style="margin-top:1rem">Explore biomedical engineering</h2><p>Five more laboratories are in development. None are open yet.</p></div><div class="l"><ol class="index" id="index"></ol></div></section>
 <section class="wrap sec" id="method" aria-labelledby="me"><p class="kicker">Learning approach</p><h2 id="me" style="margin-top:1rem;max-width:16em">Every laboratory follows the same path</h2><ol class="steps" id="chain"></ol></section>
 <section class="wrap g sec mis" id="mission" aria-labelledby="mi"><div class="s"><p class="kicker">Mission</p><h2 id="mi" class="sr">Mission</h2><p class="big">Understanding the technology behind healthcare should not depend on where you study.</p></div>
@@ -160,7 +160,7 @@ function strip(){
 let sw=0;const se=document.getElementById('strip');new ResizeObserver(()=>{const w=se.clientWidth;if(Math.abs(w-sw)>2){sw=w;strip()}}).observe(se);
 let hw=0;const he=document.getElementById('hero');new ResizeObserver(()=>{const w=he.clientWidth;if(Math.abs(w-hw)>2){const first=!hw;hw=w;hero(first)}}).observe(he);
 const ro=document.getElementById('absr'),roDef=ro.textContent,ae=document.getElementById('abs');let aw=0;
-function drawAbs(){spectraChart(ae,{interactive:true,onCursor:(l,a,b)=>{const hi=b>a;ro.innerHTML=`<i>${l} nm</i>. Deoxygenated (Hb) ${fmtE(a)}, oxygenated (HbO₂) ${fmtE(b)}. ${hi?'Oxygenated':'Deoxygenated'} absorbs about ${(Math.max(a,b)/Math.min(a,b)).toFixed(1)} times more here.`}})}
+function drawAbs(){spectraChart(ae,{interactive:true,plain:true,detail:false,onCursor:(l,a,b)=>{const hi=b>a;ro.innerHTML=`<i>${l} nm</i>. Blood without oxygen ${fmtE(a)}, blood with oxygen ${fmtE(b)}. Blood ${hi?'with':'without'} oxygen absorbs about ${(Math.max(a,b)/Math.min(a,b)).toFixed(1)} times more here.`}})}
 new ResizeObserver(()=>{const w=ae.clientWidth;if(Math.abs(w-aw)>2){aw=w;drawAbs();ro.textContent=roDef}}).observe(ae);
 </script><script>/* Pause or play the looping hero animation (the heartbeat and blood flow keep moving otherwise) */
 (function(){const b=document.getElementById('hp'),h=document.getElementById('hero');if(!b||!h)return;b.onclick=()=>{const p=h.classList.toggle('paused');b.textContent=p?'Play animation':'Pause animation'}})();</script>
