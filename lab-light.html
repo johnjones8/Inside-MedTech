@@ -3,7 +3,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/site.css"/>
 <link rel="stylesheet" href="assets/lab.css"/>
-</head><body data-page="lab"><a class="skip" href="#main">Skip to content</a><header class="nav" id="site-header"></header><script src="assets/site.js"></script>
+<style>
+/* reading guide above the chart, and the heartbeat dip under the artery slider */
+.guide{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;margin:.2rem 0 .4rem;font-size:1rem;color:var(--atl)}.guide b{font-weight:600}
+.guide button{min-height:40px;padding:0 .9rem;font:600 .9375rem var(--sans);background:#fff;color:var(--cob);border:1.5px solid var(--rule);border-radius:8px;cursor:pointer}.guide button:hover{border-color:var(--cob)}
+.dip{grid-column:1/3;margin-top:.5rem;border:1px solid var(--rule);border-radius:8px;padding:.55rem .7rem .6rem;background:#fff}.dip svg{display:block;width:100%;height:72px}.dip p{font-size:.875rem;line-height:1.45;color:var(--atl);margin:.35rem 0 0}.dip .z{color:var(--mute)}
+</style></head><body data-page="lab"><a class="skip" href="#main">Skip to content</a><header class="nav" id="site-header"></header><script src="assets/site.js"></script>
 <main id="main">
 <header class="wrap head"><p class="kicker">Laboratory 1 of 5 · Inside a Pulse Oximeter</p><h1>Light and Tissue Interaction</h1><p class="lede">A pulse oximeter shines light through a fingertip. Change the color of the light and the oxygen level of the blood, and see how much light the blood lets through.</p>
 <p class="synth"><strong>The numbers here are for teaching.</strong> Absorption values are rounded from published hemoglobin spectra, and the blood is simplified to one even layer. This is not a model of a real finger and not a clinical result.</p><p class="actions"><a class="btn" href="#lab">Go to the simulation</a></p></header>
@@ -24,12 +29,12 @@
 <tr><th scope="row">Arterial blood</th><td data-l="Effect on light">Absorbs light, in a balance that depends on oxygen saturation.</td><td data-l="Changes with each heartbeat?">Yes. The arteries widen with each beat.</td></tr></tbody></table>
 <p class="note">Light between about 600 and 1000 nm passes through tissue far better than blue or green light, which is why pulse oximeters use red and infrared.</p></section>
 <section class="wrap sec" id="lab" aria-labelledby="lh"><p class="kicker">Simulation</p><h2 id="lh" style="margin-top:1rem">Send light through blood</h2>
-<ul class="try"><li>Set the wavelength to 660 nm and lower the oxygen saturation. The red light that gets through changes a lot.</li><li>Set it to 940 nm and do the same. The infrared light changes only a little, and in the opposite direction.</li><li>Move to 800 nm, where the two curves cross. The oxygen level makes almost no difference there.</li><li>Switch to Light through blood to see the whole spectrum at once.</li></ul>
-<div class="lab"><section class="chartp" aria-labelledby="ct"><div class="bar"><h3 id="ct">Light and hemoglobin</h3><span class="rd" id="rd" aria-hidden="true"></span><div class="modes" role="group" aria-label="Chart view"><button type="button" id="vA" aria-pressed="true">Absorption</button><button type="button" id="vB" aria-pressed="false">Light through blood</button></div></div><div id="chart"></div></section>
+<ul class="try"><li>Set the wavelength to 660 nm and lower the oxygen saturation. The red light that gets through changes a lot.</li><li>Set it to 940 nm and do the same. The infrared light changes only a little, and in the opposite direction.</li><li>Move to 800 nm, where the two curves cross. The oxygen level makes almost no difference there.</li><li>Switch to Light through blood to see the whole spectrum at once.</li><li>Move the artery widening slider and watch the heartbeat dip under it. A wider artery means a bigger dip, and a stronger pulse signal.</li></ul>
+<div class="lab"><section class="chartp" aria-labelledby="ct"><div class="bar"><h3 id="ct">Light and hemoglobin</h3><span class="rd" id="rd" aria-hidden="true"></span><div class="modes" role="group" aria-label="Chart view"><button type="button" id="vA" aria-pressed="true">Absorption</button><button type="button" id="vB" aria-pressed="false">Light through blood</button></div></div><div class="guide"><p id="gd" aria-live="polite"></p><button type="button" id="det" aria-pressed="false">Show more detail</button></div><div id="chart"></div></section>
 <aside class="ctl" aria-label="Light and blood controls"><h3>Controls</h3>
 <div class="c"><label for="nm">Wavelength of light</label><output id="o-nm" for="nm"></output><input id="nm" type="range" min="600" max="1000" step="10"/><small>Red light is near 660 nm. Infrared is near 940 nm.</small></div>
 <div class="c"><label for="so">Oxygen saturation</label><output id="o-so" for="so"></output><input id="so" type="range" min="50" max="100" step="1"/><small>The share of hemoglobin that is carrying oxygen.</small></div>
-<div class="c"><label for="dd">Artery widening per beat</label><output id="o-dd" for="dd"></output><input id="dd" type="range" min="2" max="20" step="1"/><small>How much the blood layer thickens at the peak of a pulse.</small></div>
+<div class="c"><label for="dd">Artery widening per beat</label><output id="o-dd" for="dd"></output><input id="dd" type="range" min="2" max="20" step="1"/><small>How much the blood layer thickens at the peak of a pulse.</small><div class="dip"><svg id="dip" viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true"></svg><p id="dip-t"></p><p class="z">Zoomed in: the dip is drawn much larger than it really is, so you can see it change.</p></div></div>
 <div class="pre" role="group" aria-labelledby="pl"><b id="pl">Jump to</b><div class="tabs" id="pre"></div></div></aside>
 <section class="read" aria-labelledby="rm"><h3 id="rm">Live measurements</h3><div class="big" aria-live="polite"><span class="v" id="rv"></span><span class="w" id="rg"></span></div><table><thead><tr><th scope="col"><span class="sr">Light</span></th><th scope="col">Absorption</th><th scope="col">Passes</th><th scope="col">Pulse size</th></tr></thead><tbody id="meas"></tbody></table><p class="note">Absorption is the molar extinction coefficient of the blood mixture, in L per mole per cm. Passes is the share of light that gets through the 1 mm blood layer. Pulse size is the fractional change in detected light at the peak of a beat. The ratio R compares the red pulse with the infrared pulse. You will use it in Laboratory 5.</p><p class="why" id="why" role="status"></p></section>
 <section class="dec" aria-labelledby="dh"><h3 id="dh">How the numbers are calculated</h3><p>The calculation uses hemoglobin at 150 grams per liter (2.33 millimoles per liter) in a layer of arterial blood 1 mm thick. These are round teaching values.</p><p class="calc" id="calc" style="white-space:normal"></p></section></div></section>
@@ -41,7 +46,7 @@
 </main><footer class="foot" id="site-footer"></footer><script src="assets/spectra.js"></script><script src="assets/quiz.js"></script><script>
 const $=id=>document.getElementById(id),f=(x,d)=>x.toFixed(d);
 const CONC=2.33e-3,D=.1;
-const st={nm:660,so:97,dd:10,view:'A'};
+const st={nm:660,so:97,dd:10,view:'A',det:false};
 const em=(l,s)=>s/100*eps(HO,l)+(1-s/100)*eps(HB,l),tr=(l,s)=>Math.pow(10,-em(l,s)*CONC*D),ac=(l,s)=>Math.LN10*em(l,s)*CONC*st.dd*1e-4;
 const PRE=[['nm',660,'Red LED (660 nm)'],['nm',940,'Infrared LED (940 nm)'],['nm',800,'Curves cross (800 nm)'],['so',97,'Healthy (97%)'],['so',85,'Low (85%)'],['so',70,'Very low (70%)']];
 $('pre').innerHTML=PRE.map(([k,v,n],i)=>`<button type="button" data-i="${i}" aria-pressed="false">${n}</button>`).join('');
@@ -65,11 +70,22 @@ function drawB(el){const W=Math.max(300,Math.round(el.clientWidth||600)),sm=W<56
  const lx=L+4;s+=`<line x1="${lx}" x2="${lx+26}" y1="16" y2="16" stroke="${COB}" stroke-width="3.6"/><text class="bl" x="${lx+34}" y="21">${sm?'Now: '+st.so+'%':'Current: '+st.so+'% oxygen'}</text>`;
  const l2=sm?lx+112:lx+212;s+=`<line x1="${l2}" x2="${l2+26}" y1="16" y2="16" stroke="${STL}" stroke-width="2.4" stroke-dasharray="7 5"/><text class="bl" x="${l2+34}" y="21">${sm?'At 100%':'Fully oxygenated (100%)'}</text>`;
  el.innerHTML=`<svg class="plot" viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Fraction of light passing through a 1 millimeter layer of arterial blood at ${st.so} percent oxygen, from 600 to 1000 nanometers. Compared with fully oxygenated blood, the red light changes much more than the infrared."><title>Light through blood</title>${s}</svg>`}
+/* The artery slider does not change the absorption chart (widening does not change how strongly blood absorbs).
+   It changes how much each heartbeat dims the light. This small picture shows that dip, zoomed in:
+   the box is scaled to the dip at the widest setting (20 µm) for the current color and oxygen level. */
+function drawDip(){const W=300,H=72,top=12,span=H-top-6,pk=st.dd/20,pts=[];
+ for(let i=0;i<=150;i++){const t=i/150*2.6,ph=t%1,b=ph<.18?Math.sin(ph/.18*Math.PI/2):ph<.42?1-.55*(ph-.18)/.24:ph<.5?.45+.12*Math.sin((ph-.42)/.08*Math.PI):.45*Math.exp(-(ph-.5)*5.5);
+  pts.push((i?'L':'M')+(i/150*W).toFixed(1)+','+(top+b*pk*span).toFixed(1))}
+ $('dip').innerHTML=`<line x1="0" x2="${W}" y1="${top}" y2="${top}" stroke="#C9D3E0" stroke-dasharray="3 3"/><line x1="0" x2="${W}" y1="${top+span}" y2="${top+span}" stroke="#E7ECF3"/><path d="${pts.join('')}" fill="none" stroke="#0B2A5B" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+ $('dip-t').textContent=`Light reaching the detector: each heartbeat dims the ${st.nm} nm light by ${f(100*ac(st.nm,st.so),2)}%.`}
 function render(){const sm=$('chart').clientWidth<560;
  for(const k of ['nm','so','dd'])$(k).value=st[k];$('o-nm').textContent=st.nm+' nm';$('o-so').textContent=st.so+'%';$('o-dd').textContent=st.dd+' µm';
  $('vA').setAttribute('aria-pressed',st.view==='A');$('vB').setAttribute('aria-pressed',st.view==='B');
  document.querySelectorAll('#pre button').forEach(b=>{const [k,v]=PRE[+b.dataset.i];b.setAttribute('aria-pressed',st[k]===v)});
- if(st.view==='A')spectraChart($('chart'),{sat:st.so/100,cursor:st.nm,h:sm?420:undefined});else drawB($('chart'));
+ if(st.view==='A')spectraChart($('chart'),{sat:st.so/100,cursor:st.nm,h:sm?420:undefined,plain:true,detail:st.det});else drawB($('chart'));
+ const g=st.view==='A'?'<b>How to read it:</b> a higher line means the blood blocks more of that color of light.':'<b>How to read it:</b> a higher line means more light gets through the blood.';if($('gd').innerHTML!==g)$('gd').innerHTML=g;
+ $('det').hidden=st.view!=='A';$('det').setAttribute('aria-pressed',st.det);$('det').textContent=st.det?'Show less detail':'Show more detail';
+ drawDip();
  const T=l=>100*tr(l,st.so),A=l=>100*ac(l,st.so),R=ac(660,st.so)/ac(940,st.so);
  $('rd').textContent=`${st.nm} nm: ${f(T(st.nm),0)}% passes`;
  const rows=[[`Chosen: ${st.nm} nm`,st.nm],['Red, 660 nm',660],['Infrared, 940 nm',940]];
@@ -79,9 +95,9 @@ function render(){const sm=$('chart').clientWidth<560;
  $('calc').innerHTML=`Light through the blood at ${st.nm} nm: A = ε × c × d = ${fmtE(e)} × ${CONC} × ${D} = ${f(a,3)}, so ${f(100*Math.pow(10,-a),0)}% passes.<br>Pulse size: 2.303 × ε × c × Δd = 2.303 × ${fmtE(e)} × ${CONC} × ${st.dd*1e-4} = ${f(A(st.nm),2)}%.`;
  clearTimeout(render.t);render.t=setTimeout(()=>{const h=eps(HB,st.nm),o=eps(HO,st.nm),big=h>o,q=Math.max(h,o)/Math.min(h,o),dr=T(660)-100*tr(660,100),di=T(940)-100*tr(940,100);
   const mv=(x,n)=>Math.abs(x)<.5?`about the same ${n} light`:`${f(Math.abs(x),0)} points ${x>0?'more':'less'} ${n} light`;
-  $('why').textContent=`At ${st.nm} nm, ${big?'deoxygenated':'oxygenated'} hemoglobin absorbs about ${f(q,1)} times more than ${big?'oxygenated':'deoxygenated'}. Compared with fully oxygenated blood, your oxygen setting lets through ${mv(dr,'red')} and ${mv(di,'infrared')}. The two colors move by different amounts, and that difference is what the device reads.`},350)}
+  $('why').textContent=`At ${st.nm} nm, blood ${big?'without':'with'} oxygen absorbs about ${f(q,1)} times more than blood ${big?'with':'without'} oxygen. Compared with fully oxygenated blood, your oxygen setting lets through ${mv(dr,'red')} and ${mv(di,'infrared')}. The two colors move by different amounts, and that difference is what the device reads.`},350)}
 for(const k of ['nm','so','dd'])$(k).addEventListener('input',e=>{st[k]=+e.target.value;render()});
-$('vA').onclick=()=>{st.view='A';render()};$('vB').onclick=()=>{st.view='B';render()};
+$('vA').onclick=()=>{st.view='A';render()};$('det').onclick=()=>{st.det=!st.det;render()};$('vB').onclick=()=>{st.view='B';render()};
 $('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [k,v]=PRE[+b.dataset.i];st[k]=v;render()});
 let lw=0;new ResizeObserver(()=>{const w=$('chart').clientWidth;if(Math.abs(w-lw)>2){lw=w;render()}}).observe($('chart').parentElement);render();
 </script></body></html>
