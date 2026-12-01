@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="description" content="Take a fingertip pulse oximeter apart. Click each part to see what it does, and follow the signal from the LEDs to the number on the screen."/><meta name="theme-color" content="#0B2A5B"/><meta property="og:title" content="Take a Pulse Oximeter Apart | Inside MedTech"/><meta property="og:description" content="An explorable diagram of a typical fingertip pulse oximeter: every part, what it does, and how the signal travels."/><meta property="og:type" content="website"/><link rel="canonical" href="https://johnjones8.github.io/Inside-MedTech/pulse-oximeter-explorer.html"/><meta property="og:url" content="https://johnjones8.github.io/Inside-MedTech/pulse-oximeter-explorer.html"/><meta property="og:site_name" content="Inside MedTech"/><meta property="og:image" content="https://johnjones8.github.io/Inside-MedTech/assets/og.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Inside MedTech: a finger-clip sensor diagram and a pulse waveform"/><meta name="twitter:card" content="summary_large_image"/><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/><title>Take a Pulse Oximeter Apart | Inside MedTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/lab.css"/>
+<style>
+/* explorer: diagram on the left, the selected part on the right, the parts lists below the diagram */
+.xp{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"fig panel" "lists panel";gap:1.5rem 2rem;align-items:start;margin-top:2rem}.xfig{grid-area:fig}.xlists{grid-area:lists}.xpanel{grid-area:panel}
+.xfig{border:1px solid var(--rule);background:#fff;padding:1rem 1rem .8rem}
+.xbar{display:flex;justify-content:space-between;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:.8rem;margin-bottom:.6rem}
+.xbar p{font-size:.9375rem;color:var(--mute)}
+.xsvg{display:block;width:100%;height:auto}
+.xsvg .pt{cursor:pointer}.xsvg .pt:hover .hv{stroke:#1C55B0}
+.xsvg .halo{fill:none;stroke:#1C55B0;stroke-width:2.5;stroke-dasharray:7 5;rx:10}
+.xsvg .mk circle,.xsvg .mk rect{fill:#fff;stroke:#1C55B0;stroke-width:2.2}.xsvg .mk text{font:600 15px var(--sans);fill:#1C55B0;text-anchor:middle}
+.xsvg .on .mk circle,.xsvg .on .mk rect{fill:#1C55B0}.xsvg .on .mk text{fill:#fff}
+.xsvg .xl{font:500 13px var(--mono);fill:#4A5F7A}
+.xcap{font-size:.875rem;color:var(--mute);margin-top:.6rem}
+.xpanel{border-top:2px solid var(--atl);padding-top:1rem;position:sticky;top:5.5rem}
+.xpanel .st{color:var(--cob)}.xpanel h3{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:.6rem 0 .8rem;line-height:1.1}
+.xpanel p{margin-top:.7rem}.xpanel .also{font-size:.9375rem;color:var(--mute)}
+.xnav{display:flex;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap}
+.xnav button,.xlist button{min-height:44px;padding:0 1rem;font:600 .9375rem var(--sans);background:#fff;color:var(--cob);border:1.5px solid var(--cob);border-radius:8px;cursor:pointer;text-align:left}
+.xnav button:hover,.xlist button:hover{background:var(--tint)}
+.xnav button:disabled{opacity:.45;cursor:default;background:#fff}
+.xlist button[aria-current=true]{background:var(--cob);color:#fff}
+.xlists{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem 2rem}
+.xlists h3{font:500 .875rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:.6rem}
+.xlist{list-style:none;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.xlist button{width:100%;display:flex;gap:.7rem;align-items:center;border-color:var(--rule);color:var(--atl);font-weight:500}
+.xlist button b{font:600 .8125rem var(--mono);color:var(--cob);min-width:1.4em}
+.xlist button[aria-current=true] b{color:#fff}
+.tim{margin-top:1rem;border:1px solid var(--rule);border-radius:8px;padding:.7rem .8rem}.tim svg{display:block;width:100%;height:auto}
+.tim p{font-size:.8125rem;color:var(--mute);margin-top:.3rem}
+.golab{display:inline-block;margin-top:1rem;font-weight:600}
+@media (max-width:900px){.xp{grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "panel" "lists"}.xpanel{position:static}.xlists{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.xlist{flex-direction:row;flex-wrap:wrap}.xlist li{flex:0 1 auto}.xlist button{width:auto;padding:0 .8rem;gap:.45rem}.xbar p{display:none}}
+@media (prefers-reduced-motion:reduce){.xsvg *{transition:none!important}}
+</style></head><body data-page="lab"><a class="skip" href="#main">Skip to content</a><header class="nav" id="site-header"></header><script src="assets/site.js"></script>
+<main id="main">
+<header class="wrap head"><p class="kicker">Explore the device · Inside a Pulse Oximeter</p><h1>Take a Pulse Oximeter Apart</h1><p class="lede">Open up a fingertip pulse oximeter and see every part. Click a part to learn what it does, or follow the signal step by step from the batteries to the number on the screen.</p>
+<p class="synth"><strong>This is a typical design, simplified.</strong> The drawing is original and not to scale, and it is not a copy of any real brand. Real models differ in layout, and some combine or add parts.</p><p class="actions"><a class="btn" href="#explore">Start exploring</a></p></header>
+
+<section class="wrap sec" id="explore" aria-labelledby="xh"><p class="kicker">Explorable</p><h2 id="xh" style="margin-top:1rem">Inside the clip</h2>
+<div class="xp">
+<figure class="xfig" style="margin:0"><div class="xbar"><p>Click a part, or use the lists below.</p><div class="modes" role="group" aria-label="View"><button type="button" id="vA" aria-pressed="true">Assembled</button><button type="button" id="vB" aria-pressed="false">Opened up</button></div></div>
+<svg class="xsvg" id="xsvg" viewBox="50 195 760 365" role="img" aria-labelledby="xt"><title id="xt">Cutaway side view of a fingertip pulse oximeter clipped on a finger. The top half holds the display, the circuit board with its chips, and the two LEDs. The bottom half holds the photodiode and the batteries. A spring hinge joins the halves.</title>
+<g transform="translate(0,70)">
+ <!-- bottom half of the case -->
+ <g class="pt" data-p="shell" id="g-shellB" data-d="90"><rect class="hv" x="150" y="338" width="590" height="132" rx="44" fill="#F4F7FB" stroke="#0B2A5B" stroke-width="2"/><text class="xl" x="175" y="458">bottom half</text></g>
+ <!-- top half of the case -->
+ <g class="pt" data-p="shell" id="g-shellT" data-d="-200"><rect class="hv" x="150" y="150" width="590" height="112" rx="44" fill="#F4F7FB" stroke="#0B2A5B" stroke-width="2"/><rect x="296" y="146" width="248" height="8" rx="3" fill="#C9D3E0"/><text class="xl" x="168" y="250">top half</text></g>
+ <!-- spring hinge -->
+ <g class="pt fx" data-p="clip" id="g-hinge" data-d="0"><rect class="hv" x="728" y="246" width="62" height="108" rx="14" fill="#fff" stroke="#0B2A5B" stroke-width="2"/><path d="M745 262 L770 270 L745 280 L770 290 L745 300 L770 310 L745 320 L770 330 L745 338" fill="none" stroke="#4A5F7A" stroke-width="2.4" stroke-linejoin="round"/><circle cx="776" cy="300" r="6" fill="#0B2A5B"/></g>
+ <!-- flexible cable from the photodiode around the hinge to the board -->
+ <g class="pt fx" data-p="flex" id="g-flex" data-d="0"><path class="hv" d="M442 347 H690 C722 347 724 300 724 280 C724 236 712 212 690 212 H690" fill="none" stroke="#6F8FAF" stroke-width="5" stroke-linecap="round"/></g>
+ <!-- batteries -->
+ <g class="pt" data-p="batt" id="g-batt" data-d="190"><rect class="hv" x="230" y="395" width="196" height="40" rx="12" fill="#fff" stroke="#0B2A5B" stroke-width="2"/><rect x="426" y="407" width="8" height="16" rx="2" fill="#0B2A5B"/><rect class="hv" x="444" y="395" width="196" height="40" rx="12" fill="#fff" stroke="#0B2A5B" stroke-width="2"/><rect x="640" y="407" width="8" height="16" rx="2" fill="#0B2A5B"/><text class="xl" x="328" y="420" text-anchor="middle">AAA</text><text class="xl" x="542" y="420" text-anchor="middle">AAA</text>
+  <g class="mk"><circle cx="684" cy="415" r="15"/><text x="684" y="420">1</text></g></g>
+ <!-- photodiode -->
+ <g class="pt" data-p="pd" id="g-pd" data-d="40"><rect class="hv" x="406" y="338" width="38" height="16" rx="3" fill="#0B2A5B" stroke="#0B2A5B" stroke-width="2"/><rect x="414" y="341" width="22" height="7" rx="1.5" fill="#6F8FAF"/>
+  <g class="mk"><circle cx="425" cy="373" r="15"/><text x="425" y="378">5</text></g></g>
+ <!-- fingertip -->
+ <g class="pt" data-p="finger" id="g-finger" data-d="0"><path class="hv" d="M60 268 H520 C565 268 592 284 592 300 C592 316 565 332 520 332 H60" fill="#EFD8CB" stroke="#9C7B6B" stroke-width="2"/><path d="M468 270 C500 265 540 267 566 279" fill="none" stroke="#9C7B6B" stroke-width="2" stroke-linecap="round"/>
+  <g class="mk"><circle cx="200" cy="300" r="15"/><text x="200" y="305">4</text></g></g>
+ <!-- light path from the LEDs to the photodiode (assembled view only) -->
+ <g class="fx" id="g-beam" data-d="0" aria-hidden="true"><path d="M418 258 L414 338" stroke="#C23B2B" stroke-width="2.4" stroke-dasharray="5 5"/><path d="M432 258 L436 338" stroke="#0B2A5B" stroke-width="2.4" stroke-dasharray="5 5"/></g>
+ <!-- LEDs -->
+ <g class="pt" data-p="leds" id="g-leds" data-d="-50"><line x1="415" x2="415" y1="216" y2="240" stroke="#4A5F7A" stroke-width="2"/><line x1="435" x2="435" y1="216" y2="240" stroke="#4A5F7A" stroke-width="2"/><rect class="hv" x="404" y="240" width="42" height="18" rx="4" fill="#fff" stroke="#0B2A5B" stroke-width="2"/><circle cx="417" cy="249" r="5" fill="#C23B2B"/><circle cx="433" cy="249" r="5" fill="#0B2A5B"/>
+  <g class="mk"><circle cx="476" cy="240" r="15"/><text x="476" y="245">3</text></g></g>
+ <!-- circuit board -->
+ <g class="pt" data-p="pcb" id="g-pcb" data-d="-80"><rect class="hv" x="190" y="204" width="510" height="12" rx="3" fill="#DCE6F2" stroke="#0B2A5B" stroke-width="2"/><path d="M270 210 H300 M540 210 H580 M650 210 H690" stroke="#6F8FAF" stroke-width="1.6"/></g>
+ <!-- analog front end chip: LED driver, amplifier, converter -->
+ <g class="pt" data-p="afe" id="g-afe" data-d="-80"><rect class="hv" x="215" y="191" width="52" height="13" rx="2" fill="#0B2A5B" stroke="#0B2A5B" stroke-width="2"/><path d="M221 204v4M231 204v4M241 204v4M251 204v4M261 204v4" stroke="#0B2A5B" stroke-width="1.6"/>
+  <g class="mk"><rect x="214" y="160" width="54" height="26" rx="13"/><text x="241" y="178">2·6·7</text></g></g>
+ <!-- microcontroller -->
+ <g class="pt" data-p="mcu" id="g-mcu" data-d="-80"><rect class="hv" x="582" y="189" width="62" height="15" rx="2" fill="#0B2A5B" stroke="#0B2A5B" stroke-width="2"/><path d="M590 204v4M600 204v4M610 204v4M620 204v4M630 204v4" stroke="#0B2A5B" stroke-width="1.6"/>
+  <g class="mk"><circle cx="613" cy="172" r="15"/><text x="613" y="177">8</text></g></g>
+ <!-- display -->
+ <g class="pt" data-p="disp" id="g-disp" data-d="-90"><rect class="hv" x="300" y="160" width="240" height="38" rx="4" fill="#0B2A5B" stroke="#0B2A5B" stroke-width="2"/><text x="330" y="187" style="font:500 22px var(--mono);fill:#fff">98</text><text x="361" y="186" style="font:500 11px var(--mono);fill:#C9D3E0">%SpO₂</text><text x="440" y="187" style="font:500 22px var(--mono);fill:#fff">72</text><text x="471" y="186" style="font:500 11px var(--mono);fill:#C9D3E0">bpm</text>
+  <g class="mk"><circle cx="562" cy="179" r="15"/><text x="562" y="184">9</text></g></g>
+ <!-- power button -->
+ <g class="pt" data-p="btn" id="g-btn" data-d="-200"><rect class="hv" x="588" y="138" width="40" height="12" rx="5" fill="#fff" stroke="#0B2A5B" stroke-width="2"/></g>
+</g></svg>
+<figcaption class="xcap">Original schematic, not to scale. The numbers follow the signal. One chip (2·6·7) does three of the steps. The readings on the screen are an example.</figcaption></figure>
+<div class="xlists"><div><h3 id="sl">Follow the signal</h3><ol class="xlist" id="steps" aria-labelledby="sl"></ol></div><div><h3 id="ol">Other parts</h3><ul class="xlist" id="others" aria-labelledby="ol"></ul></div></div>
+<aside class="xpanel" aria-label="Selected part"><div id="info" aria-live="polite"></div>
+<div class="xnav"><button type="button" id="prev">← Previous step</button><button type="button" id="next">Next step →</button></div></aside>
+</div></section>
+
+<section class="wrap sec" aria-labelledby="sh"><p class="kicker">The whole path</p><h2 id="sh" style="margin:1rem 0 .6rem">From batteries to a number, in one breath</h2>
+<p style="max-width:42em">The batteries power a chip that flashes a red and an infrared LED in turns. The light crosses your fingertip, where blood absorbs some of it, a little more with each heartbeat. A photodiode turns what gets through into a tiny current. The same chip amplifies that current and turns it into numbers. The microcontroller cleans up the numbers, finds the heartbeats, compares the two colors, and shows the result on the display.</p>
+<h3 style="margin:3rem 0 1.4rem">Check your understanding</h3><div id="quiz"></div></section>
+
+<section class="wrap sec" aria-labelledby="lm"><p class="kicker">Limitations</p><h2 id="lm" style="margin:1rem 0 1rem">What this diagram leaves out</h2>
+<ul class="try"><li>Real devices differ. Some use separate chips for the LED driver, amplifier, and converter, and some add a motion sensor, a wireless radio, or a rechargeable battery.</li><li>The parts are not to scale. The LEDs and photodiode are only a few millimeters across.</li><li>Hospital pulse oximeters often use a sensor on a cable, with the electronics in a separate monitor. The steps are the same.</li><li>The software is described only in outline. How a manufacturer filters the signal and calibrates the result is usually not public.</li></ul>
+<p class="synth" style="margin-top:2.5rem"><strong>Educational use only.</strong> This page explains how a typical device works. It is not instructions for building or repairing one, and it cannot be used for any medical decision.</p>
+<nav class="pn" aria-label="Previous and next"><a href="pulse-oximeter.html"><small>Back to</small><b>Inside a Pulse Oximeter</b></a><a class="nx" href="lab-light.html"><small>Next: Laboratory 1</small><b>Light and Tissue Interaction</b></a></nav></section>
+</main><footer class="foot" id="site-footer"></footer>
+<script src="assets/quiz.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+/* The parts. "g" is the drawing group to highlight. Steps follow the signal in order. */
+const STEPS=[
+ {id:'batt',g:'batt',n:'Batteries',t:'Power for everything. Most fingertip models run on two AAA batteries, about 3 volts together. A small regulator circuit keeps the voltage steady for the electronics as the batteries run down.'},
+ {id:'drv',g:'afe',n:'LED driver',chip:1,t:'Switches the two LEDs on one at a time in a fast repeating cycle: red, then infrared, then both off. It also sets the current through each LED, which sets how bright it shines.',x:'The moment with both LEDs off lets the device measure room light alone, so it can subtract it later.',tim:1},
+ {id:'leds',g:'leds',n:'Red and infrared LEDs',t:'Two tiny lights, often in one small package. One is red, near 660 nm. The other is infrared, near 940 nm, which your eyes cannot see.',x:'Blood with oxygen and blood without oxygen absorb these two colors differently. Comparing them is what reveals the oxygen level.',lab:['lab-light.html','Laboratory 1: Light and Tissue Interaction']},
+ {id:'finger',g:'finger',n:'Your fingertip',t:'The light passes through skin, tissue, bone, and blood. Most of it is absorbed or scattered, and only a small part reaches the other side.',x:'With each heartbeat the arteries widen slightly, so a little more blood is in the way and the light dims a little. That small, regular dip is the pulse signal.',lab:['ppg-signal-explorer.html','Laboratory 2: PPG Signal Explorer']},
+ {id:'pd',g:'pd',n:'Photodiode',t:'A light sensor opposite the LEDs. It turns the light that gets through into a tiny electric current: more light, more current.',x:'It cannot tell red from infrared. That is why the LEDs take turns: the device knows which one was on at each moment.',lab:['ppg-signal-explorer.html','Laboratory 2: PPG Signal Explorer']},
+ {id:'amp',g:'afe',n:'Amplifier',chip:1,t:'The photodiode current is tiny, often a few millionths of an amp or less. A type of amplifier called a transimpedance amplifier turns that current into a voltage big enough to measure.',x:'The pulse is only a small ripple on top of a large steady signal, so any electrical noise added here matters.',lab:['lab-noise.html','Laboratory 3: Noise and Signal Quality']},
+ {id:'adc',g:'afe',n:'Analog-to-digital converter',chip:1,t:'Measures the voltage many times each second and turns each measurement into a number. From here on, the signal is a list of numbers that software can work with.'},
+ {id:'mcu',g:'mcu',n:'Microcontroller',t:'A small computer on a chip that runs the device software. It sorts the readings into red and infrared, subtracts room light, filters out noise, and finds each heartbeat to count the pulse rate.',x:'It then compares the size of the red pulse with the infrared pulse (the ratio R). A calibration table, built from studies on volunteers, turns R into an oxygen saturation estimate.',lab:['lab-filter.html','Laboratory 4: Filtering and Peak Detection'],lab2:['lab-calibration.html','Laboratory 5: Calibration and SpO₂ Estimation']},
+ {id:'disp',g:'disp',n:'Display',t:'Shows the oxygen saturation (SpO₂) and the pulse rate, and often a bar or wave that moves with each beat.',x:'The numbers are usually averaged over several seconds to steady them, so they lag a little behind fast changes.',lab:['pulse-oximeter.html#evaluate','Where a pulse oximeter falls short']}];
+const OTHERS=[
+ {id:'afe',g:'afe',n:'Front-end chip',t:'In many devices one chip, called an analog front end, does three jobs: it drives the LEDs (step 2), amplifies the photodiode signal (step 6), and converts it to numbers (step 7).',x:'Putting these together on one chip saves space and battery power, and keeps the delicate signal path short.'},
+ {id:'pcb',g:'pcb',n:'Circuit board',t:'A thin board that holds the chips and connects them. Copper paths on and inside the board carry power and signals between the parts.'},
+ {id:'flex',g:'flex',n:'Flexible cable',t:'A thin, bendable ribbon of wires. In many designs it carries the photodiode signal from the bottom half, around the hinge, to the circuit board in the top half.'},
+ {id:'clip',g:'hinge',n:'Spring and hinge',t:'A spring holds the two halves closed on your finger.',x:'It has to press firmly enough to keep the sensor still and block room light, but not so hard that it squeezes the fingertip.'},
+ {id:'shell',g:'shellT',n:'Case',t:'The plastic case holds everything in place and blocks most room light from reaching the photodiode.',x:'Bright room light or sunlight leaking in adds to the signal and can disturb the reading.'},
+ {id:'btn',g:'btn',n:'Power button',t:'Turns the device on. Many models switch off by themselves a few seconds after the finger is removed, to save the batteries.'}];
+const ALL=[...STEPS,...OTHERS];
+/* clicking the drawing: which entry each drawing part opens */
+const FROM_DRAWING={batt:'batt',afe:'afe',leds:'leds',finger:'finger',pd:'pd',mcu:'mcu',disp:'disp',pcb:'pcb',flex:'flex',clip:'clip',shell:'shell',btn:'btn'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('steps').innerHTML=STEPS.map((s,i)=>`<li><button type="button" data-id="${s.id}" aria-current="false"><b>${i+1}</b>${esc(s.n)}</button></li>`).join('');
+$('others').innerHTML=OTHERS.map(s=>`<li><button type="button" data-id="${s.id}" aria-current="false"><b>·</b>${esc(s.n)}</button></li>`).join('');
+const TIM=`<div class="tim"><svg viewBox="0 0 300 54" aria-hidden="true">${[0,1,2].map(k=>{const x=10+k*96;return `<rect x="${x}" y="10" width="26" height="22" rx="2" fill="#C23B2B"/><rect x="${x+32}" y="10" width="26" height="22" rx="2" fill="#0B2A5B"/><rect x="${x+64}" y="10" width="26" height="22" rx="2" fill="none" stroke="#C9D3E0" stroke-dasharray="3 3"/>`}).join('')}<line x1="6" x2="294" y1="38" y2="38" stroke="#C9D3E0"/><text x="10" y="51" style="font:500 10px var(--mono);fill:#4A5F7A">red · infrared · both off · repeat</text></svg><p>The cycle repeats many times each second, far too fast to see.</p></div>`;
+let cur='batt';
+function select(id,fromDrawing){cur=id;const p=ALL.find(x=>x.id===id),si=STEPS.findIndex(x=>x.id===id);
+ const head=si>=0?`Step ${si+1} of ${STEPS.length} · Follow the signal`:'Other part';
+ const labs=[p.lab,p.lab2].filter(Boolean).map(([h,n])=>`<a class="golab" href="${h}">${/^Lab/.test(n)?'Try it in ':'Read: '}${esc(n)} →</a>`).join('<br>');
+ $('info').innerHTML=`<p class="st">${head}</p><h3>${esc(p.n)}</h3>${p.chip?'<p class="also">Inside the front-end chip, marked 2·6·7 in the drawing.</p>':''}<p>${esc(p.t)}</p>${p.x?`<p>${esc(p.x)}</p>`:''}${p.tim?TIM:''}${labs}`;
+ document.querySelectorAll('.xlist button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===id));
+ /* highlight the part in the drawing */
+ document.querySelectorAll('.xsvg .pt, .xsvg .fx').forEach(g=>g.classList.remove('on'));document.querySelectorAll('.xsvg .halo').forEach(h=>h.remove());
+ const g=$('g-'+p.g);if(g){g.classList.add('on');const mk=g.querySelector('.mk');if(mk)mk.style.display='none';const bb=g.getBBox();if(mk)mk.style.display='';
+  const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','halo');r.setAttribute('x',bb.x-7);r.setAttribute('y',bb.y-7);r.setAttribute('width',bb.width+14);r.setAttribute('height',bb.height+14);r.setAttribute('rx',10);g.insertBefore(r,g.firstChild)}
+ $('prev').disabled=si===0;$('next').textContent=si<0?'Follow the signal →':si===STEPS.length-1?'Back to step 1 →':'Next step →';$('prev').hidden=si<0}
+$('next').onclick=()=>{const si=STEPS.findIndex(x=>x.id===cur);select(STEPS[si<0||si===STEPS.length-1?0:si+1].id)};
+$('prev').onclick=()=>{const si=STEPS.findIndex(x=>x.id===cur);if(si>0)select(STEPS[si-1].id)};
+document.querySelectorAll('.xlist').forEach(l=>l.addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.id)}));
+document.querySelectorAll('.xsvg .pt').forEach(g=>g.addEventListener('click',()=>select(FROM_DRAWING[g.dataset.p],1)));
+/* Assembled / Opened up: each part slides by its data-d, and the view zooms out to fit */
+const VA=[50,195,760,365],VB=[50,5,760,700],svg=$('xsvg'),parts=[...svg.querySelectorAll('[data-d]')];let t=0,anim;
+function frame(k){const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;svg.setAttribute('viewBox',VA.map((a,i)=>a+(VB[i]-a)*e).join(' '));
+ parts.forEach(g=>{const d=+g.dataset.d;g.setAttribute('transform',`translate(0,${d*e})`);if(g.classList.contains('fx'))g.style.opacity=g.id==='g-beam'||g.id==='g-flex'||g.id==='g-hinge'?Math.max(0,1-e*2):1})}
+function setView(open){$('vA').setAttribute('aria-pressed',!open);$('vB').setAttribute('aria-pressed',open);const to=open?1:0;cancelAnimationFrame(anim);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){t=to;frame(t);return}
+ const from=t,start=performance.now(),dur=650;const step=now=>{const k=Math.min(1,(now-start)/dur);t=from+(to-from)*k;frame(t);if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+$('vA').onclick=()=>setView(false);$('vB').onclick=()=>setView(true);
+frame(0);select('batt');
+Quiz.mount($('quiz'),[
+{q:'Why do the red and infrared LEDs take turns instead of shining together?',o:['Shining together would overheat the finger.','The photodiode cannot tell the two colors apart, so taking turns lets the device know which color each reading belongs to.','The batteries can only power one LED at a time.','Infrared light would block the red light.'],a:1,e:'One photodiode sees both colors. Because the LED driver switches them on in a known order, the device can sort every reading into red or infrared.'},
+{q:'What does the photodiode do?',o:['It makes the red and infrared light.','It turns light into a small electric current.','It stores the readings for later.','It shows the pulse rate.'],a:1,e:'More light reaching the photodiode means more current. That current is the raw signal the rest of the device works on.'},
+{q:'Why does the device also take readings with both LEDs off?',o:['To save battery power between beats.','To measure the room light, so it can be subtracted from the other readings.','To give the photodiode time to cool down.','To check that the finger is still there.'],a:1,e:'Room light reaches the photodiode too. Measuring it on its own and subtracting it leaves only the light from the LEDs.'},
+{q:'Which part turns the ratio R into an oxygen saturation number?',o:['The photodiode','The amplifier','The microcontroller, using a calibration table built from volunteer studies','The display'],a:2,e:'The microcontroller runs the software. The link between R and SpO₂ is not worked out from first principles: it comes from calibration studies, which you can explore in Laboratory 5.'}]);
+}
+</script></body></html>
