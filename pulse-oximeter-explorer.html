@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="description" content="Explore a fingertip pulse oximeter in 3D. Rotate it, open it up, and select each component to see what it does and how it connects to the body."/><meta name="theme-color" content="#0B2A5B"/><meta property="og:title" content="Pulse Oximeter Device Explorer | Inside MedTech"/><meta property="og:description" content="A 3D, take-it-apart look inside a fingertip pulse oximeter, from the LEDs to the display."/><meta property="og:type" content="website"/><link rel="canonical" href="https://johnjones8.github.io/Inside-MedTech/pulse-oximeter-explorer.html"/><meta property="og:url" content="https://johnjones8.github.io/Inside-MedTech/pulse-oximeter-explorer.html"/><meta property="og:site_name" content="Inside MedTech"/><meta property="og:image" content="https://johnjones8.github.io/Inside-MedTech/assets/og.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Inside MedTech: a finger-clip sensor diagram and a pulse waveform"/><meta name="twitter:card" content="summary_large_image"/><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/><title>Pulse Oximeter Device Explorer | Inside MedTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/lab.css"/>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
+<style>
+/* Device explorer layout: a large 3D viewport, with the selected part and the parts list beside it (below it on phones) */
+.dx{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-areas:"vp panel" "vp list";grid-template-rows:auto 1fr;gap:1.2rem 2rem;margin-top:1.8rem;align-items:start}
+.vpw{grid-area:vp;border:1px solid var(--rule);background:#fff;position:sticky;top:5rem}
+.tb{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.7rem .8rem;border-bottom:1px solid var(--rule)}
+.tb .modes{margin:0}.tb .ex{display:flex;align-items:center;gap:.5rem;flex:1 1 180px;min-width:160px}
+.tb .ex label{font:500 .8125rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.tb .ex input{flex:1}
+.tb .ex output{font:500 .875rem var(--mono);color:var(--atl);min-width:3.2em;text-align:right}
+.tbtn{min-height:40px;padding:0 .9rem;font:600 .9375rem var(--sans);background:#fff;color:var(--cob);border:1.5px solid var(--rule);border-radius:8px;cursor:pointer}
+.tbtn:hover{border-color:var(--cob)}.tbtn[aria-pressed=true]{background:var(--cob);color:#fff;border-color:var(--cob)}.tbtn:disabled{opacity:.45;cursor:default}
+.vp{position:relative;height:clamp(360px,62vh,640px);background:#F7F9FC;touch-action:none}
+.vp canvas{display:block;width:100%;height:100%;outline:none}.vp canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--cob)}
+.vp .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;color:var(--mute);font-size:1rem}
+.vtag{position:absolute;transform:translate(-50%,calc(-100% - 7px));background:#fff;border:1.5px solid var(--cob);border-radius:8px;padding:.25rem .6rem;font:600 .875rem var(--sans);color:var(--atl);white-space:nowrap;pointer-events:none}
+.vring{position:absolute;transform:translate(-50%,-50%);border:2px solid var(--cob);border-radius:50%;pointer-events:none}
+.vtag::after{content:"";position:absolute;left:50%;bottom:-7px;width:1.5px;height:7px;background:var(--cob)}
+.vhelp{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:.55rem .8rem;border-top:1px solid var(--rule);font:500 .8125rem var(--mono);color:var(--mute)}
+.dpanel{grid-area:panel;border-top:2px solid var(--atl);padding-top:1rem}
+.dpanel .st{color:var(--cob)}.dpanel h3{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:.5rem 0 .3rem;line-height:1.1}
+.dpanel .loc{font-size:.9375rem;color:var(--mute)}.dpanel p{margin-top:.8rem}
+.pact{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.plist{grid-area:list}
+.plist label{display:block;font:500 .8125rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:.4rem}
+.plist input[type=search]{width:100%;min-height:44px;padding:0 .8rem;font:400 1rem var(--sans);border:1.5px solid var(--rule);border-radius:8px;color:var(--ink);background:#fff}
+.plist input[type=search]:focus{outline:2px solid var(--cob);outline-offset:1px;border-color:var(--cob)}
+.pg{margin-top:1rem}.pg h4{font:500 .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:.4rem}
+.pg ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.pg button{min-height:40px;padding:0 .8rem;font:500 .9375rem var(--sans);background:#fff;color:var(--atl);border:1.5px solid var(--rule);border-radius:8px;cursor:pointer}
+.pg button:hover{border-color:var(--cob)}.pg button[aria-current=true]{background:var(--cob);color:#fff;border-color:var(--cob)}
+.none{color:var(--mute);font-size:.9375rem;margin-top:.8rem}
+@media (max-width:900px){.dx{grid-template-columns:minmax(0,1fr);grid-template-areas:"vp" "panel" "list";grid-template-rows:none}.vpw{position:static}.vp{height:clamp(300px,50vh,460px)}}
+</style></head><body data-page="lab"><a class="skip" href="#main">Skip to content</a><header class="nav" id="site-header"></header><script src="assets/site.js"></script>
+<main id="main">
+<header class="wrap head"><p class="kicker"><a href="pulse-oximeter.html" style="color:inherit">Inside a Pulse Oximeter</a> · Device explorer</p><h1>Pulse Oximeter Device Explorer</h1><p class="lede">Turn a fingertip pulse oximeter around in 3D, open it up, and select any part to see what it does, how it works, and how it connects to the body.</p>
+<p class="synth"><strong>This is a representative model, not a real product.</strong> It is built from simple shapes to show a typical fingertip design. Sizes are approximate, and real devices differ in layout and parts.</p></header>
+
+<section class="wrap" id="explore" aria-labelledby="xh" style="padding-top:clamp(2rem,4vw,3rem)"><h2 class="sr" id="xh">3D device explorer</h2>
+<div class="dx">
+ <div class="vpw">
+  <div class="tb" role="toolbar" aria-label="Model controls">
+   <div class="modes" role="group" aria-label="View"><button type="button" data-v="exterior" aria-pressed="true">Exterior</button><button type="button" data-v="internal" aria-pressed="false">Internal</button><button type="button" data-v="exploded" aria-pressed="false">Exploded</button></div>
+   <div class="ex"><label for="exs">Explode</label><input type="range" id="exs" min="0" max="100" value="0"/><output for="exs" id="exo">0%</output></div>
+   <button type="button" class="tbtn" id="reset">Reset</button>
+  </div>
+  <div class="vp" id="vp"><div class="msg" id="msg">Loading the 3D model…</div><div class="vring" id="vring" hidden></div><div class="vtag" id="vtag" hidden></div></div>
+  <div class="vhelp" aria-hidden="true"><span id="hlp">Drag to rotate · Scroll to zoom · Right-drag to pan · Arrow keys work too</span><span>Click a part to select it</span></div>
+ </div>
+ <aside class="dpanel" aria-label="Selected part"><div id="info" aria-live="polite"></div>
+  <div class="pact"><button type="button" class="tbtn" id="iso" aria-pressed="false" disabled>Isolate this part</button><button type="button" class="tbtn" id="all" disabled>Show whole device</button></div></aside>
+ <div class="plist"><label for="q">Find a part</label><input type="search" id="q" placeholder="Search, for example LED" autocomplete="off"/><div id="groups"></div><p class="none" id="none" hidden>No parts match that search.</p></div>
+</div>
+</section>
+</main><footer class="foot" id="site-footer"></footer>
+<script type="module">
+import {device} from './assets/devices/pulse-oximeter.js';
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=device.components, cats=[...new Set(C.map(c=>c.cat))];
+/* parts list, grouped by category, with search */
+$('groups').innerHTML=cats.map(cat=>`<div class="pg" data-cat="${esc(cat)}"><h4>${esc(cat)}</h4><ul>${C.filter(c=>c.cat===cat).map(c=>`<li><button type="button" data-id="${c.id}" aria-current="false">${esc(c.name)}</button></li>`).join('')}</ul></div>`).join('');
+$('q').addEventListener('input',()=>{const q=$('q').value.trim().toLowerCase();let any=0;
+ document.querySelectorAll('.pg').forEach(g=>{let n=0;g.querySelectorAll('li').forEach(li=>{const c=C.find(x=>x.id===li.firstChild.dataset.id);const ok=!q||(c.name+' '+c.cat+' '+c.sum).toLowerCase().includes(q);li.hidden=!ok;n+=ok});g.hidden=!n;any+=n});$('none').hidden=!!any});
+let ex=null,view='exterior';
+function show(id,iso){const c=C.find(x=>x.id===id);
+ document.querySelectorAll('.pg button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===id));
+ $('iso').disabled=!id||!ex;$('all').disabled=!id;$('iso').setAttribute('aria-pressed',!!iso);$('iso').textContent=iso?'Stop isolating':'Isolate this part';
+ if(!c){$('info').innerHTML=`<p class="st">Select a part</p><h3>${esc(device.title)}</h3><p>Tap a part on the model, or choose one from the list. Use <b>Exploded</b> to pull the device apart, or <b>Internal</b> to see through the case.</p>`;$('vtag').hidden=true;$('vring').hidden=true;return}
+ $('info').innerHTML=`<p class="st">${esc(c.cat)}</p><h3>${esc(c.name)}</h3><p class="loc">Location: ${esc(c.loc)}</p><p>${esc(c.sum)}</p>`;$('vtag').textContent=c.name}
+document.querySelectorAll('.pg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(ex)ex.select(b.dataset.id,'list');else show(b.dataset.id)}));
+$('all').onclick=()=>{if(ex){ex.select(null);ex.view(view)}else show(null)};
+show(null);
+if(matchMedia('(pointer:coarse)').matches){$('hlp').textContent='Drag to rotate · Pinch to zoom · Two fingers to pan';$('hlp').nextElementSibling.textContent='Tap a part to select it'}
+
+const {webglOK,mountExplorer}=await import('./assets/explorer3d.js').catch(()=>({}));
+if(!mountExplorer||!webglOK()){$('msg').textContent='Your browser cannot show the 3D model here. You can still explore every part with the list.';}
+else{
+ $('msg').remove();
+ const setView=v=>{view=v;document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));ex.view(v)};
+ ex=mountExplorer($('vp'),device,{tag:$('vtag'),ring:$('vring'),currentView:()=>view,
+  onSelect:(id,from,iso)=>show(id,iso),
+  onExplode:x=>{$('exs').value=Math.round(x*100);$('exo').textContent=Math.round(x*100)+'%'}});
+ document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+ $('exs').addEventListener('input',()=>{const x=$('exs').value/100;$('exo').textContent=$('exs').value+'%';ex.setExplode(x)});
+ $('iso').onclick=()=>ex.isolate($('iso').getAttribute('aria-pressed')!=='true');
+ $('reset').onclick=()=>{document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='exterior'));view='exterior';ex.reset()};
+}
+}
+</script></body></html>
