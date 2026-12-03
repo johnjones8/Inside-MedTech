@@ -15,6 +15,13 @@ import * as THREE from 'three';
 import {OrbitControls} from './vendor/three/OrbitControls.js';
 import {RoundedBoxGeometry} from './vendor/three/RoundedBoxGeometry.js';
 import {RoomEnvironment} from './vendor/three/RoomEnvironment.js';
+import {mergeGeometries} from './vendor/three/utils/BufferGeometryUtils.js';
+import {EffectComposer} from './vendor/three/postprocessing/EffectComposer.js';
+import {RenderPass} from './vendor/three/postprocessing/RenderPass.js';
+import {GTAOPass} from './vendor/three/postprocessing/GTAOPass.js';
+import {OutputPass} from './vendor/three/postprocessing/OutputPass.js';
+import {MeshoptDecoder} from './vendor/meshopt/meshopt_decoder.module.js';
+await MeshoptDecoder.ready;
 
 const HL = new THREE.Color('#1C55B0');
 const ease = t => t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
@@ -34,6 +41,37 @@ const kit = {
   canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t},
   /* a round wire along points */
   wire(points,r,mat){return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),48,r,8,false),mat)},
+  /* unpack a detailed part saved by a build script (meshoptimizer-compressed; see tools/oximeter-case) */
+  meshopt(d,Q,mat){const bin=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+    const vb=new Uint8Array(d.vc*12),ib=new Uint8Array(d.ic*4);MeshoptDecoder.decodeVertexBuffer(vb,d.vc,12,bin(d.v));MeshoptDecoder.decodeIndexBuffer(ib,d.ic,4,bin(d.i));
+    const dv=new DataView(vb.buffer),p=new Float32Array(d.vc*3),n=new Float32Array(d.vc*3);
+    for(let v=0;v<d.vc;v++){for(let c=0;c<3;c++){p[3*v+c]=dv.getInt16(v*12+2*c,true)/Q;n[3*v+c]=dv.getInt8(v*12+8+c)/127}}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n,3));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(ib.buffer),1));kit.boxUV(g,6);g.computeBoundingSphere();return new THREE.Mesh(g,mat)},
+  /* texture coordinates by projecting each vertex onto the plane its surface faces most (for fine surface textures) */
+  boxUV(g,tile){const p=g.attributes.position,n=g.attributes.normal,uv=new Float32Array(p.count*2);
+    for(let i=0;i<p.count;i++){const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i)),x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+      const [u,v]=ay>=ax&&ay>=az?[x,z]:ax>=az?[z,y]:[x,y];uv[2*i]=u/tile;uv[2*i+1]=v/tile}
+    g.setAttribute('uv',new THREE.BufferAttribute(uv,2));return g},
+  /* texture coordinates wrapped around the x axis (for labels on cylinders such as batteries) */
+  cylUV(g,x0,x1){const p=g.attributes.position,uv=new Float32Array(p.count*2);
+    for(let i=0;i<p.count;i++){uv[2*i]=1-(Math.atan2(p.getZ(i),p.getY(i))/Math.PI+1)/2;uv[2*i+1]=(p.getX(i)-x0)/(x1-x0)}g.setAttribute('uv',new THREE.BufferAttribute(uv,2));return g},
+  /* a fine, random surface texture as a normal map (molded plastic grain, matte epoxy, silicone) */
+  grain(size=256,strength=1,seed=1){const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d'),img=x.createImageData(size,size);
+    let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,h=new Float32Array(size*size);for(let i=0;i<h.length;i++)h[i]=rnd();
+    for(let k=0;k<2;k++){const t=h.slice();for(let j=0;j<size;j++)for(let i=0;i<size;i++){let a=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++)a+=t[((j+dj+size)%size)*size+(i+di+size)%size];h[j*size+i]=a/9}}
+    for(let j=0;j<size;j++)for(let i=0;i<size;i++){const dx=(h[j*size+(i+1)%size]-h[j*size+(i-1+size)%size])*strength,dy=(h[((j+1)%size)*size+i]-h[((j-1+size)%size)*size+i])*strength;
+      const l=Math.hypot(dx,dy,1),o=4*(j*size+i);img.data[o]=128+127*(-dx/l);img.data[o+1]=128+127*(-dy/l);img.data[o+2]=255/l;img.data[o+3]=255}
+    x.putImageData(img,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t},
+  /* a normal map from a height drawing: draw(ctx,w,h) paints white where the surface is raised */
+  bumpTex(w,h,draw,strength=2){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,w,h);draw(x,w,h);
+    const src=x.getImageData(0,0,w,h).data,out=x.createImageData(w,h),H=(i,j)=>src[4*(Math.min(h-1,Math.max(0,j))*w+Math.min(w-1,Math.max(0,i)))]/255;
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){const dx=(H(i+1,j)-H(i-1,j))*strength,dy=(H(i,j+1)-H(i,j-1))*strength,l=Math.hypot(dx,dy,1),o=4*(j*w+i);
+      out.data[o]=128+127*(-dx/l);out.data[o+1]=128+127*(dy/l);out.data[o+2]=255/l;out.data[o+3]=255}
+    x.putImageData(out,0,0);return new THREE.CanvasTexture(c)},
+  /* merge many small meshes that share one material into one (faster, and selected as one part) */
+  merge(meshes,mat){const gs=meshes.map(m=>{m.updateMatrix();const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();g.applyMatrix4(m.matrix);for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal')g.deleteAttribute(k);return g});
+    return new THREE.Mesh(mergeGeometries(gs),mat)},
   /* unpack a shape saved by a build script (positions in 1/100 mm, Int8 normals, indices) */
   packed(d,mat){const bin=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;
     const p=new Int16Array(bin(d.p)),n=new Int8Array(bin(d.n)),idx=d.w===2?new Uint16Array(bin(d.i)):new Uint32Array(bin(d.i));
@@ -56,12 +94,14 @@ export function mountExplorer(el, device, ui={}){
   const W=()=>el.clientWidth, H=()=>el.clientHeight;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setSize(W(),H());renderer.setClearColor('#F7F9FC');
-  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.0;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   const cv=renderer.domElement;cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',device.alt||device.title);el.appendChild(cv);
   const scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(32,W()/H(),1,2000);
+  const camera=new THREE.PerspectiveCamera(32,W()/H(),.5,2000);
   /* soft studio lighting: an environment for reflections, a key light that casts soft shadows, and a fill */
+  /* ambient occlusion (soft shading in corners and gaps) on larger screens; phones skip it to stay fast */
+  const hiQ=!matchMedia('(pointer:coarse)').matches&&device.ao!==false;let composer=null,gtao=null;
   const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
   scene.add(new THREE.HemisphereLight('#ffffff','#C9D3E0',.45));
   const key=new THREE.DirectionalLight('#ffffff',1.5);key.position.set(50,140,70);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
@@ -85,6 +125,11 @@ export function mountExplorer(el, device, ui={}){
   for(const [name,p] of Object.entries(meshes)){if(!p.explode||p.fade||Math.hypot(...p.explode)<4)continue;
     const c=new THREE.Box3().setFromObject(p.obj).getCenter(new THREE.Vector3());p.homeCenter=c.clone();
     const g=new THREE.BufferGeometry().setFromPoints([c,c.clone()]);p.guide=new THREE.Line(g,guideMat);p.guide.renderOrder=-1;scene.add(p.guide)}
+  if(hiQ){composer=new EffectComposer(renderer);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(W(),H());composer.addPass(new RenderPass(scene,camera));
+    gtao=new GTAOPass(scene,camera,W(),H());gtao.updateGtaoMaterial({radius:4,distanceExponent:1.4,thickness:2,scale:1.1,samples:16});gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6});gtao.blendIntensity=.9;
+    /* leave see-through, highlighted and glass parts out of the occlusion */
+    const ov=gtao.overrideVisibility.bind(gtao);gtao.overrideVisibility=function(){ov();scene.traverse(o=>{if(o.isMesh&&(o.userData.overlay||(o.material.transparent&&o.material.opacity<.6)||o.material.userData.through))o.visible=false})};
+    composer.addPass(gtao);composer.addPass(new OutputPass())}
   const comp=id=>device.components.find(c=>c.id===id);
   const compOf=part=>device.components.find(c=>c.meshes.includes(part));
 
@@ -118,7 +163,7 @@ export function mountExplorer(el, device, ui={}){
     if(ui.ring){ui.ring.hidden=false;ui.ring.style.left=cx+'px';ui.ring.style.top=cy+'px';ui.ring.style.width=ui.ring.style.height=2*r+'px'}}
   function frame(now){raf=0;let more=controls.update();
     if(anim){const k=Math.min(1,(now-anim.t0)/anim.dur),e=ease(k);anim.step(e);if(k<1)more=true;else anim=null}
-    apply();renderer.render(scene,camera);if(more)draw()}
+    apply();if(composer)composer.render();else renderer.render(scene,camera);if(more)draw()}
   function draw(){if(!raf)raf=requestAnimationFrame(frame)}
   const reduce=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
   /* animate to a camera position, explode amount and ghosting together */
@@ -153,9 +198,10 @@ export function mountExplorer(el, device, ui={}){
   function view(name){const v=device.views[name];if(st.iso){st.iso=false;ui.onSelect&&ui.onSelect(st.sel,'view',false)}go({pos:fitPos(v),tgt:v.tgt,explode:v.explode,ghost:v.ghost})}
   function setExplode(x){st.explode=x;draw()}
   function reset(){st.sel=null;st.iso=false;ui.onSelect&&ui.onSelect(null,'reset',false);view('exterior')}
-  const ro=new ResizeObserver(()=>{renderer.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix();draw()});ro.observe(el);
+  const ro=new ResizeObserver(()=>{renderer.setSize(W(),H());if(composer)composer.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix();draw()});ro.observe(el);
   controls.addEventListener('change',draw);
   const v0=device.views.exterior;camera.position.set(...fitPos(v0));controls.target.set(...v0.tgt);st.ghost=v0.ghost||0;
   draw();
-  return {select,isolate,view,setExplode:setExplodeFromUser,reset,get state(){return st}};
+  const debugCam=(pos,tgt,ex,gh)=>{camera.position.set(...pos);controls.target.set(...tgt);st.explode=ex;st.ghost=gh;controls.update();draw()};
+  return {select,isolate,view,setExplode:setExplodeFromUser,reset,debugCam,get state(){return st}};
 }
