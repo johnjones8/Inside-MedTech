@@ -14,6 +14,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/three/OrbitControls.js';
 import {RoundedBoxGeometry} from './vendor/three/RoundedBoxGeometry.js';
+import {RoomEnvironment} from './vendor/three/RoomEnvironment.js';
 
 const HL = new THREE.Color('#1C55B0');
 const ease = t => t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
@@ -25,6 +26,19 @@ const kit = {
   box:(w,h,d,mat)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat),
   cyl:(r,h,mat,seg=24)=>new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),mat),
   mat:(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.55,metalness:0,...o}),
+  /* plastic with a light clear coat, like a molded case */
+  plastic:(color,o={})=>new THREE.MeshPhysicalMaterial({color,roughness:.42,clearcoat:.35,clearcoatRoughness:.4,...o}),
+  /* clear glass or epoxy: see-through, and clicks pass through it to the part behind */
+  glass:(color='#E8F1FA',o={})=>{const m=new THREE.MeshPhysicalMaterial({color,roughness:.06,metalness:0,transparent:true,opacity:.32,clearcoat:1,depthWrite:false,...o});m.userData.through=true;return m},
+  /* a texture drawn with a 2D canvas: draw(ctx,w,h) */
+  canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t},
+  /* a round wire along points */
+  wire(points,r,mat){return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),48,r,8,false),mat)},
+  /* unpack a shape saved by a build script (positions in 1/100 mm, Int8 normals, indices) */
+  packed(d,mat){const bin=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;
+    const p=new Int16Array(bin(d.p)),n=new Int8Array(bin(d.n)),idx=d.w===2?new Uint16Array(bin(d.i)):new Uint32Array(bin(d.i));
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(Float32Array.from(p,v=>v/100),3));
+    g.setAttribute('normal',new THREE.Float32BufferAttribute(Float32Array.from(n,v=>v/127),3));g.setIndex(new THREE.BufferAttribute(idx,1));return new THREE.Mesh(g,mat)},
   /* a flat ribbon (like a flexible cable) following a curve, w wide across z */
   ribbon(points,w,mat){const c=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),n=60,pos=[],idx=[];
     for(let i=0;i<=n;i++){const p=c.getPoint(i/n);pos.push(p.x,p.y,-w/2,p.x,p.y,w/2);if(i<n){const a=2*i;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
@@ -42,21 +56,28 @@ export function mountExplorer(el, device, ui={}){
   const W=()=>el.clientWidth, H=()=>el.clientHeight;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setSize(W(),H());renderer.setClearColor('#F7F9FC');
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   const cv=renderer.domElement;cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',device.alt||device.title);el.appendChild(cv);
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(32,W()/H(),1,2000);
-  scene.add(new THREE.HemisphereLight('#ffffff','#C9D3E0',1.6));
-  const key=new THREE.DirectionalLight('#ffffff',1.6);key.position.set(60,120,80);scene.add(key);
-  const fill=new THREE.DirectionalLight('#ffffff',.6);fill.position.set(-80,30,-60);scene.add(fill);
-  /* faint floor grid for orientation, like a CAD viewport */
-  const grid=new THREE.GridHelper(240,24,'#D5DEE9','#E7ECF3');grid.position.y=-70;scene.add(grid);
+  /* soft studio lighting: an environment for reflections, a key light that casts soft shadows, and a fill */
+  const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+  scene.add(new THREE.HemisphereLight('#ffffff','#C9D3E0',.45));
+  const key=new THREE.DirectionalLight('#ffffff',1.5);key.position.set(50,140,70);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+  Object.assign(key.shadow.camera,{left:-120,right:120,top:120,bottom:-120,near:10,far:400});key.shadow.radius=6;key.shadow.bias=-.0004;key.shadow.normalBias=.6;scene.add(key);
+  const fill=new THREE.DirectionalLight('#ffffff',.35);fill.position.set(-80,30,-60);scene.add(fill);
+  /* floor: a faint grid like a CAD viewport, and a soft shadow. It drops as the device is pulled apart. */
+  const [floorA,floorB]=device.floor||[-40,-100];
+  const floor=new THREE.Group(),grid=new THREE.GridHelper(400,40,'#D5DEE9','#E7ECF3');
+  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.ShadowMaterial({opacity:.13}));shadow.rotation.x=-Math.PI/2;shadow.receiveShadow=true;
+  floor.add(grid,shadow);floor.position.y=floorA;scene.add(floor);
 
   /* build the device and remember each part's resting position and look */
   const parts=device.build(THREE,kit), meshes={}, root=new THREE.Group();scene.add(root);
   for(const [name,p] of Object.entries(parts)){const o=p.obj;o.name=name;o.userData.part=name;
-    o.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.userData.part=name;m.userData.base={color:m.material.color.clone(),opacity:m.material.opacity??1,transparent:m.material.transparent};
-      if(p.edges!==false){const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,32),new THREE.LineBasicMaterial({color:'#0B2A5B',transparent:true,opacity:.28}));e.userData.edge=true;m.add(e)}}});
+    o.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.userData.part=name;m.castShadow=!m.material.userData.through;m.userData.base={color:m.material.color.clone(),opacity:m.material.opacity??1,transparent:m.material.transparent};
+      if(p.edges!==false&&!m.material.userData.through&&!m.userData.noEdges){const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,32),new THREE.LineBasicMaterial({color:'#0B2A5B',transparent:true,opacity:.28}));e.userData.edge=true;m.add(e)}}});
     o.traverse(m=>{if(m.isMesh&&!m.userData.edge&&!m.userData.overlay&&!m.userData.xray){const x=new THREE.Mesh(m.geometry,new THREE.MeshBasicMaterial({color:'#1C55B0',transparent:true,opacity:.5,depthTest:false,depthWrite:false}));x.renderOrder=10;x.visible=false;x.userData.overlay=true;m.add(x);m.userData.xray=x}});
     o.userData.home=o.position.clone();meshes[name]=p;root.add(o)}
   /* exploded-view guide lines: a faint dashed line from each part's original center to where it has moved */
@@ -77,13 +98,13 @@ export function mountExplorer(el, device, ui={}){
       if(p.guide){const a=p.guide.geometry.attributes.position;a.setXYZ(1,p.homeCenter.x+off.x,p.homeCenter.y+off.y,p.homeCenter.z+off.z);a.needsUpdate=true;p.guide.computeLineDistances();p.guide.visible=k>.02&&!st.iso}
       const gAmt=p.ghost===true?.88:(p.ghost||0), fadeOut=p.fade?1-smooth(0,.35,st.explode):1, ghost=1-gAmt*st.ghost;
       const selPart=st.sel&&comp(st.sel).meshes.includes(name), dim=st.iso&&st.sel&&!selPart?0:1;
-      o.traverse(m=>{if(m.isMesh&&!m.userData.overlay){const b=m.userData.base,op=b.opacity*fadeOut*ghost*dim;m.material.opacity=op;const tr=b.transparent||op<.999;if(m.material.transparent!==tr){m.material.transparent=tr;m.material.needsUpdate=true}m.material.depthWrite=op>.5;
+      o.traverse(m=>{if(m.isMesh&&!m.userData.overlay){const b=m.userData.base,op=b.opacity*fadeOut*ghost*dim;m.material.opacity=op;const tr=b.transparent||op<.999;if(m.material.transparent!==tr){m.material.transparent=tr;m.material.needsUpdate=true}m.material.depthWrite=op>.5&&!m.material.userData.through;m.castShadow=op>.5&&!m.material.userData.through;
           if(m.material.emissive){if(!m.userData.base.em){m.userData.base.em=m.material.emissive.clone();m.userData.base.ei=m.material.emissiveIntensity}
-          m.material.emissive.copy(selPart?HL:m.userData.base.em);m.material.emissiveIntensity=selPart?.45:m.userData.base.ei}m.visible=op>.01}
+          const glow=selPart&&!st.iso;m.material.emissive.copy(glow?HL:m.userData.base.em);m.material.emissiveIntensity=glow?.45:m.userData.base.ei}m.visible=op>.01}
         if(m.userData.edge){m.material.opacity=.28*Math.min(1,fadeOut*(p.ghost?1:1)*dim*(p.ghost?1-.3*st.ghost:1));m.material.color.set(selPart?'#1C55B0':'#0B2A5B')}
         /* see-through highlight: the selected part shows in cobalt even behind other parts */
         if(m.userData.xray)m.userData.xray.visible=!!selPart&&!st.iso&&fadeOut>.3})}
-    guideMat.opacity=.75*smooth(.05,.4,st.explode);
+    guideMat.opacity=.75*smooth(.05,.4,st.explode);floor.position.y=floorA+(floorB-floorA)*smooth(0,1,st.explode);
     tag()}
   /* the name tag that follows the selected part */
   function tag(){if(!ui.tag)return;const hide=()=>{ui.tag.hidden=true;if(ui.ring)ui.ring.hidden=true};if(!st.sel)return hide();
@@ -114,10 +135,10 @@ export function mountExplorer(el, device, ui={}){
   cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
   cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;down=null;
     const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
-    const hit=ray.intersectObjects(root.children,true).find(h=>h.object.isMesh&&!h.object.userData.overlay&&h.object.visible&&h.object.material.opacity>.3);
+    const hit=ray.intersectObjects(root.children,true).find(h=>h.object.isMesh&&!h.object.userData.overlay&&!h.object.material.userData.through&&h.object.visible&&h.object.material.opacity>.3);
     const c=hit&&compOf(hit.object.userData.part);select(c?c.id:null,'model')});
   cv.addEventListener('pointermove',e=>{if(e.buttons)return;const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
-    const hit=ray.intersectObjects(root.children,true).find(h=>h.object.isMesh&&!h.object.userData.overlay&&h.object.visible&&h.object.material.opacity>.3);cv.style.cursor=hit?'pointer':'grab'});
+    const hit=ray.intersectObjects(root.children,true).find(h=>h.object.isMesh&&!h.object.userData.overlay&&!h.object.material.userData.through&&h.object.visible&&h.object.material.opacity>.3);cv.style.cursor=hit?'pointer':'grab'});
   /* keyboard */
   const sph=new THREE.Spherical();
   function orbit(dt,dp){const off=camera.position.clone().sub(controls.target);sph.setFromVector3(off);sph.theta+=dt;sph.phi=Math.min(Math.PI-.05,Math.max(.05,sph.phi+dp));off.setFromSpherical(sph);camera.position.copy(controls.target).add(off);draw()}
