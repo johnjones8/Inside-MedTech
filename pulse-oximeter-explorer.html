@@ -19,6 +19,16 @@
 .vp .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;color:var(--mute);font-size:1rem}
 .vtag{position:absolute;transform:translate(-50%,calc(-100% - 7px));background:#fff;border:1.5px solid var(--cob);border-radius:8px;padding:.25rem .6rem;font:600 .875rem var(--sans);color:var(--atl);white-space:nowrap;pointer-events:none}
 .vring{position:absolute;transform:translate(-50%,-50%);border:2px solid var(--cob);border-radius:50%;pointer-events:none}
+/* labels on the model: name and job of each part, joined to it by a leader line */
+.vlabels{position:absolute;inset:0;pointer-events:none}.vlabels .lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vlabels path{fill:none;stroke:#6F8FAF;stroke-width:1}.vlabels circle{fill:#fff;stroke:#0B2A5B;stroke-width:1.5}
+.vlabels path.on{stroke:var(--cob);stroke-width:1.6}.vlabels circle.on{fill:var(--cob);stroke:var(--cob)}
+.lbl[hidden]{display:none}
+.lbl{position:absolute;pointer-events:auto;max-width:172px;display:flex;flex-direction:column;gap:1px;text-align:left;padding:.28rem .55rem;background:rgba(255,255,255,.94);border:1px solid var(--rule);border-radius:6px;cursor:pointer;color:var(--atl);font:inherit}
+.lbl b{font:600 .8125rem/1.25 var(--sans)}.lbl span{font:400 .75rem/1.3 var(--sans);color:var(--mute)}
+.lbl:hover{border-color:var(--cob)}.lbl.on{background:var(--cob);border-color:var(--cob);color:#fff}.lbl.on span{color:#DCE6F2}
+@media (max-width:700px){.lbl{max-width:118px;min-height:28px;justify-content:center;padding:.2rem .45rem}.lbl b{font-size:.75rem}.lbl span{display:none}}
+.vtag span{display:block;font:400 .75rem var(--sans);color:var(--mute)}
 .vtag::after{content:"";position:absolute;left:50%;bottom:-7px;width:1.5px;height:7px;background:var(--cob)}
 .vhelp{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:.55rem .8rem;border-top:1px solid var(--rule);font:500 .8125rem var(--mono);color:var(--mute)}
 .dpanel{grid-area:panel;border-top:2px solid var(--atl);padding-top:1rem}
@@ -46,9 +56,9 @@
   <div class="tb" role="toolbar" aria-label="Model controls">
    <div class="modes" role="group" aria-label="View"><button type="button" data-v="exterior" aria-pressed="true">Exterior</button><button type="button" data-v="internal" aria-pressed="false">Internal</button><button type="button" data-v="exploded" aria-pressed="false">Exploded</button></div>
    <div class="ex"><label for="exs">Explode</label><input type="range" id="exs" min="0" max="100" value="0"/><output for="exs" id="exo">0%</output></div>
-   <button type="button" class="tbtn" id="reset">Reset</button>
+   <button type="button" class="tbtn" id="lbls" aria-pressed="true">Labels</button><button type="button" class="tbtn" id="reset">Reset</button>
   </div>
-  <div class="vp" id="vp"><div class="msg" id="msg">Loading the 3D model…</div><div class="vring" id="vring" hidden></div><div class="vtag" id="vtag" hidden></div></div>
+  <div class="vp" id="vp"><div class="msg" id="msg">Loading the 3D model…</div><div class="vlabels" id="vlabels" hidden></div><div class="vring" id="vring" hidden></div><div class="vtag" id="vtag" hidden></div></div>
   <div class="vhelp" aria-hidden="true"><span id="hlp">Drag to rotate · Scroll to zoom · Right-drag to pan · Arrow keys work too</span><span>Click a part to select it</span></div>
  </div>
  <aside class="dpanel" aria-label="Selected part"><div id="info" aria-live="polite"></div>
@@ -71,8 +81,8 @@ let ex=null,view='exterior';
 function show(id,iso){const c=C.find(x=>x.id===id);
  document.querySelectorAll('.pg button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===id));
  $('iso').disabled=!id||!ex;$('all').disabled=!id;$('iso').setAttribute('aria-pressed',!!iso);$('iso').textContent=iso?'Stop isolating':'Isolate this part';
- if(!c){$('info').innerHTML=`<p class="st">Select a part</p><h3>${esc(device.title)}</h3><p>Tap a part on the model, or choose one from the list. Use <b>Exploded</b> to pull the device apart, or <b>Internal</b> to see through the case.</p>`;$('vtag').hidden=true;$('vring').hidden=true;return}
- $('info').innerHTML=`<p class="st">${esc(c.cat)}</p><h3>${esc(c.name)}</h3><p class="loc">Location: ${esc(c.loc)}</p><p>${esc(c.sum)}</p>`;$('vtag').textContent=c.name}
+ if(!c){$('info').innerHTML=`<p class="st">Select a part</p><h3>${esc(device.title)}</h3><p>The labels beside the model show what each part does. Tap a part or a label, or choose one from the list, to learn more. Use <b>Exploded</b> to pull the device apart, or <b>Internal</b> to see through the case.</p>`;$('vtag').hidden=true;$('vring').hidden=true;return}
+ $('info').innerHTML=`<p class="st">${esc(c.cat)}</p><h3>${esc(c.name)}</h3><p class="loc">Location: ${esc(c.loc)}</p>${c.does?`<p><b>What it does:</b> ${esc(c.does)}.</p>`:''}<p>${esc(c.sum)}</p>`;$('vtag').innerHTML=`${esc(c.name)}${c.does?`<span>${esc(c.does)}</span>`:''}`}
 document.querySelectorAll('.pg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(ex)ex.select(b.dataset.id,'list');else show(b.dataset.id)}));
 $('all').onclick=()=>{if(ex){ex.select(null);ex.view(view)}else show(null)};
 show(null);
@@ -83,9 +93,11 @@ if(!mountExplorer||!webglOK()){$('msg').textContent='Your browser cannot show th
 else{
  $('msg').remove();
  const setView=v=>{view=v;document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));ex.view(v)};
- ex=mountExplorer($('vp'),device,{tag:$('vtag'),ring:$('vring'),currentView:()=>view,
+ ex=mountExplorer($('vp'),device,{tag:$('vtag'),ring:$('vring'),labels:$('vlabels'),currentView:()=>view,
   onSelect:(id,from,iso)=>show(id,iso),
   onExplode:x=>{$('exs').value=Math.round(x*100);$('exo').textContent=Math.round(x*100)+'%'}});
+ ex.setLabels(true);
+ $('lbls').onclick=()=>{const on=$('lbls').getAttribute('aria-pressed')!=='true';$('lbls').setAttribute('aria-pressed',on);ex.setLabels(on)};
  document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
  $('exs').addEventListener('input',()=>{const x=$('exs').value/100;$('exo').textContent=$('exs').value+'%';ex.setExplode(x)});
  $('iso').onclick=()=>ex.isolate($('iso').getAttribute('aria-pressed')!=='true');

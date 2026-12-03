@@ -98,7 +98,7 @@ export function mountExplorer(el, device, ui={}){
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   const cv=renderer.domElement;cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',device.alt||device.title);el.appendChild(cv);
   const scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(32,W()/H(),.5,2000);
+  const camera=new THREE.PerspectiveCamera(32,W()/H(),4,1400);   /* a tight near/far range keeps depth precise, so close surfaces do not flicker */
   /* soft studio lighting: an environment for reflections, a key light that casts soft shadows, and a fill */
   /* ambient occlusion (soft shading in corners and gaps) on larger screens; phones skip it to stay fast */
   const hiQ=!matchMedia('(pointer:coarse)').matches&&device.ao!==false;let composer=null,gtao=null;
@@ -150,7 +150,7 @@ export function mountExplorer(el, device, ui={}){
         /* see-through highlight: the selected part shows in cobalt even behind other parts */
         if(m.userData.xray)m.userData.xray.visible=!!selPart&&!st.iso&&fadeOut>.3})}
     guideMat.opacity=.75*smooth(.05,.4,st.explode);floor.position.y=floorA+(floorB-floorA)*smooth(0,1,st.explode);
-    tag()}
+    tag();labels()}
   /* the name tag that follows the selected part */
   function tag(){if(!ui.tag)return;const hide=()=>{ui.tag.hidden=true;if(ui.ring)ui.ring.hidden=true};if(!st.sel)return hide();
     const box=new THREE.Box3();comp(st.sel).meshes.forEach(n=>{if(meshes[n].obj.visible!==false)box.expandByObject(meshes[n].obj)});if(box.isEmpty())return hide();
@@ -159,8 +159,35 @@ export function mountExplorer(el, device, ui={}){
     for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){const v=new THREE.Vector3(x,y,z).project(camera);if(v.z>1)behind=true;
       const sx=(v.x+1)/2*W(),sy=(1-v.y)/2*H();x0=Math.min(x0,sx);x1=Math.max(x1,sx);y0=Math.min(y0,sy);y1=Math.max(y1,sy)}
     if(behind)return hide();const cx=(x0+x1)/2,cy=(y0+y1)/2,r=Math.max(16,Math.min(60,Math.max(x1-x0,y1-y0)/2+8));
-    ui.tag.hidden=false;ui.tag.style.left=cx+'px';ui.tag.style.top=(cy-r)+'px';
+    ui.tag.hidden=showLabels;ui.tag.style.left=cx+'px';ui.tag.style.top=(cy-r)+'px';
     if(ui.ring){ui.ring.hidden=false;ui.ring.style.left=cx+'px';ui.ring.style.top=cy+'px';ui.ring.style.width=ui.ring.style.height=2*r+'px'}}
+  /* Labels: a callout for each visible part, with its name and job, in two columns beside the model and joined
+     to the part by a leader line. Clicking a label selects the part. */
+  let showLabels=false;const lab={};const NS='http://www.w3.org/2000/svg';let svg=null;
+  if(ui.labels){svg=document.createElementNS(NS,'svg');svg.setAttribute('aria-hidden','true');svg.classList.add('lines');ui.labels.appendChild(svg);
+    for(const c of device.components){const b=document.createElement('button');b.type='button';b.className='lbl';b.dataset.id=c.id;
+      const n=document.createElement('b');n.textContent=c.name;b.appendChild(n);if(c.does){const d=document.createElement('span');d.textContent=c.does;b.appendChild(d)}
+      b.setAttribute('aria-label',c.name+(c.does?': '+c.does:''));b.onclick=()=>select(c.id,'label');b.hidden=true;ui.labels.appendChild(b);
+      const path=document.createElementNS(NS,'path');const dot=document.createElementNS(NS,'circle');dot.setAttribute('r','3');svg.append(path,dot);lab[c.id]={b,path,dot,w:0,h:0}}}
+  function labels(){if(!ui.labels)return;ui.labels.hidden=!showLabels;if(!showLabels)return;
+    const w=W(),h=H(),ext=st.explode<.05&&st.ghost<.3,items=[];
+    for(const c of device.components){const L=lab[c.id];let show=!(st.iso&&c.id!==st.sel)&&!(ext&&!c.ext);
+      /* the leader points at the part's main piece (the first one listed that is showing) */
+      const box=new THREE.Box3();if(show){const n=c.meshes.find(n=>meshes[n]&&!(meshes[n].fade&&st.explode>.3));if(n)box.setFromObject(meshes[n].obj);show=!!n}
+      if(show){const v=box.getCenter(new THREE.Vector3()).project(camera);if(v.z>1||Math.abs(v.x)>1.02||Math.abs(v.y)>1.02)show=false;else items.push({c,L,ax:(v.x+1)/2*w,ay:(1-v.y)/2*h})}
+      if(!show){L.b.hidden=true;L.path.style.display=L.dot.style.display='none'}}
+    /* split into left and right columns by position, then stack each column without overlaps */
+    items.sort((a,b)=>a.ax-b.ax);const half=Math.ceil(items.length/2),pad=8;
+    for(const [col,list] of [['l',items.slice(0,half)],['r',items.slice(half)]]){list.sort((a,b)=>a.ay-b.ay);
+      for(const it of list){it.L.b.hidden=false;it.L.b.classList.toggle('on',it.c.id===st.sel);if(!it.L.h){it.L.w=it.L.b.offsetWidth;it.L.h=it.L.b.offsetHeight}}
+      const gap=6;let y=pad;for(const it of list){it.y=Math.max(it.ay-it.L.h/2,y);y=it.y+it.L.h+gap}
+      let lim=h-pad;for(let i=list.length-1;i>=0;i--){const it=list[i];it.y=Math.min(it.y,lim-it.L.h);lim=it.y-gap}
+      for(const it of list){const L=it.L,bx=col==='l'?pad:w-pad-L.w;L.b.style.left=bx+'px';L.b.style.top=Math.max(pad,it.y)+'px';
+        const ex=col==='l'?bx+L.w:bx,ey=Math.max(pad,it.y)+L.h/2,elbow=col==='l'?ex+12:ex-12;
+        L.path.setAttribute('d',`M${ex},${ey}H${elbow}L${it.ax},${it.ay}`);L.dot.setAttribute('cx',it.ax);L.dot.setAttribute('cy',it.ay);
+        L.path.style.display=L.dot.style.display='';L.path.classList.toggle('on',it.c.id===st.sel);L.dot.classList.toggle('on',it.c.id===st.sel)}}
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`)}
+  function setLabels(on){showLabels=on;for(const k in lab){lab[k].w=lab[k].h=0}draw()}
   function frame(now){raf=0;let more=controls.update();
     if(anim){const k=Math.min(1,(now-anim.t0)/anim.dur),e=ease(k);anim.step(e);if(k<1)more=true;else anim=null}
     apply();if(composer)composer.render();else renderer.render(scene,camera);if(more)draw()}
@@ -198,10 +225,10 @@ export function mountExplorer(el, device, ui={}){
   function view(name){const v=device.views[name];if(st.iso){st.iso=false;ui.onSelect&&ui.onSelect(st.sel,'view',false)}go({pos:fitPos(v),tgt:v.tgt,explode:v.explode,ghost:v.ghost})}
   function setExplode(x){st.explode=x;draw()}
   function reset(){st.sel=null;st.iso=false;ui.onSelect&&ui.onSelect(null,'reset',false);view('exterior')}
-  const ro=new ResizeObserver(()=>{renderer.setSize(W(),H());if(composer)composer.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix();draw()});ro.observe(el);
+  const ro=new ResizeObserver(()=>{for(const k in lab){lab[k].w=lab[k].h=0}renderer.setSize(W(),H());if(composer)composer.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix();draw()});ro.observe(el);
   controls.addEventListener('change',draw);
   const v0=device.views.exterior;camera.position.set(...fitPos(v0));controls.target.set(...v0.tgt);st.ghost=v0.ghost||0;
   draw();
   const debugCam=(pos,tgt,ex,gh)=>{camera.position.set(...pos);controls.target.set(...tgt);st.explode=ex;st.ghost=gh;controls.update();draw()};
-  return {select,isolate,view,setExplode:setExplodeFromUser,reset,debugCam,get state(){return st}};
+  return {select,isolate,view,setExplode:setExplodeFromUser,reset,debugCam,setLabels,get state(){return st}};
 }

@@ -105,7 +105,10 @@ export const device = {
     const mask=new T.MeshPhysicalMaterial({map:pcbTex,normalMap:pcbBump,normalScale:new T.Vector2(.6,.6),roughness:.32,clearcoat:.5,clearcoatRoughness:.3});
     const pcbTopFace=new T.Mesh(new T.ShapeGeometry(boardShape,24),mask);pcbTopFace.rotation.x=-Math.PI/2;pcbTopFace.position.set(BOARD.x0+bw/2,TOP+.002,BOARD.z0+bd/2);
     const pcbBotFace=new T.Mesh(new T.ShapeGeometry(boardShape,24),k.mat('#1B416E',{roughness:.35,side:T.DoubleSide}));pcbBotFace.rotation.x=Math.PI/2;pcbBotFace.position.set(BOARD.x0+bw/2,BOT-.002,BOARD.z0+bd/2);pcbBotFace.scale.y=-1;
-    const edgeG=new T.ExtrudeGeometry(boardShape,{depth:.8,bevelEnabled:false,curveSegments:24});edgeG.rotateX(-Math.PI/2);
+    /* board edge: only the sides of the extruded outline. Its top and bottom caps would sit exactly on the printed
+       faces and flicker against them (z-fighting), so they are left out. */
+    const ext=new T.ExtrudeGeometry(boardShape,{depth:.8,bevelEnabled:false,curveSegments:24}),side=ext.groups.find(g=>g.materialIndex===1);
+    const edgeG=new T.BufferGeometry();for(const a of ['position','normal'])edgeG.setAttribute(a,new T.BufferAttribute(ext.attributes[a].array.slice(side.start*3,(side.start+side.count)*3),3));edgeG.rotateX(-Math.PI/2);
     const pcbEdge=at(new T.Mesh(edgeG,M.fr4),BOARD.x0+bw/2,BOT,BOARD.z0+bd/2);pcbEdge.userData.noEdges=true;
     pcbTopFace.userData.noEdges=pcbBotFace.userData.noEdges=true;
 
@@ -154,7 +157,7 @@ export const device = {
       c.fillStyle='#F2C14E';c.font='500 52px "IBM Plex Mono",monospace';c.fillText('PR bpm',560,90);c.fillStyle='#E9F1F9';c.font='600 250px "IBM Plex Mono",monospace';c.fillText('72',540,330);
       c.strokeStyle='#62A4F2';c.lineWidth=7;c.beginPath();for(let i=0;i<=200;i++){const t=i/200,ph=(t*2.4)%1,yv=ph<.13?Math.sin(ph/.13*Math.PI/2):ph<.45?1-(ph-.13)*2.4:Math.max(0,.23-(ph-.45)*.45);c.lineTo(40+t*800,520-yv*90)}c.stroke();
       c.fillStyle='#62A4F2';for(let i=0;i<7;i++)c.fillRect(920,470-i*55,48,40)});
-    const screen=new T.Mesh(new T.PlaneGeometry(23.4,12.6),new T.MeshBasicMaterial({map:scr,toneMapped:false}));screen.rotation.x=-Math.PI/2;screen.position.set(3.3,15.96,0);screen.userData.noEdges=true;
+    const screen=new T.Mesh(new T.PlaneGeometry(23.4,12.6),new T.MeshBasicMaterial({map:scr,toneMapped:false}));screen.rotation.x=-Math.PI/2;screen.position.set(3.3,15.985,0);screen.userData.noEdges=true;
     const dispMod=grp(rb(27,.5,15,.04,M.glassSub,3.5,15.15,0),rb(25.5,.45,15,.04,M.glassSub,2.75,15.625,0),rb(23.6,.1,12.8,.02,M.polarizer,3.3,15.9,0),screen,box(1.0,.3,11,M.cog,16.2,15.55,0));
     const fpcTex=k.canvasTex(512,256,(c,w,h)=>{c.fillStyle='#B97324';c.fillRect(0,0,w,h);c.strokeStyle='#E2A65A';c.lineWidth=5;for(let i=0;i<14;i++){c.beginPath();c.moveTo(0,10+i*17.5);c.lineTo(w,10+i*17.5);c.stroke()}});
     const polyimide=new T.MeshPhysicalMaterial({map:fpcTex,side:T.DoubleSide,roughness:.35,clearcoat:.4,transparent:true,opacity:.94});
@@ -238,25 +241,26 @@ export const device = {
   },
 
   /* Components students can select. "meshes" lists the model parts that belong to each one.
-     Stage 3 adds the full explanations; this is the identity layer (name, category, location, one line). */
+     "does" is the short job shown in the labels on the model; "ext" marks parts visible from outside
+     (only those are labeled in the exterior view). Stage 3 adds the full explanations. */
   components:[
-    {id:'shell',name:'Outer casing',cat:'Mechanical',loc:'Outside: the top and bottom halves, with the display lens and battery cover',meshes:['shellTop','shellBottom','batteryCover','lens'],sum:'Two molded plastic halves that hold every part in place, protect the electronics, and block room light. A clear lens covers the display, and the bottom half has a sliding battery cover.'},
-    {id:'chamber',name:'Finger chamber pads',cat:'Mechanical',loc:'Lining the finger channel, above and below it',meshes:['padTop','padBottom'],sum:'Soft silicone pads shaped to the finger that hold it steady between the light source and the detector, with a small window for the light in each.'},
-    {id:'hinge',name:'Hinge',cat:'Mechanical',loc:'Back end: a steel pin through lugs on both halves',meshes:['hingePin'],sum:'A pin joint at the back that lets the two halves open to take a finger.'},
-    {id:'spring',name:'Spring',cat:'Mechanical',loc:'Wound around the hinge pin',meshes:['springs'],sum:'A torsion spring whose two legs press the halves closed on the finger.'},
-    {id:'screws',name:'Screws',cat:'Mechanical',loc:'Under the main board, into bosses molded in the top half',meshes:['screws'],sum:'Four small screws fasten the main board to posts molded inside the top half.'},
-    {id:'button',name:'Control button',cat:'User interface',loc:'Top face, with a switch on the main board below it',meshes:['button'],sum:'A soft rubber button. Its plunger presses a small switch on the main board that turns the device on.'},
-    {id:'display',name:'Display',cat:'User interface',loc:'Top half, under the clear lens',meshes:['display','dispFPC'],sum:'A small glass display module that shows the oxygen saturation estimate, the pulse rate, and a pulse wave. A ribbon cable connects it to the main board.'},
-    {id:'optics',name:'Optical sensor assembly',cat:'Optical',loc:'Facing each other across the finger channel',meshes:['ledBoard','pdBoard'],sum:'A small LED board above the channel and a detector board below it, lined up so light passes straight through the fingertip.'},
-    {id:'ledRed',name:'Red LED',cat:'Optical',loc:'LED package, above the finger channel',meshes:['ledRed'],sum:'A light-emitting diode chip that shines red light, near 660 nm, into the finger.'},
-    {id:'ledIR',name:'Infrared LED',cat:'Optical',loc:'LED package, above the finger channel',meshes:['ledIR'],sum:'A light-emitting diode chip that shines infrared light, near 940 nm, which the eye cannot see.'},
-    {id:'photodiode',name:'Photodetector',cat:'Optical',loc:'Detector board, below the finger channel',meshes:['photodiode'],sum:'A photodiode chip in a clear package that turns the light coming through the finger into a small electric current.'},
-    {id:'flex',name:'Flexible cable',cat:'Electronics',loc:'From the detector board, past the hinge, to the main board',meshes:['flex'],sum:'A thin, bendable strip with copper tracks that carries the detector signal from the bottom half to the top half.'},
-    {id:'pcb',name:'Printed circuit board',cat:'Electronics',loc:'Top half, under the display',meshes:['pcb'],sum:'The main board. Copper tracks connect the chips, small resistors and capacitors, a timing crystal, the connectors, and the button switch.'},
-    {id:'afe',name:'Analog front end chip',cat:'Electronics',loc:'Main board',meshes:['afe'],sum:'Drives the LEDs, amplifies the detector signal, and converts it to numbers. In some designs these jobs use separate chips.'},
-    {id:'mcu',name:'Microcontroller',cat:'Electronics',loc:'Main board',meshes:['mcu'],sum:'A small computer on a chip that runs the device software: timing, signal processing, the SpO₂ estimate, and the display.'},
-    {id:'regulator',name:'Power circuitry',cat:'Power',loc:'Main board, near the back',meshes:['regulator'],sum:'A regulator chip with a shielded inductor and capacitors that turns the changing battery voltage into a steady supply for the electronics.'},
-    {id:'batteries',name:'Batteries',cat:'Power',loc:'Bottom half, under the battery cover',meshes:['batteries'],sum:'Two AAA cells in series that store the energy the device runs on.'},
-    {id:'contacts',name:'Battery contacts and wires',cat:'Power',loc:'Both ends of the battery compartment, with wires up to the main board',meshes:['contacts','wires'],sum:'Springs and dimpled plates that connect the two cells in series, and two wires that carry their power up to the main board.'}
+    {id:'shell',does:'Holds the parts and blocks room light',ext:true,name:'Outer casing',cat:'Mechanical',loc:'Outside: the top and bottom halves, with the display lens and battery cover',meshes:['shellTop','shellBottom','batteryCover','lens'],sum:'Two molded plastic halves that hold every part in place, protect the electronics, and block room light. A clear lens covers the display, and the bottom half has a sliding battery cover.'},
+    {id:'chamber',does:'Holds the finger still between light and sensor',ext:true,name:'Finger chamber pads',cat:'Mechanical',loc:'Lining the finger channel, above and below it',meshes:['padTop','padBottom'],sum:'Soft silicone pads shaped to the finger that hold it steady between the light source and the detector, with a small window for the light in each.'},
+    {id:'hinge',does:'Lets the clip open to take a finger',ext:true,name:'Hinge',cat:'Mechanical',loc:'Back end: a steel pin through lugs on both halves',meshes:['hingePin'],sum:'A pin joint at the back that lets the two halves open to take a finger.'},
+    {id:'spring',does:'Presses the clip closed on the finger',name:'Spring',cat:'Mechanical',loc:'Wound around the hinge pin',meshes:['springs'],sum:'A torsion spring whose two legs press the halves closed on the finger.'},
+    {id:'screws',does:'Fasten the circuit board inside the case',name:'Screws',cat:'Mechanical',loc:'Under the main board, into bosses molded in the top half',meshes:['screws'],sum:'Four small screws fasten the main board to posts molded inside the top half.'},
+    {id:'button',does:'Turns the device on',ext:true,name:'Control button',cat:'User interface',loc:'Top face, with a switch on the main board below it',meshes:['button'],sum:'A soft rubber button. Its plunger presses a small switch on the main board that turns the device on.'},
+    {id:'display',does:'Shows SpO₂, pulse rate and the pulse wave',ext:true,name:'Display',cat:'User interface',loc:'Top half, under the clear lens',meshes:['display','dispFPC'],sum:'A small glass display module that shows the oxygen saturation estimate, the pulse rate, and a pulse wave. A ribbon cable connects it to the main board.'},
+    {id:'optics',does:'Lines the LEDs up with the detector',name:'Optical sensor assembly',cat:'Optical',loc:'Facing each other across the finger channel',meshes:['ledBoard','pdBoard'],sum:'A small LED board above the channel and a detector board below it, lined up so light passes straight through the fingertip.'},
+    {id:'ledRed',does:'Shines red light (660 nm) into the finger',name:'Red LED',cat:'Optical',loc:'LED package, above the finger channel',meshes:['ledRed'],sum:'A light-emitting diode chip that shines red light, near 660 nm, into the finger.'},
+    {id:'ledIR',does:'Shines infrared light (940 nm) into the finger',name:'Infrared LED',cat:'Optical',loc:'LED package, above the finger channel',meshes:['ledIR'],sum:'A light-emitting diode chip that shines infrared light, near 940 nm, which the eye cannot see.'},
+    {id:'photodiode',does:'Turns the light that gets through into a current',name:'Photodetector',cat:'Optical',loc:'Detector board, below the finger channel',meshes:['photodiode'],sum:'A photodiode chip in a clear package that turns the light coming through the finger into a small electric current.'},
+    {id:'flex',does:'Carries the detector signal to the main board',name:'Flexible cable',cat:'Electronics',loc:'From the detector board, past the hinge, to the main board',meshes:['flex'],sum:'A thin, bendable strip with copper tracks that carries the detector signal from the bottom half to the top half.'},
+    {id:'pcb',does:'Connects all the electronic parts',name:'Printed circuit board',cat:'Electronics',loc:'Top half, under the display',meshes:['pcb'],sum:'The main board. Copper tracks connect the chips, small resistors and capacitors, a timing crystal, the connectors, and the button switch.'},
+    {id:'afe',does:'Drives the LEDs and digitizes the detector signal',name:'Analog front end chip',cat:'Electronics',loc:'Main board',meshes:['afe'],sum:'Drives the LEDs, amplifies the detector signal, and converts it to numbers. In some designs these jobs use separate chips.'},
+    {id:'mcu',does:'Runs the software and calculates SpO₂',name:'Microcontroller',cat:'Electronics',loc:'Main board',meshes:['mcu'],sum:'A small computer on a chip that runs the device software: timing, signal processing, the SpO₂ estimate, and the display.'},
+    {id:'regulator',does:'Keeps the supply voltage steady',name:'Power circuitry',cat:'Power',loc:'Main board, near the back',meshes:['regulator'],sum:'A regulator chip with a shielded inductor and capacitors that turns the changing battery voltage into a steady supply for the electronics.'},
+    {id:'batteries',does:'Store the energy the device runs on',name:'Batteries',cat:'Power',loc:'Bottom half, under the battery cover',meshes:['batteries'],sum:'Two AAA cells in series that store the energy the device runs on.'},
+    {id:'contacts',does:'Connect the cells and carry power to the board',name:'Battery contacts and wires',cat:'Power',loc:'Both ends of the battery compartment, with wires up to the main board',meshes:['contacts','wires'],sum:'Springs and dimpled plates that connect the two cells in series, and two wires that carry their power up to the main board.'}
   ]
 };
