@@ -8,7 +8,8 @@ Free biomedical engineering education. Plain HTML, CSS and JavaScript: no build 
 - `learning-library.html`, `engineering-concepts.html`
 - `pulse-oximeter.html` the module page that connects the five laboratories
 - `lab-light.html`, `ppg-signal-explorer.html`, `lab-noise.html`, `lab-filter.html`, `lab-calibration.html` the five Pulse Oximeter laboratories, in order
-- `assets/site.css` shared design tokens, layout, navigation and footer styles
+- `assets/site.css` the design system: fonts, colors, type scale, grid, section labels, figure frames, buttons, navigation and footer
+- `assets/fonts/` the three typefaces (Archivo, Archivo Expanded, Martian Mono), trimmed to the characters the site uses, with their Open Font License files
 - `assets/site.js` the navigation and footer for every page, and the site name (`BRAND`)
 - `assets/signal.js` the synthetic PPG model shared by every page that draws a pulse
 - `assets/lab.css` shared layout for laboratory pages (chart panel, sliders, readouts)
@@ -23,9 +24,11 @@ Free biomedical engineering education. Plain HTML, CSS and JavaScript: no build 
 - Change the site name: edit `BRAND` at the top of `assets/site.js` (header, footer and page text). The name also appears in each page's `<title>` and `<meta>` tags, so do a find and replace across the HTML files too.
 - Add a nav link or footer link: edit the `NAV` list or the `COLS` footer columns in `assets/site.js` once. The footer logo is the `MARK` line in the same file.
 - Change colors: edit the `--` variables at the top of `assets/site.css`.
+- Change fonts or text sizes: edit `--display`, `--text`, `--mono` and the `--h1`/`--h2`/`--h3` sizes in the same place. Every page uses them.
+- Section labels (the small numbered `01 | LABEL` lines) and figure numbers (`Fig. 1`) are counted automatically by CSS. Add `class="kicker"` to a paragraph or `class="ft"` to a figure title and the number appears.
 
 ## Preview locally
-Open `index.html` in a browser. The fonts come from Google Fonts, so they need an internet connection.
+Open `index.html` in a browser. Everything works offline: the fonts are stored in `assets/fonts`.
 
 ## Publish free on GitHub Pages
 1. Create a GitHub repository and upload everything in this folder (keep the `assets` folder).
