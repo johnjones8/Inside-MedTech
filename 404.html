@@ -7,25 +7,19 @@
 var root=/\/404\.html$/.test(p)?p.replace(/404\.html$/,''):/\.github\.io$/i.test(location.hostname)&&seg?'/'+seg+'/':'/';
 var b=document.createElement('base');b.href=root;document.head.appendChild(b)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="robots" content="noindex"/><meta name="theme-color" content="#0B2A5B"/><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/><title>Page not found | Inside MedTech</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet"/>
+
+<link rel="preload" href="assets/fonts/archivo.woff" as="font" type="font/woff" crossorigin/><link rel="preload" href="assets/fonts/archivo-expanded.woff" as="font" type="font/woff" crossorigin/>
 <link rel="stylesheet" href="assets/site.css"/>
 <style>
-.g{display:grid;grid-template-columns:repeat(12,1fr);gap:0 2rem;align-items:center}
-.nf{padding-top:clamp(3rem,6vw,5.5rem)}.nf .t{grid-column:1/7}.nf .f{grid-column:7/13}
-h1{font-size:clamp(2.6rem,5vw,4.4rem);line-height:1.03;letter-spacing:-.03em;margin-top:1.2rem}
-.lede{font-size:1.3rem;line-height:1.55;color:var(--mute);max-width:30em;margin-top:1.4rem}
-.tried{margin-top:1.2rem;color:var(--mute);font-size:1rem;overflow-wrap:anywhere}.tried code{font:400 .9375rem var(--mono);color:var(--atl);background:var(--tint);padding:.15rem .4rem;border-radius:4px}
-.actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
-.fig{margin:0}.fb{border:1px solid var(--rule);padding:1.2rem;background:#fff}
-.ft{font:500 .875rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:.7rem;margin-bottom:1rem}
-.fig svg{display:block;width:100%;height:auto}figcaption{font-size:.9375rem;line-height:1.55;color:var(--mute);margin-top:.9rem}
-.go{padding-top:clamp(3.5rem,7vw,6rem)}.go .a{grid-column:1/5;align-self:start}.go .b{grid-column:5/13}.go h2{font-size:clamp(1.9rem,3.2vw,2.6rem);margin-top:1rem}
-.lst{list-style:none;padding:0;border-top:2px solid var(--atl)}.lst li{border-bottom:1px solid var(--rule)}
+.nf{padding-top:clamp(3rem,6vw,5.5rem);align-items:center}.nf .t{grid-column:1/7}.nf .f{grid-column:7/13}
+.tried{margin-top:1.2rem;color:var(--mute);font-size:1rem;overflow-wrap:anywhere}.tried code{font:400 .875rem var(--mono);color:var(--atl);background:var(--tint);padding:.15rem .4rem;border-radius:4px}
+.go{padding-top:clamp(3.5rem,7vw,6rem)}.go .a{grid-column:1/5;align-self:start}.go .b{grid-column:5/13}
+.lst{list-style:none;padding:0;border-top:3px solid var(--atl)}.lst li{border-bottom:1px solid var(--rule)}
 .lst a{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.85rem 0;text-decoration:none;color:var(--atl);font-weight:600}.lst a:hover span:first-child{text-decoration:underline;color:var(--cob)}
-.lst small{font:500 .8125rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500;white-space:nowrap}
+.lst small{font:var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 .lst .sub a{padding-left:1.2rem;font-weight:500;color:var(--ink)}
 .help{margin-top:1.6rem;color:var(--mute);max-width:36em}
-@media (max-width:900px){.g{display:block}.nf .f{margin-top:2.5rem}.go .b{margin-top:1.5rem}}
+@media (max-width:900px){.nf .f{margin-top:2.5rem}.go .b{margin-top:1.5rem}}
 </style></head><body data-page=""><a class="skip" href="#main" id="skip">Skip to content</a>
 <script>/* the base address above would send "#main" to the homepage, so point the skip link at this page */
 document.getElementById('skip').href=location.href.split('#')[0]+'#main';</script>
@@ -43,8 +37,8 @@ document.getElementById('skip').href=location.href.split('#')[0]+'#main';</scrip
 <path d="M240 130 C252 131 258 146 270 146" fill="none" stroke="#1C55B0" stroke-width="3" stroke-linecap="round"/>
 <line x1="270" x2="510" y1="146" y2="146" stroke="#6F8FAF" stroke-width="2.5" stroke-dasharray="8 7" stroke-linecap="round"/>
 <circle cx="526" cy="146" r="7" fill="#E5604F"/>
-<text x="390" y="128" text-anchor="middle" style="font:italic 19px Newsreader,Georgia,serif;fill:#0B2A5B">no signal</text>
-<line x1="20" x2="540" y1="176" y2="176" stroke="#C9D3E0"/><text x="540" y="188" text-anchor="end" style="font:400 12px 'IBM Plex Mono',monospace;fill:#4A5F7A">time →</text>
+<text x="390" y="128" text-anchor="middle" style="font:italic 19px Archivo,system-ui,sans-serif;fill:#0B2A5B">no signal</text>
+<line x1="20" x2="540" y1="176" y2="176" stroke="#C9D3E0"/><text x="540" y="188" text-anchor="end" style="font:400 11px 'Martian Mono',monospace;fill:#4A5F7A">time →</text>
 </svg></div>
 <figcaption>When a sensor slips off a finger, the pulse disappears and the trace goes flat. This address has the same problem.</figcaption></figure></section>
 
