@@ -3,40 +3,38 @@
 <link rel="preload" href="assets/fonts/archivo.woff" as="font" type="font/woff" crossorigin/><link rel="preload" href="assets/fonts/archivo-expanded.woff" as="font" type="font/woff" crossorigin/>
 <link rel="stylesheet" href="assets/site.css"/><link rel="stylesheet" href="assets/lab.css"/>
 <style>
-.arow{padding-top:clamp(3rem,6vw,5rem)}.arow .a{grid-column:1/5}.arow .b{grid-column:5/12}.arow .b p{color:var(--ink);max-width:38em}.arow .b p+p{margin-top:1rem}
-.lst{list-style:none;padding:0;margin-top:1.2rem;border-top:2px solid var(--atl);max-width:38em}.lst li{padding:.7rem 0;border-bottom:1px solid var(--rule)}.lst b{color:var(--atl)}
-.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:1.4rem;border-top:3px solid var(--atl);border-bottom:1px solid var(--rule);max-width:38em}.stat div{padding:.9rem 1rem .9rem 0}.stat div+div{padding-left:1rem;border-left:1px solid var(--rule)}.stat dd{font:500 2.2rem/1 var(--mono);color:var(--cob);letter-spacing:-.04em;margin:0}.stat dt{font:var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:.5rem}
-.priv{color:var(--mute)}
-@media (max-width:900px){.arow .b{margin-top:1.2rem}}
+.arow{padding-top:clamp(3rem,6vw,4.5rem)}.arow>.m{border-top:2px solid var(--atl);padding-top:1rem}.arow>div:last-child{padding-top:1.1rem}
+.arow .prose p{max-width:38em}
+.lst{list-style:none;padding:0;margin-top:1.2rem;border-top:1px solid var(--rule);max-width:38em}.lst li{padding:.7rem 0;border-bottom:1px solid var(--rule)}.lst b{color:var(--atl)}
+@media (max-width:900px){.arow>div:last-child{padding-top:0}}
 </style></head><body data-page="about"><a class="skip" href="#main">Skip to content</a><header class="nav" id="site-header"></header><script src="assets/site.js"></script>
 <main id="main">
-<header class="wrap head"><p class="kicker">About</p><h1>Understand the technology behind human health.</h1><p class="lede"><span data-brand>Inside MedTech</span> is a free site that teaches biomedical engineering by letting you experiment with the systems inside real medical devices.</p>
+<header class="wrap head"><h1>Learn how medical devices work by changing them</h1><p class="lede"><span data-brand>Inside MedTech</span> is a free site that teaches biomedical engineering by letting you experiment with the systems inside real medical devices.</p>
 <p class="synth"><strong>This is an early beta.</strong> It is a work in progress, and it has not yet been reviewed by clinical or engineering experts. If you spot a mistake, please tell us.</p></header>
 
-<section class="wrap g arow" aria-labelledby="w1"><div class="a"><p class="kicker">The idea</p><h2 id="w1">Learn how devices work by changing them</h2></div><div class="b">
+<section class="wrap side arow" aria-labelledby="w1"><div class="m"><h2 id="w1">The idea</h2></div><div class="prose">
 <p>Medical devices sit behind almost every hospital visit, yet few people ever see how they work. Reading about a pulse oximeter is one thing. Dragging a slider and watching noise swallow a heartbeat is another.</p>
 <p>Each module takes one real device and follows it from the physics at the sensor to the number on the screen. You read a short explanation, run an experiment, check your understanding, and see where the device can go wrong.</p></div></section>
 
-<section class="wrap g arow" aria-labelledby="w2"><div class="a"><p class="kicker">Audience</p><h2 id="w2">Who it is for</h2></div><div class="b">
+<section class="wrap side arow" aria-labelledby="w2"><div class="m"><h2 id="w2">Who it is for</h2></div><div class="prose">
 <p>Learners 15 and older with no engineering background are the main audience. The ideas are explained from the beginning, but without leaving out the real science. University students and teachers are welcome, too.</p>
 <ul class="lst"><li><b>Independent learners</b> who are curious how devices work</li><li><b>High school and university students</b> meeting signals, optics, or sensors for the first time</li><li><b>Teachers and librarians</b> looking for free material</li></ul></div></section>
 
-<section class="wrap g arow" aria-labelledby="w3"><div class="a"><p class="kicker">What is here now</p><h2 id="w3">Status</h2></div><div class="b">
-<dl class="stat"><div><dd>5</dd><dt>Pulse Oximeter laboratories, all open</dt></div><div><dd>3</dd><dt>reference articles</dt></div><div><dd>5</dd><dt>more device modules planned</dt></div></dl>
-<p style="margin-top:1.4rem">The first module is <a href="pulse-oximeter.html">Inside a Pulse Oximeter</a>. Modules on electrocardiography, prosthetics and motor control, electrochemical biosensors, medical imaging, and hearing technology are planned. None of those are open yet.</p></div></section>
+<section class="wrap side arow" aria-labelledby="w3"><div class="m"><h2 id="w3">Status</h2></div><div class="prose">
+<p>One module is open: <a href="pulse-oximeter.html">Inside a Pulse Oximeter</a>, with a 3D device explorer, five laboratories, and three reference articles. Modules on electrocardiography, prosthetics and motor control, electrochemical biosensors, medical imaging, and hearing technology are planned. None of those are open yet.</p></div></section>
 
-<section class="wrap g arow" aria-labelledby="w4"><div class="a"><p class="kicker">Honesty about the science</p><h2 id="w4">What these simulations are, and are not</h2></div><div class="b">
+<section class="wrap side arow" aria-labelledby="w4"><div class="m"><h2 id="w4">What these simulations are, and are not</h2></div><div class="prose">
 <p>Every signal on this site is synthetic. It was generated by a simple mathematical model, not recorded from a person. The models are simplified on purpose so that you can see how each part works, and each page says where a model leaves out something real.</p>
 <p><strong>Nothing here is a medical device or medical advice.</strong> The Calibration and SpO₂ laboratory shows how a saturation estimate is made, but it is educational and has not been clinically validated. It cannot be used to measure anyone's oxygen level.</p>
 <p>Numbers such as the hemoglobin absorption values are rounded approximations for teaching. The reference articles list their sources, so you can check them.</p></div></section>
 
-<section class="wrap g arow" aria-labelledby="w5"><div class="a"><p class="kicker">Help improve it</p><h2 id="w5">Tell us what is wrong or unclear</h2></div><div class="b">
+<section class="wrap side arow" aria-labelledby="w5"><div class="m"><h2 id="w5">Tell us what is wrong or unclear</h2></div><div class="prose">
 <p>Because this is a beta, honest feedback is the most useful thing you can give. Tell us what confused you, what looks scientifically wrong, what did not work on your device, and which device you want next.</p>
 <p><a class="btn" href="https://forms.gle/gzAK84ry24nNGTiN8" target="_blank" rel="noopener noreferrer">Send feedback<span class="sr"> (opens a Google Form in a new tab)</span></a></p></div></section>
 
-<section class="wrap g arow" aria-labelledby="w6"><div class="a"><p class="kicker">Your data</p><h2 id="w6">Privacy</h2></div><div class="b priv">
+<section class="wrap side arow" aria-labelledby="w6"><div class="m"><h2 id="w6">Privacy</h2></div><div class="prose">
 <p>There are no accounts, no sign-up, and no advertising on this site. It does not set cookies.</p>
 <p id="priv-an" hidden>To learn how many people visit, the site uses GoatCounter, a privacy-focused visit counter. It does not use cookies and does not store IP addresses. It keeps only anonymous totals such as which pages were viewed, the country, the browser type, and the screen size.</p>
-<p>Two things load from other companies. The fonts come from Google Fonts, and the feedback form is a Google Form. When you use them, Google receives your request in the usual way.</p></div></section>
+<p>Your laboratory settings and quiz answers are saved in your own browser, so you can pick up where you left off. They are never sent anywhere. Clearing this site’s data in your browser removes them, and each quiz has a button to clear its answers.</p><p>The fonts are served from this site. The only outside service is the feedback form, which is a Google Form. If you open it, Google receives your request in the usual way.</p></div></section>
 </main><footer class="foot" id="site-footer"></footer>
 <script>if(window.IM&&window.IM.analytics)document.getElementById('priv-an').hidden=false;</script></body></html>

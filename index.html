@@ -5,84 +5,60 @@
 <style>
 /* hero */
 .hero{padding-top:clamp(3rem,6vw,5.5rem);padding-bottom:clamp(3rem,6vw,5rem);align-items:center}.hero .t{grid-column:1/7}.hero .f{grid-column:7/13}
-.hero h1{font-size:clamp(2.35rem,5vw,4.5rem)}
+.hero h1{font-size:clamp(2.35rem,4.2vw,3.6rem);max-width:10em}
 .ft .hp{margin-left:auto}
-.hp{font:500 .6875rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cob);background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.35rem .7rem;min-height:32px;cursor:pointer}.hp:hover{border-color:var(--cob)}
+.hp{font:600 .875rem var(--text);color:var(--cob);background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.35rem .7rem;min-height:32px;cursor:pointer}.hp:hover{border-color:var(--cob)}
 .n text{font:400 15px var(--mono);fill:var(--ink)}.n .l{stroke:var(--steel);stroke-width:1.3;fill:none}
 .trace{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s cubic-bezier(.5,0,.3,1) .9s forwards}.hs{opacity:0;animation:show .8s ease .1s forwards}.hs.nf{opacity:1;animation:none}.fade{opacity:0;animation:show .9s ease 3.3s forwards}
 .hs text{font:500 15px var(--text);fill:#0B2A5B}.hs .sub{font:400 12px var(--mono);fill:#4A5F7A}.hs.sm text{font-size:14px}.hs .lr{fill:#B5301F}.hs .lb{fill:#1C55B0}
 .hs .ld{stroke:#5C7A9A;stroke-width:1.3;fill:none}
 .hs .beat{transform-box:fill-box;transform-origin:center;animation:beat 1.1s ease-in-out infinite}.hs .flow{animation:flow 1.6s linear infinite}.hs .ph{stroke-dasharray:5 11;animation:ph 1.3s linear infinite}.hs .dim{animation:dim 1.1s ease-in-out infinite}
 @keyframes beat{0%,55%,100%{transform:scaleY(1)}16%{transform:scaleY(1.34)}34%{transform:scaleY(1.04)}42%{transform:scaleY(1.14)}}@keyframes flow{to{transform:translateX(-36px)}}@keyframes ph{to{stroke-dashoffset:-32}}@keyframes dim{0%,55%,100%{opacity:1}16%{opacity:.62}34%{opacity:.95}42%{opacity:.8}}
-.strip{margin-top:.8rem;border-top:1px solid var(--rule);padding-top:.7rem}.sh{display:flex;justify-content:space-between;font:var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:.3rem}
+.strip{margin-top:.8rem;border-top:1px solid var(--rule);padding-top:.7rem}.sh{display:flex;justify-content:space-between;font:var(--label);color:var(--mute);margin-bottom:.3rem}
 .sg text{font:500 14px var(--text);fill:#0B2A5B;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.sg .m{font:400 12px var(--mono);fill:#4A5F7A}.sg .lk{stroke:#0B2A5B;stroke-opacity:.5;stroke-width:1.2;fill:none}
 .ro{font:400 .8125rem/1.6 var(--mono);color:var(--ink);margin-top:.8rem;min-height:3.2em;border-top:1px solid var(--rule);padding-top:.7rem}.ro i{font-style:normal;font-weight:600}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes show{to{opacity:1}}
 .hs.paused *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.trace{animation:none;stroke-dashoffset:0}.hs{animation:none;opacity:1}.fade{animation:none;opacity:1}.hs *{animation:none!important}.hp{display:none}}
 
-/* device index strip under the hero */
-.labs{display:grid;grid-template-columns:repeat(6,1fr);border-top:3px solid var(--atl);border-bottom:1px solid var(--rule);counter-reset:dev}
-.labs a{display:flex;flex-direction:column;gap:.6rem;padding:1rem 1.1rem 1.2rem;min-height:132px;border-left:1px solid var(--rule);text-decoration:none;color:var(--atl)}
-.labs a:first-child{border-left:0;padding-left:0}.labs a:hover{background:var(--tint)}
-.labs a::before{counter-increment:dev;content:"D" counter(dev,decimal-leading-zero);font:var(--label);letter-spacing:.06em;color:var(--mute)}
-.labs a.open::before{color:var(--cob)}
-.labs b{font:560 1.05rem/1.2 var(--display);letter-spacing:-.015em}
-.labs .st{margin-top:auto}
-
 /* featured laboratory */
-.feat .t{grid-column:1/6}.feat .f{grid-column:6/13}.feat h2{font-size:var(--h1);line-height:1.02;letter-spacing:-.04em}
+.feat .t{grid-column:1/6}.feat .f{grid-column:6/13}
 .gm{stroke:#C9D3E0;stroke-width:1.2}.at{font:400 13px var(--mono);fill:var(--mute)}.tt{font:italic 16px var(--text);fill:var(--mute)}.lb{font:500 15px var(--text);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
 
 /* upcoming laboratories */
 .up .t{grid-column:1/5}.up .l{grid-column:5/13}.up .t p{color:var(--mute);margin-top:1rem;max-width:22em}
 .index{list-style:none;padding:0;border-bottom:1px solid var(--rule)}.index li{display:grid;grid-template-columns:1fr 9rem 9.5rem;gap:1.5rem;align-items:center;padding:1.4rem 0;border-top:1px solid var(--rule)}.index li:first-child{border-top:2px solid var(--atl)}
-.index p{color:var(--mute);font-size:1rem;margin-top:.3rem;max-width:32em}.index svg{display:block;width:100%;color:var(--cob)}.wv small{display:block;font:400 .6875rem/1.4 var(--mono);color:var(--mute);margin-top:.4rem}.index li:target{background:var(--tint)}
+.index p{color:var(--mute);font-size:1rem;margin-top:.3rem;max-width:32em}.index svg{display:block;width:100%;color:var(--cob)}.wv small{display:block;font:400 .8125rem/1.4 var(--text);color:var(--mute);margin-top:.4rem}.index li:target{background:var(--tint)}
 
-/* learning approach: a navy band across the full width */
-#method{position:relative;isolation:isolate;margin-top:clamp(4.5rem,9vw,8rem);padding-top:clamp(3.5rem,7vw,5.5rem);padding-bottom:clamp(3.5rem,7vw,5.5rem);color:#fff}
-#method::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);background-color:var(--atl);
- background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px}
-#method h2{color:#fff}#method .kicker{color:var(--onnavy)}#method .kicker::before{color:#fff;border-color:rgba(255,255,255,.25)}#method .kicker::after{border-color:rgba(255,255,255,.25)}
-.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;margin-top:3rem;counter-reset:stp}
-.steps li{position:relative;border-top:1px solid rgba(255,255,255,.35);padding-top:1.3rem}
-.steps li::before{counter-increment:stp;content:counter(stp,decimal-leading-zero);position:absolute;top:-.62rem;left:0;background:var(--atl);padding-right:.6rem;font:var(--label);color:#fff}
-.steps h3{color:#fff}.steps p{color:var(--onnavy);font-size:1rem;margin-top:.4rem}
+.path{margin-top:0}.path .chain{margin-top:2.5rem}
+.who .side{border-top:2px solid var(--atl);padding-top:1.5rem}
 
-/* mission */
-#mission.sec{padding-top:clamp(4rem,8vw,7rem)}
-.mis .s{grid-column:1/8}.mis .d{grid-column:9/13}.mis .s p.big{font:560 clamp(1.8rem,3.2vw,2.8rem)/1.12 var(--display);color:var(--atl);letter-spacing:-.035em;margin-top:1.2rem;text-wrap:balance}.mis .d p+p{margin-top:1rem}
-.aud{list-style:none;padding:0;margin-top:1.6rem;border-top:2px solid var(--atl)}.aud li{display:flex;gap:.8rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--rule);font-weight:500}.aud li::before{content:"";width:6px;height:6px;background:var(--cob)}
-
-@media (max-width:900px){.hero .f,.feat .f,.up .l{margin-top:2.5rem}.labs{grid-template-columns:1fr 1fr}.labs a{border-left:0;border-top:1px solid var(--rule);padding-left:0;min-height:0}.labs a:nth-child(-n+2){border-top:0}.index li{grid-template-columns:1fr;gap:.6rem}.index .wv{max-width:9rem}.steps{grid-template-columns:1fr;gap:1.8rem}.mis .d{margin-top:2rem}}
+@media (max-width:900px){.hero .f,.feat .f,.up .l{margin-top:2.5rem}.index li{grid-template-columns:1fr;gap:.6rem}.index .wv{max-width:9rem}}
 </style></head><body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="site-header"></header><script src="assets/site.js"></script>
-<main id="main">
-<section class="wrap g hero" id="top"><div class="t"><p class="kicker">Free educational platform</p><h1>Understand the technology behind human health.</h1>
-<p class="lede">Explore the science, engineering, and innovation behind the medical devices that shape modern healthcare.</p>
-<p class="actions"><a class="btn" href="#feature">Explore the first laboratory</a><a class="tl" href="#method">How you will learn</a></p></div>
+<main id="main"><noscript><div class="wrap"><p class="nojs">This page needs JavaScript for its interactive parts. The text still reads without it, but the simulations, charts, and quizzes will not appear.</p></div></noscript>
+<section class="wrap g hero" id="top"><div class="t"><h1>How a medical device turns your body into a number</h1>
+<p class="lede">Inside MedTech takes real medical devices apart, stage by stage, and lets you run each stage yourself, from the light leaving an LED to the reading on the screen.</p>
+<p class="actions"><a class="btn" href="pulse-oximeter.html">Start with the pulse oximeter</a><a class="tl" href="learning-library.html">See every module</a></p></div>
 <figure class="fig f"><div class="fb"><div class="ft"><span>Finger-clip photoplethysmography</span><button type="button" class="hp" id="hp" aria-controls="hero">Pause animation</button></div>
 <div id="hero" class="hs"></div>
-<div class="strip"><div class="sh"><span>Signal at the photodiode</span><span>Synthetic example</span></div><div id="strip"></div></div></div>
+<div class="strip"><div class="sh"><span>Signal at the photodiode</span><span class="simtag">Synthetic example</span></div><div id="strip"></div></div></div>
 <figcaption>Schematic, not to scale. Light crosses the fingertip. The photodiode measures what the blood does not absorb, and each heartbeat changes it.</figcaption></figure></section>
-<nav class="wrap labs" id="labs" aria-label="Laboratory index"><a class="open" href="#feature"><b>Pulse oximeter</b><span class="st">Open</span></a><a href="#lab-ecg"><b>Electro&shy;cardiography</b><span class="st">In development</span></a><a href="#lab-emg"><b>Prosthetics</b><span class="st">In development</span></a><a href="#lab-amp"><b>Biosensors</b><span class="st">In development</span></a><a href="#lab-echo"><b>Medical imaging</b><span class="st">In development</span></a><a href="#lab-chirp"><b>Hearing technology</b><span class="st">In development</span></a></nav>
-<section class="wrap g sec feat" id="feature" aria-labelledby="feat"><div class="t"><p class="kicker">Featured laboratory</p><h2 id="feat">Inside a Pulse Oximeter</h2>
-<p class="lede">Discover how light, biological signals, and electrical engineering work together to measure blood oxygen saturation.</p>
-
-<p class="actions"><a class="btn" href="pulse-oximeter.html">Explore the module</a></p></div>
+<section class="bench path" id="path" aria-labelledby="pa"><div class="wrap"><div class="side"><div class="m"><h2 id="pa">Follow one measurement from start to finish</h2></div><div><p class="intro-p" style="margin-top:0">A pulse oximeter clips onto a finger and shows your blood oxygen in a few seconds. Between the finger and the number there are five stages. Each one is a laboratory here, and each hands its result to the next.</p></div></div>
+<nav class="chain" data-chain="pulse" aria-label="The pulse oximeter, stage by stage. Each stage opens its laboratory."></nav></div></section>
+<section class="wrap g sec feat" id="feature" aria-labelledby="feat"><div class="t"><h2 id="feat">It starts with two colors of light</h2>
+<p class="lede">Blood changes color with oxygen. Without it, blood soaks up far more red light. With it, slightly more infrared. A pulse oximeter compares the two.</p>
+<p class="actions"><a class="btn" href="lab-light.html">Open laboratory 1</a><a class="tl" href="pulse-oximeter.html">About the module</a></p></div>
 <figure class="fig f"><div class="fb"><div class="ft"><span>Hemoglobin absorption, 600 to 1000 nm</span></div><div id="abs"></div><p class="ro" id="absr" aria-live="polite">Move across the chart, or focus it and use the arrow keys, to read values.</p></div>
 <figcaption>A higher line means the blood blocks more of that color of light. At 660 nm, blood without oxygen absorbs roughly ten times more light than blood with oxygen. Near 940 nm the order reverses. Values are rounded approximations for illustration, not measured data.</figcaption></figure></section>
-<section class="wrap g sec up" id="explore" aria-labelledby="ex"><div class="t"><p class="kicker">Upcoming laboratories</p><h2 id="ex">Explore biomedical engineering</h2><p>Five more laboratories are in development. None are open yet.</p></div><div class="l"><ol class="index" id="index"></ol></div></section>
-<section class="wrap sec" id="method" aria-labelledby="me"><p class="kicker">Learning approach</p><h2 id="me" style="max-width:16em">Every laboratory follows the same path</h2><ol class="steps" id="chain"></ol></section>
-<section class="wrap g sec mis" id="mission" aria-labelledby="mi"><div class="s"><p class="kicker">Mission</p><h2 id="mi" class="sr">Mission</h2><p class="big">Understanding the technology behind healthcare should not depend on where you study.</p></div>
-<div class="d" style="padding-top:2.2rem"><p>Biomedical engineering sits behind every hospital visit, yet few people get to see how any of it works. We want to change that.</p><p><span data-brand>Inside MedTech</span> is free to use, with no accounts and no fees.</p><ul class="aud"><li>Independent learners</li><li>Schools and teachers</li><li>Libraries</li><li>STEM organizations</li></ul></div></section>
+<section class="wrap g sec up" id="explore" aria-labelledby="ex"><div class="t"><h2 id="ex">Devices we are working on</h2><p>Each will get the same treatment as the pulse oximeter. None are open yet, and there are no dates.</p></div><div class="l"><ol class="index" id="index"></ol></div></section>
+<section class="wrap sec who" aria-labelledby="wh"><div class="side"><div class="m"><h2 id="wh">Free, and written for learners</h2></div><div class="prose"><p>The modules are written for anyone 15 or older: students, teachers planning a lesson, library programs, or anyone curious about the devices in a hospital. There are no accounts, no fees, and no advertising.</p><p>Every simulation uses synthetic data and simplified models, and says so. <a href="about.html">Read how the site is made</a>.</p></div></div></section>
 </main>
 <footer class="foot" id="site-footer"></footer>
 <script src="assets/spectra.js"></script>
 <script>
 const UP=[['Electrocardiography','ecg','How electrodes, amplifiers, and filters turn the heart’s electrical activity into a trace.','ECG-like trace'],['Prosthetics and motor control','emg','Reading muscle signals to move an artificial hand.','EMG-like bursts'],['Electrochemical biosensors','amp','Why a drop of blood produces a current you can measure.','Current steps'],['Medical imaging','echo','Building an image from echoes, absorption, and resonance.','Decaying echo'],['Hearing technology','chirp','Splitting sound into frequency bands for the damaged ear.','Rising-pitch chirp']];
-const STEPS=[['Discover','Meet a real device and the problem it solves.'],['Understand','Learn the physics and biology it depends on.'],['Experiment','Change the variables in a working simulation.'],['Solve','Take on engineering design challenges.'],['Evaluate','Find where the device fails, and why.']];
 const g=(t,c,w)=>Math.exp(-(((t-c)/w)**2));
 const F={ppg:t=>{const p=t%1;return g(p,.22,.08)+.4*g(p,.55,.1)},ecg:t=>{const p=t%1;return .15*g(p,.15,.03)-.15*g(p,.27,.012)+g(p,.3,.012)-.25*g(p,.33,.015)+.3*g(p,.55,.05)},emg:t=>Math.sin(t*140)*Math.sin(t*9)**2,amp:t=>Math.exp(-(t%1)*6),echo:t=>Math.exp(-t*1.2)*Math.cos(t*50),chirp:t=>Math.sin(t*t*14)};
 function wave(k,w,h,b,d){const n=b*120,v=[],id='w'+Math.random().toString(36).slice(2,6);for(let i=0;i<=n;i++)v.push(F[k](i/120));const lo=Math.min(...v),hi=Math.max(...v),X=i=>(i/n*w).toFixed(1),Y=y=>(h-6-(y-lo)/(hi-lo||1)*(h-14)).toFixed(1),big=h>60,
@@ -91,7 +67,6 @@ const frame=big?'':`<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="#ff
 return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">${frame}${grid}<path d="${ln}L${w},${h}L0,${h}Z" fill="currentColor" fill-opacity=".08"${d?' class="fade"':''}/><path d="${ln}" pathLength="1" ${d?'class="trace"':''} fill="none" stroke="currentColor" stroke-width="${big?2.6:2.2}" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
 document.querySelectorAll('[data-wave]').forEach(e=>e.innerHTML=wave(e.dataset.wave,+e.dataset.w,+e.dataset.h,+e.dataset.beats,'draw' in e.dataset));
 document.getElementById('index').innerHTML=UP.map(([t,k,x,c],i)=>`<li id="lab-${k}"><div><h3>${t}</h3><p>${x}</p></div><span class="wv">${wave(k,160,52,3)}<small>${c}, synthetic</small></span><span class="st">In development</span></li>`).join('');
-document.getElementById('chain').innerHTML=STEPS.map(([t,d],i)=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('');
 
 function hero(first){
  const el=document.getElementById('hero'),W=Math.max(290,Math.round(el.clientWidth||520)),sm=W<480;
