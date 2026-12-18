@@ -1,150 +1,154 @@
-/* Inside MedTech laboratory layout: page head, the bench (instrument band), chart panel, control console,
-   readouts, explanation blocks, knowledge check. Loaded after site.css by laboratory pages and pages that
-   reuse lab parts. The look borrows from bench instruments: a framed display, a console of faders,
-   and monospaced readouts, set on a pale bench that runs the full width of the page. */
+/* Inside MedTech laboratory layout, in the service-manual style.
+   A laboratory is one numbered section of the manual: a title block, then the simulator's front panel,
+   then the theory, the limitations, and review questions. Loaded after site.css. */
 
-/* ---------- page head ---------- */
-.head{padding-top:clamp(1.75rem,4vw,3rem)}
-.head .chain{margin-bottom:clamp(2rem,4vw,3rem)}
-.head h1{max-width:13em}
+/* ---------- title block, like the corner of an engineering drawing ---------- */
+.head{padding-top:clamp(1.5rem,3vw,2.25rem)}
+.head>.chain{margin-bottom:clamp(1.75rem,3.5vw,2.5rem)}
+.tblock{display:grid;grid-template-columns:8.5rem minmax(0,1fr) minmax(0,21rem);border:2px solid var(--ink)}
+.tblock>*{padding:1.1rem 1.3rem 1.3rem}
+.secno{border-right:2px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.secno span{font:400 1rem/1.2 var(--cond);color:var(--g1)}
+.secno b{font:700 clamp(5rem,9vw,7.5rem)/.8 var(--cond);color:var(--red);letter-spacing:-.03em}
+.tmain h1{max-width:12em}
+.tmain .lede{font-size:1.1875rem}
+.goals{border-left:1px solid var(--ink);background:var(--shade)}
+.goals h2{font:700 1rem/1.3 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.goals ul{list-style:none;padding:0;margin-top:.5rem;border-top:1px solid var(--ink)}
+.goals li{padding:.45rem 0 .45rem 1rem;border-bottom:1px solid var(--line);font-size:.9375rem;line-height:1.4;position:relative}
+.goals li::before{content:"";position:absolute;left:0;top:.95rem;width:.45rem;height:.45rem;background:var(--ink)}
+.head .synth{max-width:none}
+/* older head markup, kept working */
 .hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem var(--gap);align-items:end}
-.goals{border-top:2px solid var(--atl);padding-top:.8rem}
-.goals h2{font:var(--label);color:var(--atl);letter-spacing:0}
-.goals ul{list-style:none;padding:0;margin-top:.4rem}
-.goals li{padding:.45rem 0 .45rem 1.1rem;border-bottom:1px solid var(--rule2);font-size:.9688rem;line-height:1.45;position:relative}
-.goals li::before{content:"";position:absolute;left:0;top:.95rem;width:.4rem;height:2px;background:var(--cob)}
 
-/* ---------- the bench: a full-width band behind the working instrument ---------- */
-.bench .bh{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:1.25rem var(--gap);align-items:start}
-.bench .bh h2{font-size:clamp(1.5rem,2.2vw,1.9rem)}
-.bench .bh .simtag{margin-top:.8rem}
-.try{list-style:none;padding:0;margin:0;counter-reset:try;columns:2;column-gap:var(--gap)}
-.try li{break-inside:avoid;padding:.5rem 0 .5rem 2.2rem;border-top:1px solid var(--rule);font-size:.9688rem;line-height:1.45;position:relative}
-.try li::before{counter-increment:try;content:counter(try);position:absolute;left:0;top:.55rem;font:var(--num);color:var(--cob);width:1.4rem;height:1.4rem;display:grid;place-items:center;border:1px solid var(--cob);border-radius:50%;font-size:.75rem}
+/* ---------- the procedure: numbered steps ---------- */
+.try{list-style:none;padding:0;margin:0;counter-reset:try;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);border-top:1px solid var(--ink)}
+.try li{padding:.65rem 0 .7rem 2.6rem;border-bottom:1px solid var(--line);font-size:1rem;line-height:1.45;position:relative}
+.try li::before{counter-increment:try;content:counter(try);position:absolute;left:0;top:.62rem;width:1.7rem;height:1.7rem;display:grid;place-items:center;background:var(--ink);color:#fff;font:700 1rem/1 var(--cond)}
 
-/* ---------- the instrument: display, console, readouts ---------- */
-.lab{display:grid;grid-template-columns:minmax(0,1fr) 20.5rem;grid-template-areas:"chart ctl" "read ctl" "dec ctl";gap:1.5rem 2rem;margin-top:1.75rem;align-items:start}
-.chartp{grid-area:chart;border:1px solid var(--rule);border-top:2px solid var(--atl);padding:0 1.2rem 1.2rem;background:#fff}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;padding:.75rem 0;margin-bottom:.6rem;border-bottom:1px solid var(--rule2)}
-.bar h3,.ctl h3,.read h3{font:600 .9688rem/1.3 var(--text);letter-spacing:0;color:var(--atl)}
+/* ---------- the simulator's front panel ---------- */
+.sect>.procedure{margin-top:1.4rem}
+.panel{margin-top:1.75rem;border:2px solid var(--ink);background:#fff}
+.panelbar{display:flex;justify-content:space-between;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;background:var(--ink);color:#fff;padding:.55rem .8rem .55rem 1rem}
+.panelbar b{font:700 1.0625rem/1.2 var(--cond);text-transform:uppercase;letter-spacing:.03em}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 21rem;grid-template-areas:"chart ctl" "read ctl" "dec dec";align-items:stretch}
+.panel .lab{margin:0}
+.chartp{grid-area:chart;padding:0 1.2rem 1.2rem;background:#fff;min-width:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;padding:.75rem 0;margin-bottom:.6rem;border-bottom:1px solid var(--ink)}
+.bar h3,.ctl h3,.read h3{font:700 1.0625rem/1.3 var(--cond);text-transform:uppercase;letter-spacing:.02em}
 .chartp svg.plot{display:block;width:100%;touch-action:pan-y}
-.pill{fill:#fff;stroke:var(--steel)}
+.pill{fill:#fff;stroke:var(--ink)}
 
-.ctl{grid-area:ctl;position:sticky;top:5rem;border:1px solid var(--rule);border-top:2px solid var(--atl);padding:.8rem 1.2rem 1.2rem;background:#fff}
-.ctl h3{padding-bottom:.7rem;border-bottom:1px solid var(--rule2)}
+.ctl{grid-area:ctl;border-left:2px solid var(--ink);background:var(--shade);padding:.75rem 1.2rem 1.3rem}
+.ctl>*{position:relative}
+.ctl h3{padding-bottom:.65rem;border-bottom:1px solid var(--ink)}
 .ctl .notice{margin:.6rem 0 0}
 .c{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding-top:.85rem}
-.c label{font:600 1rem var(--text);color:var(--atl)}
-.c output{font:500 1.3rem/1 var(--mono);color:var(--cob);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.c label{font:700 1.0625rem var(--cond)}
+.c output{font:700 1.5rem/1 var(--cond);color:var(--ink);font-variant-numeric:tabular-nums}
 .c input{grid-column:1/3}
-.c small{grid-column:1/3;color:var(--mute);font-size:.875rem;line-height:1.4}
+.c small{grid-column:1/3;color:var(--g1);font-size:.875rem;line-height:1.4}
 
-/* sliders drawn as faders: a thin scale with a rectangular cap */
+/* sliders drawn as panel faders: a black scale and a rectangular cap */
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--steel)}
-input[type=range]::-moz-range-track{height:2px;background:var(--steel)}
-input[type=range]::-moz-range-progress{height:3px;background:var(--cob)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:28px;border-radius:3px;background:var(--cob);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--cob);margin-top:-13px}
-input[type=range]::-moz-range-thumb{width:10px;height:24px;border-radius:3px;background:var(--cob);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--cob)}
-input[type=range]:hover::-webkit-slider-thumb{background:var(--atl)}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-progress{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:28px;border-radius:0;background:var(--ink);border:2px solid var(--shade);box-shadow:0 0 0 1.5px var(--ink);margin-top:-13px}
+input[type=range]::-moz-range-thumb{width:10px;height:24px;border-radius:0;background:var(--ink);border:2px solid var(--shade);box-shadow:0 0 0 1.5px var(--ink)}
+input[type=range]:hover::-webkit-slider-thumb{background:var(--red)}
 input[type=range]:focus-visible{outline-offset:0}
 
-.row{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.9rem;padding-top:1rem;border-top:1px solid var(--rule2)}
-.row b{font:600 1rem var(--text);color:var(--atl);width:100%}
+.row{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.9rem;padding-top:1rem;border-top:1px solid var(--ink)}
+.row b{font:700 1.0625rem var(--cond);width:100%}
 
-/* toggle buttons. .seg is a joined segmented control (short options); .tabs and .modes are separate buttons that can wrap */
+/* toggle buttons: square keys, black when pressed */
 .seg,.tabs,.modes{display:flex;flex-wrap:wrap}
 .tabs,.modes{gap:.4rem}
-.seg button,.tabs button,.modes button{min-height:44px;padding:0 .95rem;font:600 .9375rem var(--text);background:#fff;color:var(--cob);border:1.5px solid var(--cob);cursor:pointer;border-radius:6px}
-.seg button{min-width:60px;border-radius:0;margin-left:-1.5px}
-.seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
-.seg button:last-child{border-radius:0 6px 6px 0}
-.seg button:only-child{border-radius:6px}
-.seg button:hover,.tabs button:hover,.modes button:hover{background:var(--tint)}
-.seg button[aria-pressed=true],.tabs button[aria-pressed=true],.modes button[aria-pressed=true],.tg[aria-pressed=true]{background:var(--cob);color:#fff;position:relative;z-index:1}
-.pre{margin-top:.9rem;padding-top:1rem;border-top:1px solid var(--rule2)}
-.pre b{display:block;font:600 1rem var(--text);color:var(--atl);margin-bottom:.5rem}
+.seg button,.tabs button,.modes button{min-height:44px;padding:0 .9rem;font:700 1rem var(--cond);background:#fff;color:var(--ink);border:2px solid var(--ink);cursor:pointer;border-radius:0}
+.seg button{min-width:60px;margin-left:-2px}.seg button:first-child{margin-left:0}
+.seg button:hover,.tabs button:hover,.modes button:hover{background:var(--shade)}
+.seg button[aria-pressed=true],.tabs button[aria-pressed=true],.modes button[aria-pressed=true],.tg[aria-pressed=true]{background:var(--ink);color:#fff;position:relative;z-index:1}
+.pre{margin-top:.9rem;padding-top:1rem;border-top:1px solid var(--ink)}
+.pre b{display:block;font:700 1.0625rem var(--cond);margin-bottom:.5rem}
 .pre .tabs button{flex:1 1 auto}
 
-.read{grid-area:read;border:1px solid var(--rule);border-top:2px solid var(--atl);background:#fff;padding:0 1.2rem 1rem}
-.read h3{padding:.75rem 0 .6rem;border-bottom:1px solid var(--rule2)}
-.read table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.read th{font:600 .8125rem/1.3 var(--text);color:var(--mute);text-align:right;padding:.55rem .6rem;border-bottom:1px solid var(--rule)}
-.read td{padding:.75rem .6rem;border-bottom:1px solid var(--rule2);text-align:right;font:400 .9375rem var(--mono);color:var(--ink)}
-.read th:first-child,.read td:first-child{text-align:left;padding-left:0}
-.read td:last-child{color:var(--cob);font-weight:500}
-.read tbody th{font:600 1rem/1.4 var(--text);color:var(--atl);text-align:left;padding:.75rem .6rem .75rem 0;border-bottom:1px solid var(--rule2)}
+/* readouts: a datasheet-style table */
+.read{grid-area:read;border-top:1px solid var(--ink);background:#fff;padding:0 1.2rem 1rem;min-width:0}
+.read h3{padding:.75rem 0 .6rem;border-bottom:1px solid var(--ink)}
+.read table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:.6rem}
+.read thead th{font:700 .9375rem/1.3 var(--cond);color:var(--ink);background:var(--shade);text-align:right;padding:.45rem .6rem;border:1px solid var(--ink)}
+.read td{padding:.6rem .6rem;border:1px solid var(--ink);text-align:right;font:400 1rem var(--text);color:var(--ink)}
+.read th:first-child,.read td:first-child{text-align:left}
+.read td:last-child{font-weight:700}
+.read tbody th{font:700 1rem/1.35 var(--cond);text-align:left;padding:.6rem;border:1px solid var(--ink)}
 
-.dec{grid-area:dec;border-top:1px solid var(--rule);padding-top:1.2rem}
-.dec>p{color:var(--mute);max-width:40em;margin-top:.5rem}
+.dec{grid-area:dec;border-top:2px solid var(--ink);padding:1rem 1.2rem 1.2rem;background:#fff}
+.dec>h3{font:700 1.0625rem/1.3 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.dec>p{color:var(--g1);max-width:46em;margin-top:.4rem}
 
-/* large live readouts, like the main number on a patient monitor */
-.big,.snr{display:flex;align-items:baseline;gap:.4rem 1rem;flex-wrap:wrap;padding:1rem 0 .2rem}
-.big .v,.snr .v{font:500 2.25rem/1 var(--mono);color:var(--cob);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.big .w,.snr .w{font:600 1rem var(--text);color:var(--atl)}
-.rd,.snrm{font:500 .9375rem var(--mono);color:var(--cob);margin-left:auto}.rd+.tg,.snrm+.tg{margin-left:0}
+/* the main readout, like the big number on a monitor */
+.big,.snr{display:flex;align-items:baseline;gap:.4rem 1rem;flex-wrap:wrap;padding:.9rem 0 .2rem}
+.big .v,.snr .v{font:700 2.75rem/1 var(--cond);color:var(--ink);font-variant-numeric:tabular-nums}
+.big .w,.snr .w{font:400 1.0625rem var(--cond);color:var(--g1)}
+.rd,.snrm{font:700 1.0625rem var(--cond);color:var(--ink);margin-left:auto}.rd+.tg,.snrm+.tg{margin-left:0}
 
-/* ---------- explanation blocks ---------- */
-.sum .t{grid-column:1/5}.sum .d{grid-column:5/13}.sum p{color:var(--mute);max-width:36em}
-.learn{list-style:none;padding:0;margin-top:1.4rem;border-top:2px solid var(--atl)}
-.learn li{padding:.7rem 0 .7rem 1.1rem;border-bottom:1px solid var(--rule);position:relative}
-.learn li::before{content:"";position:absolute;left:0;top:1.25rem;width:.4rem;height:2px;background:var(--cob)}
+/* ---------- theory and explanation ---------- */
+.sum .t{grid-column:1/5}.sum .d{grid-column:5/13}.sum p{color:var(--g1);max-width:36em}
+.learn{list-style:none;padding:0;margin-top:1.4rem;border-top:2px solid var(--ink)}
+.learn li{padding:.7rem 0 .7rem 1.1rem;border-bottom:1px solid var(--line);position:relative}
+.learn li::before{content:"";position:absolute;left:0;top:1.2rem;width:.45rem;height:.45rem;background:var(--ink)}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem;margin-top:1.5rem}
+.ideas article{border-top:1px solid var(--ink);padding:1.1rem 0 1.4rem}.ideas article.key{border-top:2px solid var(--ink)}
+.ideas p{color:var(--g1);margin-top:.45rem;max-width:34em}
+.leg{display:flex;gap:1.4rem;flex-wrap:wrap;font:400 1rem var(--cond);color:var(--g1);margin:.2rem 0 .6rem}
+.leg i{display:inline-block;width:26px;height:0;border-top:3px solid var(--ink);vertical-align:middle;margin-right:.5rem}.leg i.s{border-color:var(--g2);border-top-width:2px;border-top-style:dashed}
+.why{margin-top:1rem;padding:.5rem 0 .5rem 1rem;border-left:4px solid var(--ink);font-size:1.0625rem;max-width:44em}
+.calc{margin-top:1rem;font:400 1.25rem var(--math);overflow-x:auto;padding:.8rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 
-.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem;margin-top:2rem}
-.ideas article{border-top:1px solid var(--rule);padding:1.3rem 0 1.5rem}.ideas article.key{border-top:2px solid var(--atl)}
-.ideas p{color:var(--mute);margin-top:.5rem;max-width:34em}
-.leg{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.9375rem;color:var(--mute);margin:.2rem 0 .6rem}
-.leg i{display:inline-block;width:26px;height:0;border-top:3px solid var(--cob);vertical-align:middle;margin-right:.5rem}.leg i.s{border-color:var(--steel);border-top-width:2px}
-.note{font-size:.9375rem;color:var(--mute);margin-top:.6rem;max-width:42em}
-.why{margin-top:1rem;padding:.2rem 0 .2rem 1.1rem;border-left:3px solid var(--cob);font-size:1.0625rem;max-width:42em}
-.calc{margin-top:1rem;font:400 1.25rem var(--math);color:var(--atl);overflow-x:auto;padding:.8rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 
-.tbl{width:100%;border-collapse:collapse;margin:1.4rem 0;font-size:1rem}
-.tbl caption{text-align:left;font:var(--label);color:var(--atl);padding-bottom:.5rem}
-.tbl th,.tbl td{text-align:left;vertical-align:top;padding:.65rem .8rem .65rem 0;border-top:1px solid var(--rule)}
-.tbl thead th{border-top:2px solid var(--atl);font:600 .875rem var(--text);color:var(--mute)}
-.tbl tbody th{font-weight:600;color:var(--atl)}.tbl tbody tr:last-child>*{border-bottom:1px solid var(--rule)}
+.limits{list-style:none;padding:0;margin-top:1.2rem;max-width:48em;border-top:1px solid var(--ink)}
+.limits li{padding:.65rem 0 .65rem 1.1rem;border-bottom:1px solid var(--line);position:relative}
+.limits li::before{content:"";position:absolute;left:0;top:1.15rem;width:.45rem;height:.45rem;border:1.5px solid var(--ink)}
 
-/* limitations: what the model leaves out */
-.limits{list-style:none;padding:0;margin-top:1.4rem;max-width:46em;border-top:2px solid var(--atl)}
-.limits li{padding:.7rem 0;border-bottom:1px solid var(--rule)}
-
-/* ---------- knowledge check ---------- */
-.qz{border:0;padding:0;margin:0 0 2.2rem;max-width:46em}
-.qz legend{display:flex;gap:.9rem;align-items:baseline;font:600 1.15rem/1.35 var(--text);color:var(--atl);padding:0 0 .7rem}
-.qz legend span{font:var(--num);color:var(--cob)}
-.qz label{display:flex;gap:.9rem;align-items:flex-start;min-height:52px;padding:.8rem 1rem;margin-top:.45rem;border:1px solid var(--rule);border-radius:6px;cursor:pointer;background:#fff}
-.qz label:hover{border-color:var(--cob)}
-.qz input{width:20px;height:20px;margin-top:.15rem;accent-color:var(--cob);flex:none}
-.qz label:has(input:checked){border-color:var(--cob);background:var(--tint)}
-.qz label:has(input:focus-visible){outline:3px solid var(--cob);outline-offset:2px}
-.qfb{margin-top:.8rem;padding:.2rem 0 .2rem 1.1rem;border-left:3px solid var(--steel);color:var(--ink);min-height:1.5em}
-.qz[data-r=y] .qfb{border-color:#1E7A4A}.qz[data-r=n] .qfb{border-color:#B5301F}.qfb:empty{display:none}
-.qsum{display:flex;gap:.5rem 1.5rem;align-items:center;flex-wrap:wrap;max-width:46em;border-top:2px solid var(--atl);padding-top:.9rem}
-.qs{font:600 1rem var(--text);color:var(--atl)}.qs:empty{display:none}
-.qclear{font:600 .9375rem var(--text);color:var(--cob);background:none;border:0;padding:.4rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+/* ---------- review questions ---------- */
+.qz{border:0;padding:0;margin:0 0 2.2rem;max-width:48em}
+.qz legend{display:flex;gap:.8rem;align-items:baseline;font:700 1.15rem/1.35 var(--text);padding:0 0 .6rem}
+.qz legend span{font:700 1.15rem var(--cond);color:var(--red);flex:none}
+.qz label{display:flex;gap:.85rem;align-items:flex-start;min-height:50px;padding:.75rem .9rem;margin-top:-1px;border:1px solid var(--ink);cursor:pointer;background:#fff}
+.qz label:hover{background:var(--shade)}
+.qz input{width:20px;height:20px;margin-top:.12rem;accent-color:#000;flex:none}
+.qz label:has(input:checked){background:var(--shade);box-shadow:inset 4px 0 0 var(--ink)}
+.qz label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px;position:relative;z-index:1}
+.qfb{margin-top:.8rem;padding:.2rem 0 .2rem 1rem;border-left:4px solid var(--ink);min-height:1.5em}
+.qz[data-r=n] .qfb{border-color:var(--red)}.qfb:empty{display:none}
+.qsum{display:flex;gap:.5rem 1.5rem;align-items:center;flex-wrap:wrap;max-width:48em;border-top:2px solid var(--ink);padding-top:.9rem}
+.qs{font:700 1.0625rem var(--cond)}.qs:empty{display:none}
+.qclear{font:700 1rem var(--cond);color:var(--ink);background:none;border:0;padding:.4rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
 
 /* ---------- small screens ---------- */
+@media (max-width:1100px){.tblock{grid-template-columns:7rem minmax(0,1fr)}.goals{grid-column:1/-1;border-left:0;border-top:1px solid var(--ink)}}
 @media (max-width:900px){
- .hgrid,.bench .bh{grid-template-columns:minmax(0,1fr)}
- .try{columns:1}
- .lab{grid-template-columns:minmax(0,1fr);grid-template-areas:"chart" "ctl" "read" "dec";gap:1rem}
- /* the chart stays in view while you move the controls below it */
- .chartp{position:sticky;top:4.1rem;z-index:5;padding:0 .8rem .6rem}
+ .hgrid{grid-template-columns:minmax(0,1fr)}
+ .tblock{grid-template-columns:minmax(0,1fr)}
+ .secno{flex-direction:row;align-items:baseline;justify-content:flex-start;border-right:0;border-bottom:2px solid var(--ink);padding:.6rem 1rem}
+ .secno b{font-size:3.25rem}
+ .tblock>*{padding:.9rem 1rem 1.1rem}
+ .try{grid-template-columns:minmax(0,1fr)}
+ .lab{grid-template-columns:minmax(0,1fr);grid-template-areas:"chart" "ctl" "read" "dec"}
+ .ctl{border-left:0;border-top:2px solid var(--ink)}
+ /* the display stays in view while you move the controls below it (when it is short enough) */
+ .chartp{position:sticky;top:3.55rem;z-index:5;padding:0 .8rem .6rem;border-bottom:2px solid var(--ink)}
+ .chartp.unpin{position:static}
  .chartp .bar{padding:.45rem 0;margin:0 0 .3rem}
  .chartp .bar h3{position:absolute;width:1px;height:1px;overflow:hidden}
- .chartp .btn2{min-height:40px;padding:0 .9rem;font-size:.9375rem;margin-left:auto}
- .chartp.unpin{position:static}
- .ctl{position:static;padding:.4rem 1rem 1rem}.ctl h3{display:none}
+ .chartp .btn2{min-height:40px;padding:0 .9rem;font-size:1rem;margin-left:auto}
+ .ctl{padding:.4rem 1rem 1rem}.ctl h3{display:none}
  .c{padding-top:.3rem}.c input{height:40px}.c small{display:none}
- .read{padding:0 .9rem .8rem}.read td{font-size:.875rem}
+ .read{padding:0 .8rem .8rem}.read td{font-size:.9375rem}
+ .dec{padding:.9rem .8rem 1rem}
  .sum .d{margin-top:1.5rem}.ideas{grid-template-columns:minmax(0,1fr)}.leg{display:none}
- .big .v,.snr .v{font-size:2rem}
- .tbl{font-size:.9375rem}.tbl caption{display:block;width:100%}.tbl thead{position:absolute;left:-9999px}
- .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:100%}
- .tbl tbody tr{border-top:2px solid var(--atl);padding:.7rem 0 .8rem}.tbl tbody tr:last-child>*{border-bottom:0}
- .tbl th,.tbl td{border:0!important;padding:.15rem 0}
- .tbl tbody th{font:600 1.05rem var(--text)}
- .tbl td[data-l]::before{content:attr(data-l);display:block;font:600 .8125rem var(--text);color:var(--mute);margin-top:.5rem}
+ .big .v,.snr .v{font-size:2.3rem}
 }
-@media (max-width:420px){.read th,.read td{padding-left:.3rem;padding-right:.3rem}.read thead th{font-size:.75rem}.read tbody th{font-size:.9375rem}}
+@media (max-width:420px){.read th,.read td{padding-left:.35rem;padding-right:.35rem}.read thead th{font-size:.8125rem}.read tbody th{font-size:.9375rem}}
+.ph{font:700 1.0625rem/1.3 var(--cond);text-transform:uppercase;letter-spacing:.02em;margin:1.4rem 0 .6rem}

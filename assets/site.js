@@ -11,17 +11,18 @@ const FEEDBACK='https://forms.gle/gzAK84ry24nNGTiN8';
    A laboratory is open only if it has an href. labs.js, the signal chain, and the footer all read this list. */
 const ART='engineering-concepts.html#';
 const PULSE=[
- {n:'Start',t:'The device',s:'Every part, from the LEDs to the display',href:'pulse-oximeter-explorer.html'},
- {n:'Lab 1',t:'Light and tissue',title:'Light and Tissue Interaction',s:'Why red and infrared light',href:'lab-light.html',d:'How red and infrared light are absorbed and scattered by tissue and by hemoglobin, and why two wavelengths are used.',rel:[['Light absorption and the Beer–Lambert law',ART+'beer-lambert']]},
- {n:'Lab 2',t:'The PPG signal',title:'PPG Signal Explorer',s:'A pulse made of light',href:'ppg-signal-explorer.html',d:'Change the heart rate, pulse amplitude, and baseline of a synthetic PPG signal and see AC, DC, and period respond.',rel:[['Photoplethysmography',ART+'ppg']]},
- {n:'Lab 3',t:'Noise',title:'Noise and Signal Quality',s:'What hides the pulse',href:'lab-noise.html',d:'Add electronic noise, baseline drift, movement, and light flicker to a pulse and watch the signal-to-noise ratio fall.',rel:[['Signal processing in biomedical devices',ART+'signal-processing']]},
- {n:'Lab 4',t:'Filtering and beats',title:'Filtering and Peak Detection',s:'Clean the signal, count the beats',href:'lab-filter.html',d:'Smooth the noisy signal, find each beat, and estimate the pulse rate, and see what filtering costs.',rel:[['Signal processing in biomedical devices',ART+'signal-processing']]},
- {n:'Lab 5',t:'Calibration and SpO\u2082',title:'Calibration and SpO\u2082 Estimation',s:'From a ratio to an estimate',href:'lab-calibration.html',d:'Combine red and infrared signals into a ratio and learn why an empirical calibration is needed to turn it into a saturation estimate.',rel:[['Photoplethysmography',ART+'ppg']]}];
+ {n:'Section 0',t:'The device',s:'Every part, from the LEDs to the display',href:'pulse-oximeter-explorer.html'},
+ {n:'Section 1',t:'Light and tissue',title:'Light and Tissue Interaction',s:'Why red and infrared light',href:'lab-light.html',d:'How red and infrared light are absorbed and scattered by tissue and by hemoglobin, and why two wavelengths are used.',rel:[['Light absorption and the Beer–Lambert law',ART+'beer-lambert']]},
+ {n:'Section 2',t:'The PPG signal',title:'PPG Signal Explorer',s:'A pulse made of light',href:'ppg-signal-explorer.html',d:'Change the heart rate, pulse amplitude, and baseline of a synthetic PPG signal and see AC, DC, and period respond.',rel:[['Photoplethysmography',ART+'ppg']]},
+ {n:'Section 3',t:'Noise',title:'Noise and Signal Quality',s:'What hides the pulse',href:'lab-noise.html',d:'Add electronic noise, baseline drift, movement, and light flicker to a pulse and watch the signal-to-noise ratio fall.',rel:[['Signal processing in biomedical devices',ART+'signal-processing']]},
+ {n:'Section 4',t:'Filtering and beats',title:'Filtering and Peak Detection',s:'Clean the signal, count the beats',href:'lab-filter.html',d:'Smooth the noisy signal, find each beat, and estimate the pulse rate, and see what filtering costs.',rel:[['Signal processing in biomedical devices',ART+'signal-processing']]},
+ {n:'Section 5',t:'Calibration and SpO\u2082',title:'Calibration and SpO\u2082 Estimation',s:'From a ratio to an estimate',href:'lab-calibration.html',d:'Combine red and infrared signals into a ratio and learn why an empirical calibration is needed to turn it into a saturation estimate.',rel:[['Photoplethysmography',ART+'ppg']]}];
 window.IM={analytics:!!GOATCOUNTER,brand:BRAND,feedback:FEEDBACK,pulse:PULSE};
 if(GOATCOUNTER){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+GOATCOUNTER+'.goatcounter.com/count';document.head.appendChild(g)}
 
-const NAV=[['lab','Pulse oximeter','pulse-oximeter.html'],['library','Modules','learning-library.html'],['eng','Concepts','engineering-concepts.html'],['about','About','about.html']];
-const MARK='<svg class="sf-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0B2A5B"/><path d="M6 38h10l5-12 6 24 6-30 5 18h20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="38" r="3" fill="#E5604F"/></svg>';
+const NAV=[['lab','Pulse oximeter','pulse-oximeter.html'],['library','Catalog','learning-library.html'],['eng','Concepts','engineering-concepts.html'],['about','About','about.html']];
+/* The mark: the schematic symbol for a photodiode (light arrows striking a diode), the sensor at the heart of the first module */
+const MARK='<svg class="sf-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false"><rect width="40" height="40" fill="#000"/><path d="M24 7v8M24 29v6" stroke="#fff" stroke-width="2.4"/><path d="M16 15h16l-8 13z" fill="#fff"/><path d="M15 28.5h18" stroke="#fff" stroke-width="2.6"/><path d="M5 11l7 6M5 19l7 6" stroke="#C8201E" stroke-width="2.4"/><path d="M13.6 18.4l-4.6-.7 2.2-2.6zM13.6 26.4l-4.6-.7 2.2-2.6z" fill="#C8201E"/></svg>';
 const page=document.body.dataset.page||'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -34,10 +35,10 @@ function header(){const h=document.getElementById('site-header');if(!h)return;
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){close();b.focus()}})}
 
 function footer(){const f=document.getElementById('site-footer');if(!f)return;
- const labs=PULSE.map(p=>`<li><a href="${p.href}">${p.n==='Start'?'Device explorer':esc(p.n+': '+p.title)}</a></li>`).join('');
- f.innerHTML=`<div class="wrap"><div class="sf-grid"><div class="sf-brand"><a class="brand" href="index.html" aria-label="${BRAND}, home">${MARK}<strong>${BRAND}</strong></a><p>Free interactive laboratories about how medical devices measure the body. Written for learners 15 and up, with no accounts and no advertising.</p></div>
- <nav aria-label="${BRAND}"><h2>${BRAND}</h2><ul><li><a href="learning-library.html">All modules</a></li><li><a href="engineering-concepts.html">Engineering concepts</a></li><li><a href="about.html">About and privacy</a></li><li><a href="${FEEDBACK}" target="_blank" rel="noopener noreferrer">Send feedback<span class="sr"> (opens a Google Form in a new tab)</span></a></li></ul></nav>
- <nav aria-label="Inside a Pulse Oximeter"><h2>Inside a Pulse Oximeter</h2><ul><li><a href="pulse-oximeter.html">Module overview</a></li>${labs}</ul></nav></div>
+ const labs=PULSE.map(p=>`<li><a href="${p.href}">${p.href==='pulse-oximeter-explorer.html'?'0. Device explorer':esc(p.n.replace('Section ','')+'. '+p.title)}</a></li>`).join('');
+ f.innerHTML=`<div class="wrap"><div class="sf-grid"><div class="sf-brand"><a class="brand" href="index.html" aria-label="${BRAND}, home">${MARK}<strong>${BRAND}</strong></a><p>Free, hands-on documentation of how medical devices measure the body. Written for learners 15 and up. No accounts, no advertising.</p></div>
+ <nav aria-label="${BRAND}"><h2>Site</h2><ul><li><a href="learning-library.html">Catalog of volumes</a></li><li><a href="engineering-concepts.html">Engineering concepts</a></li><li><a href="about.html">About and privacy</a></li><li><a href="${FEEDBACK}" target="_blank" rel="noopener noreferrer">Send feedback<span class="sr"> (opens a Google Form in a new tab)</span></a></li></ul></nav>
+ <nav aria-label="Inside a Pulse Oximeter"><h2>Pulse oximeter manual</h2><ul><li><a href="pulse-oximeter.html">Contents</a></li>${labs}</ul></nav></div>
  <div class="sf-disc"><p><strong>Educational use only.</strong> ${BRAND} does not give medical advice. Its simulations use synthetic data and simplified models. They are not medical devices and cannot be used to measure anyone or to make a medical decision.</p></div>
  <div class="sf-bar"><p>\u00a9 ${new Date().getFullYear()} ${BRAND}. Free for learners, schools, and libraries.</p><span class="sf-links"><button type="button" class="sf-top">Back to top</button></span></div></div>`;
  const t=f.querySelector('.sf-top');if(t)t.onclick=()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});

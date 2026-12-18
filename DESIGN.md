@@ -1,64 +1,71 @@
-# Inside MedTech design system
-
-How the site looks and why. Read this before changing a page, so new work stays consistent.
+# Inside MedTech design notes (December 2026 redesign)
 
 ## Point of view
 
-Inside MedTech is a lab manual for medical instruments. Its pages should feel like a well-made technical
-publication with working instruments in it: numbered figures, a measurement chain you can follow, and
-bench instruments you can operate. Every visual choice should come from that world (engineering drawings,
-signal chains, monitor readouts, lab manuals), not from generic web templates.
+The site looks like the **service documentation for a medical device**: a datasheet or a
+service manual. That is the real paper world of biomedical engineering, and it already has
+the qualities this site needs: it is precise, dense without being crowded, honest about
+limits ("CAUTION"), and organized into numbered sections, figures, and tables.
 
-The one bold element is the **signal chain**: the path a measurement takes through a device
-(for the pulse oximeter: the device, then light and tissue, the PPG signal, noise, filtering and beats,
-calibration and SpO2). It is the module's map, it appears at the top of every laboratory with the current
-stage marked, and it replaces separate step lists. Everything around it stays quiet and disciplined.
+It is a manual for learners, so the type is larger and the sentences are plainer than a real
+datasheet. The structure, the ink, and the discipline are borrowed directly.
 
-## Color (unchanged palette, each color has one job)
+## Ink
 
-| Token | Hex | Job |
+Two-color printing: black plus one spot color. Every color has one job.
+
+| Token | Value | Job |
 |---|---|---|
-| `--atl` navy | #0B2A5B | Headings, structural rules, the footer |
-| `--ink` | #0B1B33 | Body text |
-| `--cob` cobalt | #1C55B0 | Anything you can operate or follow: links, buttons, controls, live values, the current stage |
-| `--steel` | #6F8FAF | Secondary lines: axes, connectors, inactive stages |
-| `--rule` | #C9D3E0 | Hairlines and frames |
-| `--bench` | #F4F7FB | The bench: the background band behind every working instrument |
-| `--coral` | #E5604F | One meaning only: "this is a model, not a measurement" (the simulation marker) |
-| red / infrared | #C23B2B / #0B2A5B | Wavelength data in charts only |
+| `--ink` | `#000000` | Text, rules, frames, controls |
+| `--paper` | `#FFFFFF` | Page |
+| `--g1` | `#4A4A4A` | Secondary text |
+| `--g2` | `#6E6E6E` | Captions, small print (4.5:1 on white) |
+| `--line` | `#BDBDBD` | Light rules inside tables and lists |
+| `--shade` | `#EDEDED` | Table header rows, the bench under an instrument |
+| `--red` | `#C8201E` | The spot color: section numbers, the current stage, the red LED, blood with oxygen |
+| `--caution` | `#FFCC00` | Only the CAUTION / simulated-data label |
 
-No gradients (except the functional light beam in the hero figure), no shadows, no glows, no purple.
+In charts: blood with oxygen and the red LED are red; blood without oxygen and the infrared
+LED are black. No other hues.
 
 ## Type
 
-- **Archivo Expanded**: page titles and section headings only. A wide, engineered face, like instrument lettering.
-- **Archivo**: everything else, including labels. Labels are sentence case, semibold, never tracked capitals.
-- **Martian Mono**: numbers that are measurements (readouts, units, axis ticks, values in tables), figure
-  numbers. Never used for prose or ordinary labels.
-- Scale (rem): 0.8125, 0.9375, 1.0625 (body), 1.25, 1.5, 2.25, 3.25, 4.5. Body measure 60 to 70 characters.
+TeX Gyre Heros (a free Helvetica-style family, GUST Font License), served from `assets/fonts`.
+
+- **Heros Condensed Bold, capitals**: page titles and numbered section headings only. This is
+  the voice of a manual's headings. Nowhere else is set in capitals.
+- **Heros Condensed**: navigation, labels, table headers, figure titles.
+- **Heros**: all reading text, at 17px, line height 1.55, measure under 70 characters.
+- Numbers use tabular figures. There is no monospace face.
 
 ## Shape
 
-- Things you can press or drag: 6 px corners.
-- Things that hold content (figures, instruments, tables): square corners and hairline frames.
-  Figures keep their corner registration marks, as on engineering drawings.
-- No cards for the sake of cards. A list of things is a list with rules between items.
+- Square corners everywhere. Frames are 1px or 2px black lines, never shadows.
+- Buttons: 2px black border. Primary is black with white text. A pressed toggle is black.
+- Tables look like datasheet tables: shaded header row, ruled cells.
 
-## Layout
+## Structure
 
-- 12 column grid, content left aligned. Reading pages use a margin column (section heading and notes)
-  beside a text column of about 65 characters.
-- Rhythm comes from alternating **reading** (white, narrow measure) and **bench** bands (full width,
-  `--bench` background) that hold instruments. A laboratory opens with its instrument, not with reading.
-- Phones: one column, the instrument first, controls directly below the chart, no sticky panels that
-  cover what you are adjusting.
+- Every laboratory is a **numbered section** of the Pulse Oximeter manual (Section 1 to 5;
+  the device explorer is Section 0). Headings inside are numbered 3.1, 3.2, and figures
+  Figure 3-1, 3-2, because the content really is a sequence.
+- A page opens with a **title block**, like the corner of an engineering drawing: the big red
+  section number, the title, the purpose, and what you will learn.
+- The simulator is a **front panel**: one 2px frame holding the display, the controls, and the
+  readouts, with a header strip that says it is a simulator.
+
+## The one bold element
+
+The **block diagram**. The measurement chain is drawn as a signal-flow block diagram: boxes
+joined by arrows, from the device to the oxygen estimate. Each box is a laboratory. It is the
+homepage's main figure and it opens every laboratory with the current block filled black.
 
 ## Rules
 
-- Section labels only where they say something (for example "Laboratory 3"). No numbered eyebrows above
-  every heading, no stat banners, no arrows appended to buttons.
-- Numbered lists only for real sequences (stages of the chain, steps to try, quiz questions).
-- Status markers ("in development") only where items differ. If everything in a list is open, say nothing.
-- Every simulated number sits under the coral simulation marker. No reading is ever presented as a measurement.
-- Motion only in response to a person, or to show a signal changing. Respect reduced motion.
-- Copy names things by what they do, in plain words, for learners 15 and up. Buttons say exactly what happens.
+- No cards, no shadows, no gradients, no rounded corners, no tinted blues.
+- Capitals only for numbered section headings and page titles.
+- Numbering only where the content is a real sequence (sections, figures, procedure steps).
+- Every simulated number sits inside a front panel marked "Simulated" with the caution label.
+- Motion only in response to the user (the homepage figure animation can be paused and stops
+  for reduced motion).
+- Plain copy, sentence case, American spelling.

@@ -1,217 +1,232 @@
-/* Inside MedTech design system: shared by every page. See DESIGN.md for the reasons behind these choices.
-   Laboratory pages also load lab.css. Page files keep only what is unique to that page.
+/* Inside MedTech design system: the look of a medical device's service manual.
+   Shared by every page; laboratory pages also load lab.css. DESIGN.md explains the choices.
 
-   Typefaces (Open Font License, served from assets/fonts, no outside requests):
-   - Archivo Expanded: page titles and section headings. Wide and engineered, like instrument lettering.
-   - Archivo: everything else, including labels (sentence case, never tracked capitals).
-   - Martian Mono: measurements only: readouts, units, axis ticks, values in tables, figure numbers.
-   - Equations use a classic math serif from the reader's system (--math), as scientific papers do. */
+   Typeface: TeX Gyre Heros (GUST Font License, served from assets/fonts, no outside requests).
+   - Heros Condensed Bold in capitals: page titles and numbered section headings only.
+   - Heros Condensed: navigation, labels, table headers, figure titles.
+   - Heros: everything you read. Numbers use tabular figures. */
 
-@font-face{font-family:"Archivo";src:url(fonts/archivo.woff) format("woff");font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:"Archivo";src:url(fonts/archivo-italic.woff) format("woff");font-weight:400 600;font-style:italic;font-display:swap}
-@font-face{font-family:"Archivo Expanded";src:url(fonts/archivo-expanded.woff) format("woff");font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:"Martian Mono";src:url(fonts/martian-mono.woff) format("woff");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Heros";src:url(fonts/heros-regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Heros";src:url(fonts/heros-bold.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Heros";src:url(fonts/heros-italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Heros Cn";src:url(fonts/heros-cn-regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Heros Cn";src:url(fonts/heros-cn-bold.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
 
 :root{
- /* color: the Inside MedTech palette. Each color has one job (DESIGN.md) */
- --ink:#0B1B33;--atl:#0B2A5B;--cob:#1C55B0;--cobd:#154487;--steel:#6F8FAF;--rule:#C9D3E0;--rule2:#E1E7EF;
- --tint:#F4F7FB;--bench:#F4F7FB;--bg:#fff;--mute:#4A5F7A;--red:#C23B2B;--coral:#E5604F;--onnavy:#C3D1E2;
+ /* ink: black plus one spot color (red); yellow only on the caution label */
+ --ink:#000;--paper:#fff;--g1:#4A4A4A;--g2:#6E6E6E;--line:#BDBDBD;--line2:#DADADA;--shade:#EDEDED;--red:#C8201E;--caution:#FFCC00;
+ /* names kept from the earlier system so page styles keep working */
+ --atl:var(--ink);--cob:var(--ink);--cobd:var(--ink);--mute:var(--g1);--steel:var(--g2);--rule:var(--ink);--rule2:var(--line);
+ --tint:var(--shade);--bench:var(--shade);--bg:var(--paper);--onnavy:var(--g1);--coral:var(--caution);
  /* type */
- --display:"Archivo Expanded","Archivo",system-ui,sans-serif;
- --text:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
- --mono:"Martian Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+ --text:"Heros","Helvetica Neue",Helvetica,Arial,sans-serif;
+ --cond:"Heros Cn","Helvetica Neue",Helvetica,Arial,sans-serif;
+ --display:var(--cond);--sans:var(--text);--mono:var(--text);
  --math:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
- --h1:clamp(2.35rem,4.8vw,4.25rem);--h2:clamp(1.7rem,2.6vw,2.35rem);--h3:1.25rem;
- --label:600 .875rem/1.35 var(--text);
- --num:500 .8125rem/1.3 var(--mono);
- /* spacing */
- --gap:2rem;--sec:clamp(4rem,8vw,7rem);
+ --label:400 .9375rem/1.3 var(--cond);
+ --num:400 .9375rem/1.3 var(--text);
+ --gap:2rem;--sec:clamp(3.5rem,7vw,6rem);
+ /* the caution triangle (ISO 7010 style) and the arrows of the block diagram */
+ --tri:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 1 23 21H1z' fill='%23FFCC00' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12 8v6' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='17.3' r='1.4'/%3E%3C/svg%3E");
+ --arr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6h28' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M26 1l9 5-9 5z'/%3E%3C/svg%3E");
+ --arrd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 36' preserveAspectRatio='none'%3E%3Cpath d='M6 0v28' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M1 26l5 9 5-9z'/%3E%3C/svg%3E");
 }
 
 /* ---------- base ---------- */
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(28,85,176,.15)}
-body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.62 var(--text);padding-top:env(safe-area-inset-top);font-kerning:normal;text-rendering:optimizeLegibility;touch-action:manipulation}
-h1,h2{font-family:var(--display);color:var(--atl);text-wrap:balance}
-h1{font-size:var(--h1);line-height:1.02;letter-spacing:-.04em;font-weight:560}
-h2{font-size:var(--h2);line-height:1.08;letter-spacing:-.03em;font-weight:560}
-h3{font:600 var(--h3)/1.3 var(--text);color:var(--atl);letter-spacing:-.01em;text-wrap:balance}
+*,::before,::after{box-sizing:border-box}*{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(0,0,0,.12)}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--text);padding-top:env(safe-area-inset-top);font-kerning:normal;font-variant-numeric:tabular-nums;touch-action:manipulation}
+h1,h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(2.6rem,5.6vw,5rem);line-height:.92;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1}
+h3{font:700 1.15rem/1.3 var(--text);color:var(--ink);text-wrap:balance}
 p,li{text-wrap:pretty}
-b,strong{font-weight:600}
-a{color:var(--cob);text-underline-offset:.2em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px;color:var(--cobd)}
-:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
-::selection{background:#D6E3F5}
+b,strong{font-weight:700}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px;color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+::selection{background:var(--caution);color:#000}
 [id]{scroll-margin-top:5rem}
 img{max-width:100%;height:auto}
-.wrap{width:min(1200px,calc(100% - 4rem));margin-inline:auto}
+.wrap{width:min(1240px,calc(100% - 4rem));margin-inline:auto}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gap)}
 .sec{padding-top:var(--sec)}
-.lede{font-size:1.25rem;line-height:1.5;color:var(--mute);max-width:32em;margin-top:1.25rem;letter-spacing:-.005em}
-.actions{margin-top:2rem;display:flex;gap:1rem 1.75rem;align-items:center;flex-wrap:wrap}
+.lede{font-size:1.25rem;line-height:1.45;color:var(--ink);max-width:34em;margin-top:1.25rem}
+.actions{margin-top:1.75rem;display:flex;gap:.75rem 1.5rem;align-items:center;flex-wrap:wrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.7rem;z-index:30;border:2px solid var(--cob)}
-.num{font:var(--num);font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.7rem;z-index:30;border:2px solid #000}
+.num{font-variant-numeric:tabular-nums}
+.kicker{font:400 1.0625rem/1.3 var(--cond);color:var(--g1)}
+.kicker+h1,.kicker+h2{margin-top:.5rem}
+.intro-p{max-width:40em;font-size:1.125rem;line-height:1.55;margin-top:1rem}
+.prose>*+*{margin-top:1rem}.prose{max-width:40em}.prose h3{margin-top:2rem}
+.note{font-size:.9375rem;color:var(--g1);margin-top:.6rem;max-width:44em}
 
-/* a small label above a heading, used only where it carries information (for example "Laboratory 3") */
-.kicker{font:var(--label);color:var(--cob);letter-spacing:0}
-.kicker+h1,.kicker+h2{margin-top:.6rem}
-/* a section heading with its notes in the margin column, the text beside it */
-.side{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:1rem var(--gap)}
-.side>.m h2{max-width:11em}
-.side>.m p{color:var(--mute);margin-top:.9rem;max-width:24em;font-size:1rem}
-.prose>*+*{margin-top:1rem}.prose{max-width:40em}
-.prose h3{margin-top:2rem}
+/* a heading in the margin column with the text beside it */
+.side{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:1rem var(--gap);border-top:2px solid var(--ink);padding-top:1.1rem}
+.side>.m h2{max-width:12em}
+.side>.m p{color:var(--g1);margin-top:.8rem;max-width:24em;font-size:1rem}
 
-/* a full-width pale band, used behind working instruments and the signal chain */
-.bench{background:var(--bench);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:clamp(2.5rem,5vw,4rem);padding:clamp(2rem,4vw,3rem) 0 clamp(2.5rem,5vw,3.5rem)}
-.intro-p{max-width:40em;color:var(--ink);margin-top:1.1rem;font-size:1.125rem;line-height:1.55}
+/* numbered sections: "3.1", "3.2" on a laboratory (set --secn:"3." on <main>), "1", "2" elsewhere */
+main{counter-reset:sect fig}
+.sect>h2,.sect>.side>.m>h2{display:flex;gap:.5em;align-items:baseline}
+.sect>h2::before,.sect>.side>.m>h2::before{counter-increment:sect;content:var(--secn,"") counter(sect);color:var(--red);flex:none}
+.sect>h2{border-top:2px solid var(--ink);padding-top:1rem}
+.sect>h2+.prose,.sect>h2+.two{margin-top:1.25rem}
 
-/* ---------- the simulation marker: one coral square means "a model, not a measurement" ---------- */
-.synth,.simnote{position:relative;max-width:44em;padding-left:1.6rem;font-size:1rem;color:var(--ink)}
-.synth{margin-top:1.5rem}
-.synth::before,.simnote::before{content:"";position:absolute;left:0;top:.42em;width:.6rem;height:.6rem;background:var(--coral)}
-.synth b,.synth strong,.simnote b{color:var(--atl)}
-.simtag{display:inline-flex;align-items:center;gap:.5rem;font:var(--label);font-weight:500;color:var(--mute);white-space:nowrap}
-.simtag::before{content:"";width:.55rem;height:.55rem;background:var(--coral);flex:none}
+/* a pale band, the bench an instrument sits on */
+.bench{background:var(--shade);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:var(--sec);padding:clamp(2rem,4vw,3rem) 0}
 
-/* ---------- figures: hairline frame with registration marks, numbered ---------- */
-main{counter-reset:fig}
+/* ---------- caution label: the only use of yellow. Means "simulated, not a measurement" ---------- */
+.synth,.simnote{position:relative;max-width:46em;margin-top:1.5rem;border:2px solid var(--ink);padding:.7rem 1rem .75rem 8.6rem;font-size:1rem;line-height:1.5;min-height:3.2rem;background:#fff}
+.synth::before,.simnote::before{content:"CAUTION";position:absolute;left:0;top:0;bottom:0;width:7.6rem;padding:.75rem 0 0 2.15rem;background:var(--caution) var(--tri) no-repeat .65rem .8rem/1.15rem auto;border-right:2px solid var(--ink);font:700 .9375rem/1.3 var(--cond);letter-spacing:.03em}
+.simtag{display:inline-flex;align-items:center;gap:.45rem;font:700 .9375rem/1 var(--cond);color:#000;background:var(--caution);padding:.35rem .6rem .35rem .45rem;white-space:nowrap;border:1.5px solid #000}
+.simtag::before{content:"";width:1.05rem;height:.95rem;flex:none;background:var(--tri) no-repeat center/contain}
+
+/* ---------- figures: "Figure 3-1. Title" in a ruled frame ---------- */
 .fig{margin:0}
 .fig svg{display:block;width:100%;height:auto}
-.fb{position:relative;border:1px solid var(--rule);padding:1.2rem;background:#fff;
- --c:var(--atl);background-image:linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c));
- background-repeat:no-repeat;background-size:12px 2px,2px 12px,12px 2px,2px 12px,12px 2px,2px 12px,12px 2px,2px 12px;
- background-position:top left,top left,top right,top right,bottom left,bottom left,bottom right,bottom right;background-origin:border-box}
-.ft{display:flex;align-items:baseline;gap:.4rem 1rem;flex-wrap:wrap;font:600 .9375rem/1.35 var(--text);color:var(--atl);border-bottom:1px solid var(--rule2);padding-bottom:.7rem;margin-bottom:1rem}
-.ft::before{counter-increment:fig;content:"Fig. " counter(fig);font:var(--num);color:var(--cob)}
-.ft .tl,.ft>span:not(:first-child){font-weight:500;color:var(--mute)}
-figcaption{font-size:.9375rem;line-height:1.55;color:var(--mute);margin-top:.85rem;max-width:46em}
-/* text inside diagrams */
+.fb{position:relative;border:1px solid var(--ink);padding:1rem;background:#fff}
+.ft{display:flex;align-items:baseline;gap:.3rem .6rem;flex-wrap:wrap;font:700 1.0625rem/1.3 var(--cond);color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:.6rem;margin-bottom:1rem}
+.ft::before{counter-increment:fig;content:"Figure " var(--fign,"") counter(fig) ".";color:var(--red)}
+.ft .tl,.ft>span:not(:first-child){font-weight:400;color:var(--g1)}
+figcaption{font-size:.9375rem;line-height:1.5;color:var(--g1);margin-top:.7rem;max-width:46em}
 .ann{font:italic 16px var(--text);fill:var(--ink)}
-.axt{font:italic 16px var(--text);fill:var(--mute)}
-.ax{font:400 13px var(--mono);fill:var(--mute)}
+.axt{font:italic 15px var(--text);fill:var(--g1)}
+.ax{font:400 13px var(--text);fill:var(--g1);font-variant-numeric:tabular-nums}
 .halo{paint-order:stroke;stroke:#fff;stroke-width:5px}
-.gl{stroke:#E3E9F1;stroke-width:1}.gl2{stroke:#C9D3E0}
+.gl{stroke:#E3E3E3;stroke-width:1}.gl2{stroke:#C4C4C4}
 
-/* ---------- buttons: 6 px corners for things you press ---------- */
-.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:0 1.25rem;font:600 1rem/1.2 var(--text);border-radius:6px;text-decoration:none;cursor:pointer;border:1.5px solid var(--cob);transition:background-color .15s,border-color .15s,color .15s;text-align:center}
-.btn{background:var(--cob);color:#fff}.btn:hover{background:var(--atl);border-color:var(--atl);color:#fff}
-.btn2{background:#fff;color:var(--cob)}.btn2:hover{background:var(--tint);color:var(--cobd)}
-.tl{color:var(--atl);font-weight:600}
-.go{font-weight:600}
-select{font:500 1rem var(--text);background:#fff;color:var(--ink);border:1px solid var(--rule);padding:.6rem .7rem;min-height:44px;border-radius:6px}
+/* ---------- buttons ---------- */
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.25rem;font:700 1.0625rem/1.2 var(--cond);border-radius:0;text-decoration:none;cursor:pointer;border:2px solid var(--ink);transition:background-color .12s,color .12s,border-color .12s;text-align:center}
+.btn{background:var(--ink);color:#fff}.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn2{background:#fff;color:var(--ink)}.btn2:hover{background:var(--shade);color:var(--ink)}
+.tl{color:var(--ink);font-weight:700}
+.go{font-weight:700}
+select{font:400 1rem var(--text);background:#fff;color:var(--ink);border:2px solid var(--ink);padding:.55rem .7rem;min-height:44px;border-radius:0}
 
-/* status, used only where items differ: a filled square is available, an empty one is in development */
-.st{display:inline-flex;align-items:center;gap:.5rem;font:500 .875rem/1.3 var(--text);color:var(--mute);white-space:nowrap}
-.st::before{content:"";flex:none;width:8px;height:8px;border:1.5px solid var(--steel)}
-.st.on,.on .st,.open .st{color:var(--cob)}
-.st.on::before,.on .st::before,.open .st::before{background:var(--cob);border-color:var(--cob)}
+/* availability, shown only where items differ: filled square open, empty square in development */
+.st{display:inline-flex;align-items:center;gap:.45rem;font:400 .9375rem/1.3 var(--cond);color:var(--g1);white-space:nowrap}
+.st::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid var(--ink)}
+.st.on,.on .st,.open .st{color:var(--ink)}
+.st.on::before,.on .st::before,.open .st::before{background:var(--ink)}
 
-/* previous / next links at the end of articles and laboratories */
-.pn{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3.5rem;border-top:2px solid var(--atl)}
-.pn a{display:block;padding:1rem 0;text-decoration:none;color:var(--atl)}.pn a:hover b{text-decoration:underline}
-.pn small{display:block;font:500 .875rem var(--text);color:var(--mute);margin-bottom:.25rem}
-.pn b{font:560 1.15rem/1.3 var(--display);letter-spacing:-.015em}.pn .nx{text-align:right}
+/* previous / next */
+.pn{display:grid;grid-template-columns:1fr 1fr;margin-top:var(--sec);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.pn>*{padding:1rem 0}
+.pn a{display:block;text-decoration:none;color:var(--ink)}.pn a:hover b{text-decoration:underline}
+.pn .nx{text-align:right;border-left:1px solid var(--ink);padding-left:1rem}
+.pn small{display:block;font:400 1rem var(--cond);color:var(--g1);margin-bottom:.15rem}
+.pn b{font:700 1.35rem/1.1 var(--cond);text-transform:uppercase}
 
-/* ---------- lists with rules between items (instead of cards) ---------- */
-.rows{list-style:none;padding:0;border-top:2px solid var(--atl)}
-.rows>li{border-bottom:1px solid var(--rule);padding:1.1rem 0}
-.rows h3 a{color:var(--atl);text-decoration:none}.rows h3 a:hover{color:var(--cob);text-decoration:underline}
-.rows p{color:var(--mute);margin-top:.3rem;max-width:40em}
+/* ruled lists instead of cards */
+.rows{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.rows>li{border-bottom:1px solid var(--line);padding:1rem 0}
+.rows h3 a{text-decoration:none}.rows h3 a:hover{text-decoration:underline;color:var(--ink)}
+.rows p{color:var(--g1);margin-top:.25rem;max-width:42em}
 
-/* ---------- the signal chain: the measurement path through a device, with the current stage marked ----------
-   Built by site.js from the list in labs.js wherever a page has <nav class="chain" data-chain="..."> */
-.chain{position:relative}
-.chain ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:0;counter-reset:ch}
-.chain li{position:relative;min-width:0}
-.chain a,.chain .here{display:block;height:100%;padding:1.35rem .9rem .9rem 0;text-decoration:none;color:var(--atl)}
-/* the line the signal travels along, with a node for each stage */
-.chain li::before{content:"";position:absolute;top:.45rem;left:0;right:0;border-top:2px solid var(--rule)}
-.chain li::after{content:"";position:absolute;top:0;left:0;width:.9rem;height:.9rem;border:2px solid var(--steel);background:#fff;border-radius:50%}
-.chain li.done::before{border-color:var(--steel)}
-.chain li.cur::before{border-color:var(--cob)}
-.chain li.cur::after{background:var(--cob);border-color:var(--cob);box-shadow:0 0 0 4px #DCE6F5}
-.chain .n{display:block;font:var(--num);color:var(--mute);margin-bottom:.3rem}
-.chain .t{display:block;font:600 1rem/1.25 var(--text)}
-.chain .d{display:block;font-size:.875rem;line-height:1.4;color:var(--mute);margin-top:.35rem}
-.chain a:hover .t{color:var(--cob);text-decoration:underline}
-.chain .here .t{color:var(--cob)}
-.chain:not(.small) .t{font:560 1.125rem/1.2 var(--display);letter-spacing:-.02em}
-.chain:not(.small) li::after{width:1.1rem;height:1.1rem;top:-.1rem}
-.chain:not(.small) a,.chain:not(.small) .here{padding-top:1.6rem}
-.chain.small .d{display:none}.chain.small a,.chain.small .here{padding-top:1.25rem}.chain.small .t{font-size:.9375rem}
+/* datasheet tables: shaded header row, every cell ruled */
+.tbl{width:100%;border-collapse:collapse;margin:1.4rem 0;font-size:1rem}
+.tbl caption{text-align:left;font:700 1.0625rem var(--cond);padding-bottom:.5rem;caption-side:top}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:.6rem .75rem;border:1px solid var(--ink)}
+.tbl thead th{background:var(--shade);font:700 1rem var(--cond)}
+.tbl tbody th{font-weight:700}
 
-/* ---------- navigation ---------- */
-.nav{position:sticky;top:env(safe-area-inset-top,0);z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--rule)}
-.nav__bar{display:flex;align-items:center;justify-content:space-between;min-height:4rem;gap:1.5rem;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-.brand strong{font:600 1.2rem var(--display);color:var(--atl);letter-spacing:-.03em}
+/* ---------- the block diagram: the measurement chain, one box per stage ----------
+   site.js fills every <nav class="chain" data-chain="pulse">. Class "small" gives the compact strip. */
+.chain ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:0 2.25rem}
+.chain li{position:relative;min-width:0;border:2px solid var(--ink);background:#fff}
+.chain li:not(:last-child)::after{content:"";position:absolute;top:50%;right:calc(-2.25rem - 2px);width:2.25rem;height:12px;transform:translateY(-50%);background:var(--arr) no-repeat center/100% 100%}
+.chain a,.chain .here{display:flex;flex-direction:column;height:100%;padding:.7rem .8rem .8rem;text-decoration:none;color:var(--ink)}
+.chain .n{font:400 .9375rem/1.2 var(--cond);color:var(--g1)}
+.chain .t{font:700 1.15rem/1.1 var(--cond);text-transform:uppercase;margin-top:.3rem}
+.chain .d{font-size:.875rem;line-height:1.4;color:var(--g1);margin-top:.5rem}
+.chain a:hover{background:var(--shade);color:var(--ink)}.chain a:hover .t{text-decoration:underline}
+.chain li.cur{background:var(--ink)}
+.chain li.cur .here,.chain li.cur .d{color:#fff}
+.chain li.cur .n{color:var(--caution)}
+.chain.small ol{gap:0 1.5rem}
+.chain.small li{border-width:1.5px}
+.chain.small li:not(:last-child)::after{right:calc(-1.5rem - 1.5px);width:1.5rem}
+.chain.small a,.chain.small .here{padding:.4rem .6rem .5rem}
+.chain.small .n{font-size:.875rem}
+.chain.small .t{font-size:.95rem;margin-top:.1rem}
+.chain.small .d{display:none}
+
+/* ---------- running header ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0);z-index:20;background:#fff;border-bottom:2px solid var(--ink)}
+.nav__bar{display:flex;align-items:stretch;justify-content:space-between;min-height:3.5rem;gap:0 1.5rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+.brand strong{font:700 1.3rem/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.brand:hover{color:var(--ink)}
 .sf-mark{flex:none;display:block}
-.beta{font:500 .8125rem var(--text);color:var(--mute);border:1px solid var(--rule);border-radius:4px;padding:.05rem .4rem;margin-left:.15rem}
-.nav__menu{display:flex;gap:.25rem;align-items:center}
-.nav__menu a{color:var(--ink);text-decoration:none;font:500 .9688rem var(--text);padding:.5rem .8rem;border-radius:6px;position:relative}
-.nav__menu a:hover{background:var(--tint);color:var(--atl)}
-.nav__menu a[aria-current]{color:var(--cob)}
-.nav__menu a[aria-current]::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:-.78rem;height:2px;background:var(--cob)}
-.nav__toggle{display:none;font:600 .9375rem var(--text);background:#fff;border:1.5px solid var(--atl);padding:.55rem 1rem;min-height:44px;color:var(--atl);border-radius:6px;cursor:pointer}
+.beta{font:400 .875rem var(--cond);color:var(--g1);border:1px solid var(--ink);padding:.05rem .35rem;margin-left:.1rem}
+.nav__menu{display:flex;align-items:stretch;border-left:1px solid var(--ink)}
+.nav__menu a{display:flex;align-items:center;color:var(--ink);text-decoration:none;font:400 1.0625rem var(--cond);padding:0 1.05rem;border-right:1px solid var(--ink)}
+.nav__menu a:hover{background:var(--shade);color:var(--ink)}
+.nav__menu a[aria-current]{background:var(--ink);color:#fff}
+.nav__toggle{display:none;align-self:center;font:700 1rem var(--cond);background:#fff;border:2px solid var(--ink);padding:.45rem .9rem;min-height:44px;color:var(--ink);border-radius:0;cursor:pointer}
 
-/* ---------- footer ---------- */
-.foot{margin-top:var(--sec);background:var(--atl);color:#fff;padding:3.25rem 0 2rem}
-.foot .sf-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:2.5rem var(--gap)}
-.foot .brand strong{color:#fff;font-size:1.15rem}
-.foot .sf-mark rect{fill:#fff;fill-opacity:.1}
-.foot p{color:var(--onnavy);font-size:.9688rem;line-height:1.55;margin-top:.9rem;max-width:36ch}
-.foot h2{font:600 .9375rem var(--text);letter-spacing:0;color:#fff;margin-bottom:.6rem}
+/* ---------- footer: laid out like the title block of an engineering drawing ---------- */
+.foot{margin-top:var(--sec);border-top:2px solid var(--ink);padding:0 0 2rem;background:#fff}
+.foot .sf-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);border-left:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.foot .sf-grid>*{border-right:1px solid var(--ink);padding:1.1rem 1.2rem 1.3rem}
+.foot .brand strong{font-size:1.2rem}
+.foot p{color:var(--g1);font-size:.9688rem;line-height:1.5;margin-top:.8rem;max-width:38ch}
+.foot h2{font:700 1rem var(--cond);text-transform:uppercase;letter-spacing:.02em;margin-bottom:.5rem}
 .foot ul{list-style:none;padding:0;margin:0}
-.foot li a{display:block;color:var(--onnavy);text-decoration:none;padding:.28rem 0;font-size:.9688rem}
-.foot li a:hover{color:#fff;text-decoration:underline}
-.foot a:focus-visible,.foot button:focus-visible{outline-color:#fff}
-.foot .sf-disc{margin-top:2.5rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.2);display:flex;gap:.9rem;align-items:flex-start}
-.foot .sf-disc::before{content:"";flex:none;width:.6rem;height:.6rem;background:var(--coral);margin-top:.45rem}
-.foot .sf-disc p{max-width:78ch;font-size:.9375rem;margin:0}.foot .sf-disc strong{color:#fff}
-.foot .sf-bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.2)}
+.foot li a{display:block;text-decoration:none;padding:.22rem 0;font-size:.9688rem}
+.foot li a:hover{text-decoration:underline;color:var(--ink)}
+.foot .sf-disc{position:relative;border:1px solid var(--ink);border-top:0;padding:.8rem 1.2rem .85rem 8.8rem}
+.foot .sf-disc::before{content:"CAUTION";position:absolute;left:0;top:0;bottom:0;width:7.6rem;padding:.85rem 0 0 2.15rem;background:var(--caution) var(--tri) no-repeat .65rem .9rem/1.15rem auto;border-right:1px solid var(--ink);font:700 .9375rem/1.3 var(--cond);letter-spacing:.03em}
+.foot .sf-disc p{margin:0;max-width:none;color:var(--ink);font-size:.9375rem}
+.foot .sf-bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:.9rem}
 .foot .sf-bar p{margin:0;max-width:none;font-size:.875rem}
-.foot .sf-links{display:flex;gap:1.75rem;align-items:center;flex-wrap:wrap}
-.foot .sf-fb,.sf-top{color:#fff;font:600 .9375rem var(--text);text-decoration:none;padding:.4rem 0;background:none;border:0;cursor:pointer}
-.foot .sf-fb:hover,.sf-top:hover{text-decoration:underline}
+.sf-top{color:var(--ink);font:700 1rem var(--cond);background:none;border:0;padding:.3rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
 
-/* ---------- messages: restored settings, no JavaScript, loading ---------- */
-.notice{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;font-size:.9375rem;color:var(--mute);margin-top:.8rem}
-.notice button{font:600 .9375rem var(--text);color:var(--cob);background:none;border:0;padding:.3rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
-.nojs{border:1px solid var(--rule);border-left:3px solid var(--coral);padding:.9rem 1.1rem;margin-top:1.5rem;max-width:44em;background:#fff}
+/* ---------- messages ---------- */
+.notice{display:flex;align-items:center;gap:.4rem 1rem;flex-wrap:wrap;font-size:.9375rem;color:var(--g1);margin-top:.6rem}
+.notice button{font:700 1rem var(--cond);color:var(--ink);background:none;border:0;padding:.3rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
+.nojs{border:2px solid var(--ink);padding:.8rem 1rem;margin-top:1.5rem;max-width:46em;background:var(--caution)}
 
 /* ---------- small screens ---------- */
 @media (max-width:900px){
  .wrap{width:calc(100% - 2.5rem)}.g,.side{display:block}
- .side>.m{margin-bottom:1.25rem}
+ .side>.m{margin-bottom:1.1rem}
+ .nav__bar{align-items:center}
  .nav__toggle{display:block}
- .nav__menu{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding-bottom:1rem}
+ .nav__menu{display:none;width:100%;flex-direction:column;border-left:0;border-top:1px solid var(--ink);margin-top:.5rem}
  .nav__menu.open{display:flex}
- .nav__menu a{padding:.85rem 0;border-radius:0;border-top:1px solid var(--rule)}
- .nav__menu a:hover{background:none}
- .nav__menu a[aria-current]::after{left:auto;right:0;top:50%;bottom:auto;width:8px;height:8px;transform:translateY(-50%)}
- .foot .sf-grid{grid-template-columns:1fr 1fr;gap:2rem}.foot .sf-brand{grid-column:1/-1}
- .pn{gap:1rem}
- /* the chain scrolls sideways on narrow screens, keeping each stage readable */
- .chain{overflow-x:auto;margin-inline:-1.25rem;padding-inline:1.25rem;scroll-padding-inline:1.25rem;scrollbar-width:thin}
- .chain ol{grid-template-columns:repeat(var(--n,6),minmax(9.5rem,1fr))}
- /* where the chain is the main content (not the small strip on a lab), it becomes a vertical list */
- .chain:not(.small){overflow:visible;margin-inline:0;padding-inline:0}
- .chain:not(.small) ol{display:block}
- .chain:not(.small) li{padding-left:2.1rem}
- .chain:not(.small) li::before{top:0;bottom:0;left:.5rem;right:auto;border-top:0;border-left:2px solid var(--rule)}
- .chain:not(.small) li:last-child::before{bottom:auto;height:1rem}
- .chain:not(.small) li::after{top:.95rem}
- .chain:not(.small) a,.chain:not(.small) .here{padding:.75rem 0 1rem;border-bottom:1px solid var(--rule)}
+ .nav__menu a{padding:.85rem 0;border-right:0;border-bottom:1px solid var(--line);font-size:1.15rem}
+ .nav__menu a[aria-current]{padding-left:.7rem}
+ .foot .sf-grid{grid-template-columns:1fr 1fr}.foot .sf-brand{grid-column:1/-1;border-bottom:1px solid var(--ink)}
+ /* the compact strip scrolls sideways; the full diagram stacks with arrows pointing down */
+ .chain.small{overflow-x:auto;margin-inline:-1.25rem;padding:0 1.25rem 2px;scrollbar-width:thin}
+ .chain.small ol{grid-template-columns:repeat(var(--n,6),minmax(8.5rem,1fr))}
+ .chain:not(.small) ol{grid-template-columns:1fr;gap:1.6rem 0}
+ .chain:not(.small) li:not(:last-child)::after{top:auto;bottom:calc(-1.6rem - 2px);right:auto;left:1.6rem;width:12px;height:1.6rem;transform:none;background:var(--arrd) no-repeat center/100% 100%}
+ .chain:not(.small) a,.chain:not(.small) .here{display:grid;grid-template-columns:4rem 1fr;column-gap:.6rem}
+ .chain:not(.small) .n{grid-row:1/3;padding-top:.15rem}.chain:not(.small) .t{margin-top:0}.chain:not(.small) .d{margin-top:.2rem}
+ .pn .nx{padding-left:.8rem}.pn b{font-size:1.1rem}
+ .tbl{font-size:.9375rem}.tbl caption{display:block;width:100%}.tbl thead{position:absolute;left:-9999px}
+ .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:100%}
+ .tbl tbody tr{border:1px solid var(--ink);margin-top:-1px;padding:.6rem .8rem .8rem}
+ .tbl th,.tbl td{border:0;padding:.15rem 0}
+ .tbl tbody th{font:700 1.1rem var(--cond)}
+ .tbl td[data-l]::before{content:attr(data-l);display:block;font:700 .9375rem var(--cond);color:var(--g1);margin-top:.45rem}
 }
-@media (max-width:560px){.foot .sf-grid{grid-template-columns:1fr}.beta{display:none}.lede{font-size:1.125rem}}
+@media (max-width:560px){
+ .foot .sf-grid{grid-template-columns:1fr}.beta{display:none}.lede{font-size:1.125rem}.brand strong{font-size:1.15rem}
+ .synth,.simnote,.foot .sf-disc{padding:2.6rem .9rem .8rem}
+ .synth::before,.simnote::before,.foot .sf-disc::before{right:0;bottom:auto;width:auto;height:2rem;padding:.38rem 0 0 2.15rem;background-position:.65rem .42rem;border-right:0;border-bottom:2px solid var(--ink)}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
-/* ---------- printing (for teachers): content only, no navigation or controls ---------- */
+/* ---------- printing: it is a manual, so it should print like one ---------- */
 @media print{
- .nav,.foot,.skip,.actions,.nav__toggle,.ctl,.notice,.chain{display:none!important}
- body{font-size:11pt;color:#000}a{color:#000}
- .sec{padding-top:1.5rem}.bench{background:none!important;border:0!important}
- .fb,.chartp,.read{break-inside:avoid}
+ .nav,.skip,.actions,.nav__toggle,.ctl,.notice,.chain.small,.sf-top{display:none!important}
+ body{font-size:10.5pt}a{text-decoration:none}
+ .sec{padding-top:1.2rem}.bench{background:none!important}
+ .fb,.chartp,.read,.panel{break-inside:avoid}
+ .foot{margin-top:1.5rem}
 }
