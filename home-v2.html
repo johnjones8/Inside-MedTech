@@ -8,6 +8,7 @@
 <link rel="preload" href="assets/fonts/archivo.woff" as="font" type="font/woff" crossorigin/><link rel="preload" href="assets/fonts/archivo-expanded.woff" as="font" type="font/woff" crossorigin/>
 <link rel="stylesheet" href="assets/site.css"/>
 <style>
+/* Polished with the unslop skill by Damir Sokolovsky (@heydamir), CC BY 4.0. */
 /* Homepage draft. Direction: white pages, one navy band holding a working instrument, pale tinted panels,
    coral only for the action you take. Fonts and colors are the existing Inside MedTech ones. */
 :root{--coralbtn:#E5604F;--sky:#E9F1FB;--sky2:#D6E4F5;--blush:#FCEBE7;--band:#0B2A5B;--band2:#123667;--bandline:rgba(255,255,255,.16);--onband:#C9D7EA}
@@ -19,7 +20,7 @@ main{counter-reset:none}
 .open .row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem 4rem;align-items:end;margin-top:2rem}
 .open .lede{margin:0;max-width:30em;color:var(--mute)}
 .act{display:flex;gap:.75rem 1.5rem;align-items:center;flex-wrap:wrap}
-.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 1.5rem;border-radius:6px;background:var(--coralbtn);color:#0B1B33;font:600 1.0625rem var(--text);text-decoration:none;border:0}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 1.5rem;border-radius:8px;background:var(--coralbtn);color:#0B1B33;font:600 1.0625rem var(--text);text-decoration:none;border:0}
 .cta:hover{background:#D9533F;color:#0B1B33}
 .cta:focus-visible{outline:3px solid var(--atl);outline-offset:3px}
 .quiet{font-weight:600;color:var(--cob)}
@@ -27,15 +28,15 @@ main{counter-reset:none}
 /* the navy band: the one dark surface on the page, holding a working pulse oximeter */
 .band{background:var(--band);color:#fff;padding:clamp(2.5rem,5vw,4rem) 0}
 .band ::selection{background:#fff;color:var(--band)}
-.inst{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:0;border:1px solid var(--bandline);border-radius:6px;overflow:hidden}
-.scope{padding:1.25rem 1.4rem 1rem;min-width:0}
+.inst{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:0;border:1px solid var(--bandline);border-radius:16px;overflow:hidden}
+.scope{padding:1.25rem 1.5rem 1rem;min-width:0}
 .scope h2{font:600 1.0625rem/1.3 var(--text);letter-spacing:0;color:#fff}
-.scope .sub{color:var(--onband);font-size:.9375rem;margin-top:.2rem}
+.scope .sub{color:var(--onband);font-size:.9375rem;margin-top:.25rem}
 .scope svg{display:block;width:100%;height:auto;margin-top:1rem}
 .scope .gl{stroke:rgba(255,255,255,.08)}
 .trace{fill:none;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.scope .gl{vector-effect:non-scaling-stroke}
 .beat{fill:var(--coralbtn)}
-.panel{background:var(--band2);border-left:1px solid var(--bandline);padding:1.25rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:1.1rem}
+.panel{background:var(--band2);border-left:1px solid var(--bandline);padding:1.25rem 1.25rem 1.5rem;display:flex;flex-direction:column;gap:1rem}
 .rd{display:flex;align-items:baseline;gap:.5rem}
 .rd .v{font:500 3.25rem/1 var(--mono);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .rd .u{font:500 1rem var(--text);color:var(--onband)}
@@ -50,14 +51,14 @@ main{counter-reset:none}
 .panel input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0}
 .panel input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .c{display:grid;grid-template-columns:1fr auto;align-items:baseline}
-.tog{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px;width:100%;padding:0 .9rem;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 1rem var(--text);cursor:pointer}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px;width:100%;padding:0 1rem;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 1rem var(--text);cursor:pointer}
 .tog[aria-pressed=true]{background:#fff;color:var(--band)}
 .tog span{font:500 .875rem var(--text);opacity:.85}
 .tog:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .say{font-size:.9375rem;line-height:1.45;color:var(--onband);min-height:4.3em}
 .say b{color:#fff}
-.simline{display:flex;align-items:center;gap:.55rem;margin-top:1rem;font-size:.9375rem;color:var(--onband)}
-.simline::before{content:"";width:.55rem;height:.55rem;background:var(--coral);flex:none}
+.simline{display:flex;align-items:center;gap:.5rem;margin-top:1rem;font-size:.9375rem;color:var(--onband)}
+.simline::before{content:"";width:.5rem;height:.5rem;background:var(--coral);flex:none}
 .band .bh{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:1.5rem}
 .band .bh h2{color:#fff;font-size:clamp(1.6rem,2.6vw,2.3rem);max-width:16em}
 .band .bh a{color:#fff;font-weight:600}
@@ -76,29 +77,29 @@ main{counter-reset:none}
 .sp .fin{font:500 64px var(--mono);fill:var(--atl);letter-spacing:-3px}
 .sp .finl{font:500 14px var(--text);fill:var(--mute)}
 .stages{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 1.25rem;margin-top:1rem}
-.stages a{display:block;text-decoration:none;color:var(--ink);padding:.9rem 0 0;border-top:2px solid var(--rule)}
+.stages a{display:block;text-decoration:none;color:var(--ink);padding:1rem 0 0;border-top:2px solid var(--rule)}
 .stages a:hover,.stages a.lit{border-color:var(--cob)}
 .stages a{transition:border-color .4s}
 .stages a:hover b{color:var(--cob);text-decoration:underline}
 .stages small{display:block;font:500 .875rem var(--text);color:var(--mute)}
-.stages b{display:block;font:600 1.0625rem/1.25 var(--text);color:var(--atl);margin-top:.2rem}
-.stages span{display:block;font-size:.9375rem;color:var(--mute);margin-top:.35rem;line-height:1.45}
+.stages b{display:block;font:600 1.0625rem/1.25 var(--text);color:var(--atl);margin-top:.25rem}
+.stages span{display:block;font-size:.9375rem;color:var(--mute);margin-top:.25rem;line-height:1.45}
 
 /* pale panels, used like sticky notes on a white page */
 .notes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.25rem;margin-top:clamp(4rem,8vw,6.5rem)}
-.note2{border-radius:6px;padding:clamp(1.4rem,3vw,2.25rem)}
+.note2{border-radius:16px;padding:clamp(1.5rem,3vw,2.25rem)}
 .note2.sky{background:var(--sky)}.note2.blush{background:var(--blush)}
 .note2 h2{font-size:clamp(1.5rem,2.3vw,2rem);max-width:13em}
-.note2 p{margin-top:.9rem;max-width:34em}
-.note2 .act{margin-top:1.4rem}
-.note2 figure{margin-top:1.25rem;background:#fff;border-radius:6px;padding:.75rem}
-.devs{list-style:none;padding:0;margin-top:1.1rem}
-.devs li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid rgba(11,42,91,.14)}
-.devs li span{color:var(--mute);font-size:.9375rem;text-align:right}
+.note2 p{margin-top:1rem;max-width:34em}
+.note2 .act{margin-top:1.5rem}
+.note2 figure{margin-top:1.25rem;background:#fff;border-radius:4px;padding:.75rem}
+.devs{list-style:none;padding:0;margin-top:1rem}
+.devs li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:4px 16px;padding:12px 0;border-top:1px solid rgba(11,42,91,.14)}
+.devs li span{color:var(--mute);font-size:.9375rem}
 .who{margin-top:clamp(4rem,8vw,6.5rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem 4rem;align-items:start}
 .who h2{max-width:11em}
 .who p{max-width:38em}.who p+p{margin-top:1rem}
-.draft{background:var(--sky);border-bottom:1px solid var(--sky2);font-size:.9375rem;padding:.6rem 0}
+.draft{background:var(--sky);border-bottom:1px solid var(--sky2);font-size:.9375rem;padding:.5rem 0}
 @media (max-width:900px){
  .open .row,.notes,.who{grid-template-columns:minmax(0,1fr)}
  .inst{grid-template-columns:minmax(0,1fr)}
@@ -106,7 +107,7 @@ main{counter-reset:none}
  .scope svg{height:190px}
  .sp{overflow-x:auto;margin-inline:-1.25rem;padding:0 1.25rem .5rem}.sp svg{width:860px;max-width:none}
  .stages{grid-template-columns:minmax(0,1fr);gap:0}
- .stages a{display:grid;grid-template-columns:5rem 1fr;column-gap:.75rem;padding:.8rem 0}
+ .stages a{display:grid;grid-template-columns:5rem 1fr;column-gap:.75rem;padding:.75rem 0}
  .stages small{grid-row:1/3}.stages b{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){.cta{transition:none}}
@@ -122,9 +123,9 @@ main{counter-reset:none}
 <p class="act"><a class="cta" href="pulse-oximeter-explorer.html">Take the pulse oximeter apart</a><a class="quiet" href="learning-library.html">All modules</a></p></div></section>
 
 <section class="band" aria-labelledby="try"><div class="wrap">
-<div class="bh"><h2 id="try">This is what the sensor sees. Try moving the finger.</h2><a href="ppg-signal-explorer.html">Open the full PPG laboratory</a></div>
+<div class="bh"><h2 id="try">What the sensor sees, beat by beat</h2><a href="ppg-signal-explorer.html">Open the full PPG laboratory</a></div>
 <div class="inst">
-<div class="scope"><h2>Light reaching the photodiode</h2><p class="sub">Each heartbeat pushes more blood into the fingertip, so a little less light gets through.</p>
+<div class="scope"><h2>Light reaching the photodiode</h2><p class="sub">Each heartbeat pushes more blood into the fingertip, so a little less light gets through</p>
 <svg id="scope" viewBox="0 0 800 260" preserveAspectRatio="none" role="img" aria-labelledby="scopet"><title id="scopet">A moving pulse waveform. Coral dots mark the beats the device counts.</title>
 <g id="grid"></g><path id="tr" class="trace"/><g id="pk"></g></svg></div>
 <div class="panel" aria-label="Controls and readout">
@@ -150,7 +151,7 @@ main{counter-reset:none}
 <div class="wrap notes">
 <section class="note2 sky" aria-labelledby="ab"><h2 id="ab">It starts with two colors of light</h2>
 <p>Blood changes color with oxygen. Without it, blood soaks up far more red light. With it, slightly more infrared. Move across the chart to compare.</p>
-<figure><div id="abs" role="img" aria-label="Chart of how strongly blood with and without oxygen absorbs light from 600 to 1000 nanometers"></div><figcaption id="absro" style="margin:.5rem .25rem .25rem">Values are rounded approximations of published hemoglobin spectra.</figcaption></figure>
+<figure><div id="abs" role="img" aria-label="Chart of how strongly blood with and without oxygen absorbs light from 600 to 1000 nanometers"></div><figcaption id="absro" style="margin:.5rem .25rem .25rem">Values are rounded approximations of published hemoglobin spectra</figcaption></figure>
 <p class="act"><a class="quiet" href="lab-light.html">Open laboratory 1: Light and tissue</a></p></section>
 <section class="note2 blush" aria-labelledby="nx"><h2 id="nx">Devices we are working on</h2>
 <p>Each will get the same treatment as the pulse oximeter. None are open yet, and there are no dates.</p>
