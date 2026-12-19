@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Inside MedTech: how medical devices turn the body into numbers (homepage draft)</title>
+<meta name="description" content="Free interactive laboratories that take medical devices apart, stage by stage. Start with the pulse oximeter."/>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+<link rel="preload" href="assets/fonts/archivo.woff" as="font" type="font/woff" crossorigin/><link rel="preload" href="assets/fonts/archivo-expanded.woff" as="font" type="font/woff" crossorigin/>
+<link rel="stylesheet" href="assets/site.css"/>
+<style>
+/* Homepage draft. Direction: white pages, one navy band holding a working instrument, pale tinted panels,
+   coral only for the action you take. Fonts and colors are the existing Inside MedTech ones. */
+:root{--coralbtn:#E5604F;--sky:#E9F1FB;--sky2:#D6E4F5;--blush:#FCEBE7;--band:#0B2A5B;--band2:#123667;--bandline:rgba(255,255,255,.16);--onband:#C9D7EA}
+main{counter-reset:none}
+.k{max-width:none}
+/* opening */
+.open{padding:clamp(3rem,7vw,6rem) 0 clamp(2.5rem,5vw,4rem)}
+.open h1{font-size:clamp(2.6rem,5.4vw,5.25rem);line-height:.98;max-width:13em;letter-spacing:-.045em}
+.open .row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem 4rem;align-items:end;margin-top:2rem}
+.open .lede{margin:0;max-width:30em;color:var(--mute)}
+.act{display:flex;gap:.75rem 1.5rem;align-items:center;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 1.5rem;border-radius:6px;background:var(--coralbtn);color:#0B1B33;font:600 1.0625rem var(--text);text-decoration:none;border:0}
+.cta:hover{background:#D9533F;color:#0B1B33}
+.cta:focus-visible{outline:3px solid var(--atl);outline-offset:3px}
+.quiet{font-weight:600;color:var(--cob)}
+
+/* the navy band: the one dark surface on the page, holding a working pulse oximeter */
+.band{background:var(--band);color:#fff;padding:clamp(2.5rem,5vw,4rem) 0}
+.band ::selection{background:#fff;color:var(--band)}
+.inst{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:0;border:1px solid var(--bandline);border-radius:6px;overflow:hidden}
+.scope{padding:1.25rem 1.4rem 1rem;min-width:0}
+.scope h2{font:600 1.0625rem/1.3 var(--text);letter-spacing:0;color:#fff}
+.scope .sub{color:var(--onband);font-size:.9375rem;margin-top:.2rem}
+.scope svg{display:block;width:100%;height:auto;margin-top:1rem}
+.scope .gl{stroke:rgba(255,255,255,.08)}
+.trace{fill:none;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.scope .gl{vector-effect:non-scaling-stroke}
+.beat{fill:var(--coralbtn)}
+.panel{background:var(--band2);border-left:1px solid var(--bandline);padding:1.25rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:1.1rem}
+.rd{display:flex;align-items:baseline;gap:.5rem}
+.rd .v{font:500 3.25rem/1 var(--mono);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.rd .u{font:500 1rem var(--text);color:var(--onband)}
+.rdl{font:600 .9375rem var(--text);color:var(--onband)}
+.panel .c{padding:0}
+.panel .c label{color:#fff}
+.panel .c output{color:#fff;font:500 1.15rem var(--mono)}
+.panel input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;cursor:pointer;grid-column:1/3}
+.panel input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,255,255,.35)}
+.panel input[type=range]::-moz-range-track{height:2px;background:rgba(255,255,255,.35)}
+.panel input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;margin-top:-9px;border:0}
+.panel input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0}
+.panel input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c{display:grid;grid-template-columns:1fr auto;align-items:baseline}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px;width:100%;padding:0 .9rem;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 1rem var(--text);cursor:pointer}
+.tog[aria-pressed=true]{background:#fff;color:var(--band)}
+.tog span{font:500 .875rem var(--text);opacity:.85}
+.tog:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.say{font-size:.9375rem;line-height:1.45;color:var(--onband);min-height:4.3em}
+.say b{color:#fff}
+.simline{display:flex;align-items:center;gap:.55rem;margin-top:1rem;font-size:.9375rem;color:var(--onband)}
+.simline::before{content:"";width:.55rem;height:.55rem;background:var(--coral);flex:none}
+.band .bh{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.band .bh h2{color:#fff;font-size:clamp(1.6rem,2.6vw,2.3rem);max-width:16em}
+.band .bh a{color:#fff;font-weight:600}
+.band .bh a:hover{color:var(--onband)}
+
+/* the signal path: one continuous trace that changes as it passes through each stage */
+.path{padding-top:clamp(4rem,8vw,6.5rem)}
+.path h2{max-width:14em}
+.path .intro{max-width:36em;color:var(--mute);margin-top:1rem}
+.sp{margin-top:2.25rem;position:relative}
+.sp svg{display:block;width:100%;height:auto;overflow:visible}
+.sp .seg{fill:none;stroke:var(--cob);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.sp .rawl{stroke:var(--steel);stroke-width:1.6}
+.sp .div{stroke:var(--rule);stroke-dasharray:3 5}
+.sp .pk{fill:var(--coral)}
+.sp .fin{font:500 64px var(--mono);fill:var(--atl);letter-spacing:-3px}
+.sp .finl{font:500 14px var(--text);fill:var(--mute)}
+.stages{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 1.25rem;margin-top:1rem}
+.stages a{display:block;text-decoration:none;color:var(--ink);padding:.9rem 0 0;border-top:2px solid var(--rule)}
+.stages a:hover,.stages a.lit{border-color:var(--cob)}
+.stages a{transition:border-color .4s}
+.stages a:hover b{color:var(--cob);text-decoration:underline}
+.stages small{display:block;font:500 .875rem var(--text);color:var(--mute)}
+.stages b{display:block;font:600 1.0625rem/1.25 var(--text);color:var(--atl);margin-top:.2rem}
+.stages span{display:block;font-size:.9375rem;color:var(--mute);margin-top:.35rem;line-height:1.45}
+
+/* pale panels, used like sticky notes on a white page */
+.notes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.25rem;margin-top:clamp(4rem,8vw,6.5rem)}
+.note2{border-radius:6px;padding:clamp(1.4rem,3vw,2.25rem)}
+.note2.sky{background:var(--sky)}.note2.blush{background:var(--blush)}
+.note2 h2{font-size:clamp(1.5rem,2.3vw,2rem);max-width:13em}
+.note2 p{margin-top:.9rem;max-width:34em}
+.note2 .act{margin-top:1.4rem}
+.note2 figure{margin-top:1.25rem;background:#fff;border-radius:6px;padding:.75rem}
+.devs{list-style:none;padding:0;margin-top:1.1rem}
+.devs li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid rgba(11,42,91,.14)}
+.devs li span{color:var(--mute);font-size:.9375rem;text-align:right}
+.who{margin-top:clamp(4rem,8vw,6.5rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem 4rem;align-items:start}
+.who h2{max-width:11em}
+.who p{max-width:38em}.who p+p{margin-top:1rem}
+.draft{background:var(--sky);border-bottom:1px solid var(--sky2);font-size:.9375rem;padding:.6rem 0}
+@media (max-width:900px){
+ .open .row,.notes,.who{grid-template-columns:minmax(0,1fr)}
+ .inst{grid-template-columns:minmax(0,1fr)}
+ .panel{border-left:0;border-top:1px solid var(--bandline)}
+ .scope svg{height:190px}
+ .sp{overflow-x:auto;margin-inline:-1.25rem;padding:0 1.25rem .5rem}.sp svg{width:860px;max-width:none}
+ .stages{grid-template-columns:minmax(0,1fr);gap:0}
+ .stages a{display:grid;grid-template-columns:5rem 1fr;column-gap:.75rem;padding:.8rem 0}
+ .stages small{grid-row:1/3}.stages b{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.cta{transition:none}}
+</style>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="site-header"></header><script src="assets/site.js"></script>
+<p class="draft"><span class="wrap" style="display:block">Draft homepage for review. The current homepage is unchanged.</span></p>
+<main id="main">
+<section class="wrap open" aria-labelledby="h"><h1 id="h">See how a medical device turns your body into a number</h1>
+<div class="row"><p class="lede">Inside MedTech takes real devices apart, stage by stage, and lets you run each stage yourself. Start with the pulse oximeter: the clip that reads your pulse and blood oxygen through a fingertip.</p>
+<p class="act"><a class="cta" href="pulse-oximeter-explorer.html">Take the pulse oximeter apart</a><a class="quiet" href="learning-library.html">All modules</a></p></div></section>
+
+<section class="band" aria-labelledby="try"><div class="wrap">
+<div class="bh"><h2 id="try">This is what the sensor sees. Try moving the finger.</h2><a href="ppg-signal-explorer.html">Open the full PPG laboratory</a></div>
+<div class="inst">
+<div class="scope"><h2>Light reaching the photodiode</h2><p class="sub">Each heartbeat pushes more blood into the fingertip, so a little less light gets through.</p>
+<svg id="scope" viewBox="0 0 800 260" preserveAspectRatio="none" role="img" aria-labelledby="scopet"><title id="scopet">A moving pulse waveform. Coral dots mark the beats the device counts.</title>
+<g id="grid"></g><path id="tr" class="trace"/><g id="pk"></g></svg></div>
+<div class="panel" aria-label="Controls and readout">
+<div><p class="rdl" id="rdl">Pulse rate the device shows</p><p class="rd"><span class="v" id="bpm">72</span><span class="u">beats per minute</span></p></div>
+<div class="c"><label for="hr">Heart rate</label><output for="hr" id="hro">72 bpm</output><input id="hr" type="range" min="45" max="150" step="1" value="72"/></div>
+<button class="tog" id="mv" type="button" aria-pressed="false">Move the finger <span id="mvs">Off</span></button>
+<p class="say" id="say" aria-live="polite">The device counts the peaks. Here it finds every beat, so the number matches the heart.</p>
+</div></div>
+<p class="simline">Simulated signal for learning. It is not a measurement of anyone.</p>
+</div></section>
+
+<section class="wrap path" aria-labelledby="ph"><h2 id="ph">From a beam of light to a number on the screen</h2>
+<p class="intro">Five things happen between the fingertip and the reading. Each one is a laboratory where you can change it and watch what happens.</p>
+<div class="sp" tabindex="0" aria-label="Signal path picture. Scroll sideways on small screens."><svg id="spath" viewBox="0 0 1200 240" aria-hidden="true"></svg></div>
+<ol class="stages">
+<li><a href="lab-light.html"><small>Lab 1</small><b>Light and tissue</b><span>Why red and infrared light</span></a></li>
+<li><a href="ppg-signal-explorer.html"><small>Lab 2</small><b>The PPG signal</b><span>A pulse made of light</span></a></li>
+<li><a href="lab-noise.html"><small>Lab 3</small><b>Noise</b><span>What hides the pulse</span></a></li>
+<li><a href="lab-filter.html"><small>Lab 4</small><b>Filtering and beats</b><span>Clean it, count it</span></a></li>
+<li><a href="lab-calibration.html"><small>Lab 5</small><b>Calibration and SpO₂</b><span>From a ratio to an estimate</span></a></li>
+</ol></section>
+
+<div class="wrap notes">
+<section class="note2 sky" aria-labelledby="ab"><h2 id="ab">It starts with two colors of light</h2>
+<p>Blood changes color with oxygen. Without it, blood soaks up far more red light. With it, slightly more infrared. Move across the chart to compare.</p>
+<figure><div id="abs" role="img" aria-label="Chart of how strongly blood with and without oxygen absorbs light from 600 to 1000 nanometers"></div><figcaption id="absro" style="margin:.5rem .25rem .25rem">Values are rounded approximations of published hemoglobin spectra.</figcaption></figure>
+<p class="act"><a class="quiet" href="lab-light.html">Open laboratory 1: Light and tissue</a></p></section>
+<section class="note2 blush" aria-labelledby="nx"><h2 id="nx">Devices we are working on</h2>
+<p>Each will get the same treatment as the pulse oximeter. None are open yet, and there are no dates.</p>
+<ul class="devs"><li><b>Electrocardiography</b><span>The heart’s electrical activity as a trace</span></li><li><b>Prosthetics and motor control</b><span>Muscle signals that move a hand</span></li><li><b>Electrochemical biosensors</b><span>A drop of blood becomes a current</span></li><li><b>Medical imaging</b><span>Images built from echoes</span></li><li><b>Hearing technology</b><span>Sound split into frequency bands</span></li></ul></section>
+</div>
+
+<section class="wrap who" aria-labelledby="wh"><h2 id="wh">Free, and written for learners</h2>
+<div><p>For anyone 15 or older: students, teachers planning a lesson, library programs, or anyone curious about the devices in a hospital. No accounts, no fees, no advertising.</p><p>Every simulation uses synthetic data and simplified models, and says so. <a href="about.html">How the site is made, and your privacy</a></p></div></section>
+</main>
+<footer class="foot" id="site-footer"></footer>
+<script src="assets/spectra.js"></script>
+<script>
+/* ---------- the live instrument ---------- */
+(function(){
+const svg=document.getElementById('scope'),tr=document.getElementById('tr'),pk=document.getElementById('pk'),grid=document.getElementById('grid');
+const hr=document.getElementById('hr'),hro=document.getElementById('hro'),bpm=document.getElementById('bpm'),mv=document.getElementById('mv'),mvs=document.getElementById('mvs'),say=document.getElementById('say');
+const W=800,H=260,SEC=5,N=400,top=24,bot=236;
+for(let i=1;i<SEC;i++){const x=i*W/SEC;grid.insertAdjacentHTML('beforeend',`<line class="gl" x1="${x}" x2="${x}" y1="0" y2="${H}"/>`)}
+for(let j=1;j<4;j++){const y=j*H/4;grid.insertAdjacentHTML('beforeend',`<line class="gl" x1="0" x2="${W}" y1="${y}" y2="${y}"/>`)}
+/* one beat of a PPG pulse (blood volume, plotted upward): a fast rise, a peak, a notch, a slow fall */
+const beat=p=>Math.exp(-Math.pow((p-.2)/.11,2))+.42*Math.exp(-Math.pow((p-.5)/.13,2));
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+let t0=performance.now(),moving=false,last='';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function sample(t,rate){const p=((t*rate/60)%1+1)%1;let v=beat(p);
+ if(moving){v+=1.15*Math.sin(2*Math.PI*.9*t)*Math.sin(2*Math.PI*.23*t+1)+ .55*Math.sin(2*Math.PI*2.7*t+.4)+ (rnd()-.5)*.25}
+ return v}
+function draw(now){const rate=+hr.value,tt=(now-t0)/1000,ys=[];
+ for(let i=0;i<N;i++){ys.push(sample(tt-SEC+i*SEC/N,rate))}
+ const mn=Math.min(...ys),mx=Math.max(...ys),sc=v=>bot-(v-mn)/(mx-mn||1)*(bot-top);
+ tr.setAttribute('d',ys.map((v,i)=>(i?'L':'M')+(i*W/(N-1)).toFixed(1)+' '+sc(v).toFixed(1)).join(''));
+ /* the device's simple beat finder: a peak above 60% of the window's range, at least 0.3 s after the last one */
+ const th=mn+.6*(mx-mn),gap=Math.round(.3*N/SEC),peaks=[];
+ for(let i=1;i<N-1;i++){if(ys[i]>th&&ys[i]>=ys[i-1]&&ys[i]>ys[i+1]&&(!peaks.length||i-peaks[peaks.length-1]>gap))peaks.push(i)}
+ const r=svg.getBoundingClientRect(),rx=6*W/(r.width||W),ry=6*H/(r.height||H);
+ pk.innerHTML=peaks.map(i=>`<ellipse class="beat" cx="${(i*W/(N-1)).toFixed(1)}" cy="${sc(ys[i]).toFixed(1)}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}"/>`).join('');
+ let est=rate;if(peaks.length>1){est=Math.round(60/((peaks[peaks.length-1]-peaks[0])/(peaks.length-1)*SEC/N))}
+ const txt=String(est);if(bpm.textContent!==txt&&now-(draw.t||0)>500){bpm.textContent=txt;draw.t=now}
+ const off=Math.abs(est-rate),msg=!moving?'The device counts the peaks. Here it finds every beat, so the number matches the heart.':off<=3?'Movement is shaking the signal, but the device still finds most beats. Watch the dots.':`Movement makes bumps the device mistakes for beats, or hides real ones. It shows <b>${est}</b>, but the heart is beating at <b>${rate}</b>.`;
+ if(msg!==last){say.innerHTML=msg;last=msg}}
+let raf;function loop(now){draw(now);raf=requestAnimationFrame(loop)}
+function frame(){draw(performance.now())}
+hr.addEventListener('input',()=>{hro.textContent=hr.value+' bpm';if(reduce)frame()});
+mv.addEventListener('click',()=>{moving=!moving;mv.setAttribute('aria-pressed',moving);mvs.textContent=moving?'On':'Off';if(reduce)frame()});
+/* the trace runs only while it is on screen, and holds still for people who ask for reduced motion */
+frame();if(!reduce){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!raf)raf=requestAnimationFrame(loop)}else{cancelAnimationFrame(raf);raf=0}});io.observe(svg)}
+})();
+
+/* ---------- the signal path: one trace through five stages ---------- */
+(function(){
+const s=document.getElementById('spath'),W=1200,seg=W/5.6,y0=120,amp=46;let h='';
+const beat=p=>Math.exp(-Math.pow((p-.2)/.11,2))+.42*Math.exp(-Math.pow((p-.5)/.13,2));
+let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const pts=(a,b,f,n=90)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+x.toFixed(1)+' '+f(x,i/n).toFixed(1)}return d};
+const per=seg/2.2;
+/* 1 light passes through: almost flat, a strong steady level */
+h+=`<path class="seg rawl" d="${pts(0,seg,(x)=>y0-60+1.5*Math.sin(x/per*2*Math.PI))}"/>`;
+/* 2 the pulse appears */
+h+=`<path class="seg" d="${pts(seg,2*seg,(x)=>y0+20-amp*beat(((x-seg)/per)%1))}"/>`;
+/* 3 noise hides it */
+h+=`<path class="seg" d="${pts(2*seg,3*seg,(x)=>y0+20-amp*beat(((x-seg)/per)%1)+18*Math.sin(x/9)+ (rnd()-.5)*26,140)}"/>`;
+/* 4 filtered, with the beats found */
+h+=`<path class="seg" d="${pts(3*seg,4*seg,(x)=>y0+20-amp*.9*beat(((x-seg)/per)%1))}"/>`;
+for(let k=0;k<3;k++){const x=seg+per*(Math.ceil((3*seg-seg)/per)+k)+.18*per;if(x>3*seg&&x<4*seg)h+=`<circle class="pk" cx="${x.toFixed(1)}" cy="${(y0+20-amp*.9).toFixed(1)}" r="5"/>`}
+/* 5 two colors become one number */
+h+=`<path class="seg" d="M${4*seg} ${y0} L${4*seg+40} ${y0}"/><text class="fin" x="${4*seg+60}" y="${y0+22}">97%</text><text class="finl" x="${4*seg+64}" y="${y0+50}">oxygen estimate (simulated)</text>`;
+for(let i=1;i<5;i++)h+=`<line class="div" x1="${i*seg}" x2="${i*seg}" y1="20" y2="220"/>`;
+s.innerHTML=h})();
+
+/* ---------- absorption chart (shared with laboratory 1) ---------- */
+(function(){const ae=document.getElementById('abs'),ro=document.getElementById('absro');
+const fmtE=v=>v>=1000?Math.round(v).toLocaleString('en-US'):String(Math.round(v));
+function drawAbs(){spectraChart(ae,{interactive:true,plain:true,detail:false,h:340,onCursor:(l,a,b)=>{ro.textContent=`${l} nm: blood without oxygen ${fmtE(a)}, with oxygen ${fmtE(b)}.`}})}
+drawAbs();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAbs,200)})})();
+</script>
+<script src="assets/vendor/anime/anime.umd.min.js" defer></script>
+<script>
+/* ---------- the one authored moment (anime.js): when the signal path scrolls into view, the trace draws
+   itself stage by stage, each stage's label lights as the trace reaches it, and the reading counts up.
+   Without anime.js, or with reduced motion, the finished picture simply shows. ---------- */
+addEventListener('DOMContentLoaded',()=>{
+ const A=window.anime,sp=document.getElementById('spath');
+ if(!A||!A.createTimeline||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+ const segs=[...sp.querySelectorAll('path.seg')],dots=[...sp.querySelectorAll('.pk')],fin=sp.querySelector('.fin'),finl=sp.querySelector('.finl'),divs=[...sp.querySelectorAll('.div')],links=[...document.querySelectorAll('.stages a')];
+ const draws=segs.map(p=>A.svg.createDrawable(p)[0]);
+ draws.forEach(d=>d.setAttribute('draw','0 0'));
+ [...dots,...divs,finl,fin].forEach(e=>e.style.opacity=0);fin.textContent='0%';
+ const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
+  const tl=A.createTimeline({defaults:{ease:'out(3)'}});
+  tl.add(divs,{opacity:[0,1],duration:400,delay:A.stagger(60)});
+  draws.forEach((d,i)=>{tl.add(d,{draw:['0 0','0 1'],duration:i===2?900:700,onBegin:()=>links[Math.min(i,4)]&&links[Math.min(i,4)].classList.add('lit')},i?'-=150':0);
+   if(i===3)tl.add(dots,{opacity:[0,1],scale:[0,1],duration:300,delay:A.stagger(120)},'-=350')});
+  const n={v:0};tl.add(n,{v:97,duration:800,onBegin:()=>{fin.style.opacity=1},onUpdate:()=>{fin.textContent=Math.round(n.v)+'%'}},'-=100');
+  tl.add(finl,{opacity:[0,1],duration:400},'-=500');
+  tl.then(()=>setTimeout(()=>links.forEach(a=>a.classList.remove('lit')),900));
+ },{threshold:.4});io.observe(sp)});
+</script>
+</body></html>
