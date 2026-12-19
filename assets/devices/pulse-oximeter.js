@@ -35,23 +35,23 @@ export const device = {
     /* ---------- materials ---------- */
     const grainP=k.grain(256,2.2,7),grainS=k.grain(256,1.2,3),grainE=k.grain(128,1.6,5);
     const M={
-      caseTop:k.plastic('#F0F0F0',{roughness:.48,clearcoat:.12,normalMap:grainP,normalScale:new T.Vector2(.1,.1),side:T.DoubleSide}),
-      caseBot:k.plastic('#E1E1E1',{roughness:.5,clearcoat:.1,normalMap:grainP,normalScale:new T.Vector2(.1,.1),side:T.DoubleSide}),
-      silicone:new T.MeshPhysicalMaterial({color:'#B2B2B2',roughness:.72,sheen:.6,sheenRoughness:.6,sheenColor:new T.Color('#EDEDED'),normalMap:grainS,normalScale:new T.Vector2(.15,.15)}),
-      rubber:new T.MeshPhysicalMaterial({color:'#2B2B2B',roughness:.62,sheen:.4,sheenColor:new T.Color('#8A8A8A'),normalMap:grainS,normalScale:new T.Vector2(.12,.12)}),
-      acrylic:k.glass('#F7F7F7',{opacity:.07,roughness:.02,ior:1.49}),
-      epoxy:k.glass('#E5E5E5',{opacity:.38,roughness:.08}),
+      caseTop:k.plastic('#EDF0F4',{roughness:.48,clearcoat:.12,normalMap:grainP,normalScale:new T.Vector2(.1,.1),side:T.DoubleSide}),
+      caseBot:k.plastic('#DCE2EA',{roughness:.5,clearcoat:.1,normalMap:grainP,normalScale:new T.Vector2(.1,.1),side:T.DoubleSide}),
+      silicone:new T.MeshPhysicalMaterial({color:'#A9B4C2',roughness:.72,sheen:.6,sheenRoughness:.6,sheenColor:new T.Color('#E8EEF5'),normalMap:grainS,normalScale:new T.Vector2(.15,.15)}),
+      rubber:new T.MeshPhysicalMaterial({color:'#1C55B0',roughness:.62,sheen:.4,sheenColor:new T.Color('#9FB9E6'),normalMap:grainS,normalScale:new T.Vector2(.12,.12)}),
+      acrylic:k.glass('#F4F8FC',{opacity:.07,roughness:.02,ior:1.49}),
+      epoxy:k.glass('#DCE7F2',{opacity:.38,roughness:.08}),
       silFill:k.glass('#FBF7EC',{opacity:.3,roughness:.1}),
-      ic:k.mat('#191919',{roughness:.62,normalMap:grainE,normalScale:new T.Vector2(.3,.3)}),
-      tin:k.mat('#C7C7C7',{metalness:1,roughness:.32}), gold:k.mat('#D6B25E',{metalness:1,roughness:.34}), nickel:k.mat('#C0C0C0',{metalness:1,roughness:.24}),
-      steel:k.mat('#B5B5B5',{metalness:1,roughness:.36}), copper:k.mat('#C9875A',{metalness:1,roughness:.35}),
-      ceramicCap:k.mat('#A99372',{roughness:.6}), resistor:k.mat('#212121',{roughness:.55}), white:k.mat('#F1EEE6',{roughness:.5}), ledBody:k.mat('#F4F2EC',{roughness:.45}),
-      fr4:k.mat('#9C9874',{roughness:.7}), ferrite:k.mat('#4E4E4E',{roughness:.7,normalMap:grainE,normalScale:new T.Vector2(.4,.4)}),
+      ic:k.mat('#17191D',{roughness:.62,normalMap:grainE,normalScale:new T.Vector2(.3,.3)}),
+      tin:k.mat('#C3C8CF',{metalness:1,roughness:.32}), gold:k.mat('#D6B25E',{metalness:1,roughness:.34}), nickel:k.mat('#BAC1C9',{metalness:1,roughness:.24}),
+      steel:k.mat('#AEB6C0',{metalness:1,roughness:.36}), copper:k.mat('#C9875A',{metalness:1,roughness:.35}),
+      ceramicCap:k.mat('#A99372',{roughness:.6}), resistor:k.mat('#1E2226',{roughness:.55}), white:k.mat('#F1EEE6',{roughness:.5}), ledBody:k.mat('#F4F2EC',{roughness:.45}),
+      fr4:k.mat('#9C9874',{roughness:.7}), ferrite:k.mat('#4A4F57',{roughness:.7,normalMap:grainE,normalScale:new T.Vector2(.4,.4)}),
       connBody:k.mat('#E9E1CF',{roughness:.55}), actuator:k.mat('#3B2E25',{roughness:.5}),
-      glassSub:new T.MeshPhysicalMaterial({color:'#D2D2D2',roughness:.08,metalness:0,clearcoat:1,transparent:true,opacity:.85}),
-      polarizer:k.mat('#121212',{roughness:.25}), cog:k.mat('#242424',{roughness:.3,metalness:.2}),
-      wireR:new T.MeshPhysicalMaterial({color:'#B8352A',roughness:.42,clearcoat:.3}), wireK:new T.MeshPhysicalMaterial({color:'#202020',roughness:.42,clearcoat:.3}),
-      red:k.mat('#C8201E',{emissive:'#C2200C',emissiveIntensity:.9,roughness:.3}), ir:k.mat('#4A3B44',{emissive:'#3A1418',emissiveIntensity:.35,roughness:.3}),
+      glassSub:new T.MeshPhysicalMaterial({color:'#C9D4E0',roughness:.08,metalness:0,clearcoat:1,transparent:true,opacity:.85}),
+      polarizer:k.mat('#0E1319',{roughness:.25}), cog:k.mat('#20242B',{roughness:.3,metalness:.2}),
+      wireR:new T.MeshPhysicalMaterial({color:'#B8352A',roughness:.42,clearcoat:.3}), wireK:new T.MeshPhysicalMaterial({color:'#1D2126',roughness:.42,clearcoat:.3}),
+      red:k.mat('#E2412E',{emissive:'#C2200C',emissiveIntensity:.9,roughness:.3}), ir:k.mat('#4A3B44',{emissive:'#3A1418',emissiveIntensity:.35,roughness:.3}),
       pdSi:null
     };
 
@@ -65,7 +65,7 @@ export const device = {
     const flat=(shape,depth,mat,bevel=.06)=>{const g=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:bevel>0,bevelThickness:bevel,bevelSize:bevel,bevelSegments:2,curveSegments:12});g.rotateX(Math.PI/2);g.translate(0,depth,0);return new T.Mesh(g,mat)};
     const lens=at(flat(rr(25.9,15.1,2.2),.5,M.acrylic,.08),3.5,16.4,0);
     const borderShape=rr(25.6,14.8,2.1);borderShape.holes.push(rr(23.6,12.8,1.4));
-    const border=at(flat(borderShape,.04,k.mat('#0E0E0E',{roughness:.6}),0),3.5,16.36,0);
+    const border=at(flat(borderShape,.04,k.mat('#0B0E12',{roughness:.6}),0),3.5,16.36,0);
 
     /* ---------- main circuit board: board outline with mounting holes, drawn copper and silkscreen ---------- */
     const BOARD={x0:-26,x1:24,z0:-13.5,z1:13.5}, bw=BOARD.x1-BOARD.x0, bd=BOARD.z1-BOARD.z0, PX=40;   // texture: 40 px per mm
@@ -75,19 +75,19 @@ export const device = {
     const FP=[];const fp=(x,z,w,d)=>FP.push([x,z,w,d]);
     const sx=x=>(x-BOARD.x0)*PX, sz=z=>(z-BOARD.z0)*PX;
     const drawBoard=(c,w,h,mode)=>{   // mode 'color' or 'height'
-      const col=mode==='color';c.fillStyle=col?'#262626':'#000';c.fillRect(0,0,w,h);
+      const col=mode==='color';c.fillStyle=col?'#1B416E':'#000';c.fillRect(0,0,w,h);
       c.lineCap='round';c.lineJoin='round';
       const tr=[[[-6,-5],[-6,-1],[2,-1],[2,4],[8,4]],[[8,4],[14,4],[14,0],[15.8,0]],[[-6,-5],[-14,-5],[-14,5],[-19,5]],[[8,4],[3,8]],[[17,-9],[17,-4],[11,-4],[11,1]],[[17,-9],[21,-9],[21,5]],[[-6,-5],[-6,-11],[9,-11],[9,-2]],[[3,-1],[3,-6]],[[15.8,0],[19.5,0]],[[-19,5],[-19,10],[-10,10]],[[11,1],[11,8],[-2,8]],[[-11,-8],[-17,-8],[-17,-2]],[[21,5],[22,9]],[[5,-11],[5,-12.5],[-20,-12.5],[-20,-6]],[[-1,2],[-10,2],[-10,6]],[[13,-6],[19,-6]]];
-      c.strokeStyle=col?'#515151':'#7a7a7a';c.lineWidth=.32*PX;tr.forEach(p=>{c.beginPath();p.forEach(([x,z],i)=>i?c.lineTo(sx(x),sz(z)):c.moveTo(sx(x),sz(z)));c.stroke()});
-      c.lineWidth=.6*PX;c.strokeStyle=col?'#474747':'#5a5a5a';c.beginPath();c.moveTo(sx(-25),sz(-13));c.lineTo(sx(23),sz(-13));c.stroke();   // ground rail
+      c.strokeStyle=col?'#285A90':'#7a7a7a';c.lineWidth=.32*PX;tr.forEach(p=>{c.beginPath();p.forEach(([x,z],i)=>i?c.lineTo(sx(x),sz(z)):c.moveTo(sx(x),sz(z)));c.stroke()});
+      c.lineWidth=.6*PX;c.strokeStyle=col?'#21507F':'#5a5a5a';c.beginPath();c.moveTo(sx(-25),sz(-13));c.lineTo(sx(23),sz(-13));c.stroke();   // ground rail
       /* vias */
-      for(const [x,z] of [[-14,5],[-6,-11],[9,-2],[2,4],[11,-4],[21,5],[-10,10],[-17,-8],[3,-6],[14,4],[-19,-2],[0,-12.5],[-8,8],[16,-6],[6,-9]]){c.fillStyle=col?'#C8A85A':'#ffffff';c.beginPath();c.arc(sx(x),sz(z),.32*PX,0,7);c.fill();c.fillStyle=col?'#313131':'#000';c.beginPath();c.arc(sx(x),sz(z),.14*PX,0,7);c.fill()}
+      for(const [x,z] of [[-14,5],[-6,-11],[9,-2],[2,4],[11,-4],[21,5],[-10,10],[-17,-8],[3,-6],[14,4],[-19,-2],[0,-12.5],[-8,8],[16,-6],[6,-9]]){c.fillStyle=col?'#C8A85A':'#ffffff';c.beginPath();c.arc(sx(x),sz(z),.32*PX,0,7);c.fill();c.fillStyle=col?'#2A3240':'#000';c.beginPath();c.arc(sx(x),sz(z),.14*PX,0,7);c.fill()}
       /* copper pads (gold finish) under parts, and test points */
       c.fillStyle=col?'#D3AE5C':'#ffffff';FP.forEach(([x,z,pw,pd])=>c.fillRect(sx(x-pw/2),sz(z-pd/2),pw*PX,pd*PX));
       for(const [x,z] of [[-23,-6],[-23,-3],[-23,0],[-23,3],[22.5,-12],[-12,11.5]]){c.beginPath();c.arc(sx(x),sz(z),.55*PX,0,7);c.fill()}
       HOLES.forEach(([x,z])=>{c.beginPath();c.arc(sx(x),sz(z),1.5*PX,0,7);c.fill()});
       if(col){/* silkscreen: part outlines and labels */
-        c.strokeStyle='#ECECEC';c.fillStyle='#ECECEC';c.lineWidth=.12*PX;c.font=`500 ${.9*PX}px "IBM Plex Mono",monospace`;
+        c.strokeStyle='#E8EDF2';c.fillStyle='#E8EDF2';c.lineWidth=.12*PX;c.font=`500 ${.9*PX}px "IBM Plex Mono",monospace`;
         for(const [t,x,z,ow,od] of [['U1',8,4,10.2,10.2],['U2',-6,-5,6.2,6.2],['U3',17,-9,3.6,3.6],['Y1',2.5,8.5,4,3.2],['L1',21,-9,3.8,3.8],['SW1',19.5,0,5.4,5.4],['J1',15.8,0,3.2,10.4]]){c.strokeRect(sx(x-ow/2),sz(z-od/2),ow*PX,od*PX);c.fillText(t,sx(x-ow/2),sz(z-od/2)-.2*PX)}
         c.fillText('TP1',sx(-25),sz(-7));c.fillText('+',sx(21),sz(-12.6));c.beginPath();c.arc(sx(3.6),sz(-0.6),.18*PX,0,7);c.fill()}};
     /* parts on the board (positions in mm, board top surface y = 9.2) */
@@ -104,7 +104,7 @@ export const device = {
     pcbTex.colorSpace=T.SRGBColorSpace;
     const mask=new T.MeshPhysicalMaterial({map:pcbTex,normalMap:pcbBump,normalScale:new T.Vector2(.6,.6),roughness:.32,clearcoat:.5,clearcoatRoughness:.3});
     const pcbTopFace=new T.Mesh(new T.ShapeGeometry(boardShape,24),mask);pcbTopFace.rotation.x=-Math.PI/2;pcbTopFace.position.set(BOARD.x0+bw/2,TOP+.002,BOARD.z0+bd/2);
-    const pcbBotFace=new T.Mesh(new T.ShapeGeometry(boardShape,24),k.mat('#262626',{roughness:.35,side:T.DoubleSide}));pcbBotFace.rotation.x=Math.PI/2;pcbBotFace.position.set(BOARD.x0+bw/2,BOT-.002,BOARD.z0+bd/2);pcbBotFace.scale.y=-1;
+    const pcbBotFace=new T.Mesh(new T.ShapeGeometry(boardShape,24),k.mat('#1B416E',{roughness:.35,side:T.DoubleSide}));pcbBotFace.rotation.x=Math.PI/2;pcbBotFace.position.set(BOARD.x0+bw/2,BOT-.002,BOARD.z0+bd/2);pcbBotFace.scale.y=-1;
     /* board edge: only the sides of the extruded outline. Its top and bottom caps would sit exactly on the printed
        faces and flicker against them (z-fighting), so they are left out. */
     const ext=new T.ExtrudeGeometry(boardShape,{depth:.8,bevelEnabled:false,curveSegments:24}),side=ext.groups.find(g=>g.materialIndex===1);
@@ -118,12 +118,12 @@ export const device = {
     /* LQFP-48 microcontroller: 7 x 7 mm body, 12 leads per side at 0.5 mm pitch */
     function lqfp(x,z){const g=grp(),body=rb(7,1.35,7,.12,M.ic,0,.1+.675,0),leads=[],LG=leadGeo(.22);
       for(let side=0;side<4;side++)for(let i=0;i<12;i++){const m=new T.Mesh(LG);const t=(i-5.5)*.5;m.position.set(3.5,0,t);m.position.applyAxisAngle(new T.Vector3(0,1,0),side*Math.PI/2);m.rotation.y=side*Math.PI/2;leads.push(m)}
-      const dot=cyl(.35,.02,k.mat('#0F0F0F',{roughness:.9}),-2.6,1.461,-2.6);
+      const dot=cyl(.35,.02,k.mat('#0D0F12',{roughness:.9}),-2.6,1.461,-2.6);
       g.add(body,k.merge(leads,M.tin),dot);for(let i=0;i<4;i++)fp(x+[4,0,-4,0][i],z+[0,4,0,-4][i],i%2?6.2:1.4,i%2?1.4:6.2);return at(g,x,TOP,z)}
     /* QFN-32 analog front end: 5 x 5 x 0.9 mm with pads exposed on its sides */
     function qfn(x,z){const g=grp(rb(5,.85,5,.06,M.ic,0,.425,0)),pads=[];
       for(let s=0;s<4;s++)for(let i=0;i<8;i++){const t=(i-3.5)*.5,p=box(.25,.2,.4,null);p.position.set(2.45,.1,t);p.position.applyAxisAngle(new T.Vector3(0,1,0),s*Math.PI/2);p.rotation.y=s*Math.PI/2;pads.push(p)}
-      g.add(k.merge(pads,M.tin),cyl(.28,.02,k.mat('#0F0F0F',{roughness:.9}),-1.8,.86,-1.8));return at(g,x,TOP,z)}
+      g.add(k.merge(pads,M.tin),cyl(.28,.02,k.mat('#0D0F12',{roughness:.9}),-1.8,.86,-1.8));return at(g,x,TOP,z)}
     /* SOT-23-6 regulator with gull-wing leads */
     function sot(x,z){const g=grp(rb(2.9,1.0,1.6,.08,M.ic,0,.6,0)),LG=leadGeo(.4),ls=[];
       for(const side of [1,-1])for(const t of [-.95,0,.95]){const m=new T.Mesh(LG);m.scale.set(.75,.95,1);m.position.set(t,0,side*.8);m.rotation.y=-side*Math.PI/2;ls.push(m)}
@@ -137,7 +137,7 @@ export const device = {
     /* crystal: ceramic base with a seam-welded metal lid */
     const xtal=grp(rb(3.2,.35,2.5,.05,M.white,0,.175,0),rb(2.9,.45,2.2,.12,M.nickel,0,.55,0));xtal.position.set(2.5,TOP,8.5);
     /* tactile switch under the button: black base, metal cover with tabs, round plunger */
-    const sw=grp(rb(4.5,.75,4.5,.1,k.mat('#222222',{roughness:.6}),0,.375,0),rb(4.3,.18,4.3,.15,M.nickel,0,.84,0),cyl(1.0,.55,k.mat('#272727',{roughness:.5}),0,1.2,0),
+    const sw=grp(rb(4.5,.75,4.5,.1,k.mat('#1F2227',{roughness:.6}),0,.375,0),rb(4.3,.18,4.3,.15,M.nickel,0,.84,0),cyl(1.0,.55,k.mat('#24272C',{roughness:.5}),0,1.2,0),
       ...[[-2.4,-1.6],[2.4,-1.6],[-2.4,1.6],[2.4,1.6]].map(([a,b])=>box(.5,.2,.5,M.tin,a,.1,b)));sw.position.set(19.5,TOP,0);
     /* display connector (ZIF type): body, dark actuator flap, metal hold-down tabs */
     const zif=grp(rb(2.4,.95,9.4,.08,M.connBody,0,.475,0),rb(1.3,.3,8.8,.06,M.actuator,-.4,1.08,0),box(1.2,.5,.5,M.tin,0,.25,4.95),box(1.2,.5,.5,M.tin,0,.25,-4.95));zif.position.set(15.8,TOP,0);
@@ -145,18 +145,18 @@ export const device = {
     const fcon=grp(rb(2.2,.9,5.6,.08,M.connBody,0,-.45,0),rb(1.1,.25,5.2,.05,M.actuator,-.4,-1.0,0));fcon.position.set(21.6,BOT,0);
     /* power circuitry: regulator, shielded inductor, capacitors */
     const regChip=sot(17,-9);
-    const inductor=grp(rb(3.0,1.4,3.0,.3,M.ferrite,0,.7,0),cyl(1.1,.02,k.mat('#313131',{roughness:.8}),0,1.405,0));inductor.position.set(21,TOP,-9);
+    const inductor=grp(rb(3.0,1.4,3.0,.3,M.ferrite,0,.7,0),cyl(1.1,.02,k.mat('#2E3238',{roughness:.8}),0,1.405,0));inductor.position.set(21,TOP,-9);
     /* screws holding the board to the bosses in the top half (heads below the board) */
     const screws=grp(...HOLES.map(([x,z])=>{const s=P('screw',M.nickel);s.rotation.x=Math.PI;s.position.set(x,BOT,z);return s}));
     /* solder pads and wire ends for the battery leads on the underside */
     const wirePads=grp(box(1.4,.05,1.2,M.tin,21.5,BOT-.03,5),box(1.4,.05,1.2,M.tin,21.5,BOT-.03,-5));
 
     /* ---------- display module: glass substrate with a driver chip on its ledge, active glass, polarizer, ribbon ---------- */
-    const scr=k.canvasTex(1024,560,(c,w,h)=>{c.fillStyle='#080808';c.fillRect(0,0,w,h);
-      c.fillStyle='#F2C14E';c.font='500 52px "IBM Plex Mono",monospace';c.fillText('%SpO₂',40,90);c.fillStyle='#F0F0F0';c.font='600 250px "IBM Plex Mono",monospace';c.fillText('98',30,330);
-      c.fillStyle='#F2C14E';c.font='500 52px "IBM Plex Mono",monospace';c.fillText('PR bpm',560,90);c.fillStyle='#F0F0F0';c.font='600 250px "IBM Plex Mono",monospace';c.fillText('72',540,330);
-      c.strokeStyle='#999999';c.lineWidth=7;c.beginPath();for(let i=0;i<=200;i++){const t=i/200,ph=(t*2.4)%1,yv=ph<.13?Math.sin(ph/.13*Math.PI/2):ph<.45?1-(ph-.13)*2.4:Math.max(0,.23-(ph-.45)*.45);c.lineTo(40+t*800,520-yv*90)}c.stroke();
-      c.fillStyle='#999999';for(let i=0;i<7;i++)c.fillRect(920,470-i*55,48,40)});
+    const scr=k.canvasTex(1024,560,(c,w,h)=>{c.fillStyle='#04090F';c.fillRect(0,0,w,h);
+      c.fillStyle='#F2C14E';c.font='500 52px "IBM Plex Mono",monospace';c.fillText('%SpO₂',40,90);c.fillStyle='#E9F1F9';c.font='600 250px "IBM Plex Mono",monospace';c.fillText('98',30,330);
+      c.fillStyle='#F2C14E';c.font='500 52px "IBM Plex Mono",monospace';c.fillText('PR bpm',560,90);c.fillStyle='#E9F1F9';c.font='600 250px "IBM Plex Mono",monospace';c.fillText('72',540,330);
+      c.strokeStyle='#62A4F2';c.lineWidth=7;c.beginPath();for(let i=0;i<=200;i++){const t=i/200,ph=(t*2.4)%1,yv=ph<.13?Math.sin(ph/.13*Math.PI/2):ph<.45?1-(ph-.13)*2.4:Math.max(0,.23-(ph-.45)*.45);c.lineTo(40+t*800,520-yv*90)}c.stroke();
+      c.fillStyle='#62A4F2';for(let i=0;i<7;i++)c.fillRect(920,470-i*55,48,40)});
     const screen=new T.Mesh(new T.PlaneGeometry(23.4,12.6),new T.MeshBasicMaterial({map:scr,toneMapped:false}));screen.rotation.x=-Math.PI/2;screen.position.set(3.3,15.985,0);screen.userData.noEdges=true;
     const dispMod=grp(rb(27,.5,15,.04,M.glassSub,3.5,15.15,0),rb(25.5,.45,15,.04,M.glassSub,2.75,15.625,0),rb(23.6,.1,12.8,.02,M.polarizer,3.3,15.9,0),screen,box(1.0,.3,11,M.cog,16.2,15.55,0));
     const fpcTex=k.canvasTex(512,256,(c,w,h)=>{c.fillStyle='#B97324';c.fillRect(0,0,w,h);c.strokeStyle='#E2A65A';c.lineWidth=5;for(let i=0;i<14;i++){c.beginPath();c.moveTo(0,10+i*17.5);c.lineTo(w,10+i*17.5);c.stroke()}});
@@ -164,7 +164,7 @@ export const device = {
     const dispFPC=k.ribbon([[16.9,15.0,0],[18.2,14.6,0],[18.7,13.0,0],[18.3,11.0,0],[17.4,10.4,0],[16.6,10.25,0]],8,polyimide);
 
     /* ---------- LED board under the main board, facing the finger ---------- */
-    const ledBoard=grp(rb(8,.6,5.4,.3,k.mat('#262626',{roughness:.35}),3,7.65,0),
+    const ledBoard=grp(rb(8,.6,5.4,.3,k.mat('#1B416E',{roughness:.35}),3,7.65,0),
       ...[[0.4,-1.9],[0.4,1.9],[5.6,-1.9],[5.6,1.9]].map(([a,b])=>box(.5,.5,.5,M.gold,a,8.15,b)),
       ...[[6.2,-1.4],[6.2,1.4]].map(([a,b])=>{const q=grp(rb(.62,.35,.5,.04,M.ceramicCap),box(.2,.37,.52,M.tin,-.25,0,0),box(.2,.37,.52,M.tin,.25,0,0));q.rotation.y=Math.PI/2;return at(q,a,7.17,b)}));
     /* dual-wavelength LED package: white body, clear silicone fill, two emitter chips with gold bond wires */
@@ -178,18 +178,18 @@ export const device = {
     const ledRed=box(.32,.1,.32,M.red,2.45,6.96,0), ledIR=box(.38,.1,.38,M.ir,3.55,6.96,0);
 
     /* ---------- photodetector board in the bottom half, facing up ---------- */
-    const pdTex=k.canvasTex(256,256,(c,w,h)=>{c.fillStyle='#323232';c.fillRect(0,0,w,h);c.strokeStyle='#A9A9A9';c.lineWidth=3;for(let i=1;i<9;i++){c.beginPath();c.moveTo(i*w/9,12);c.lineTo(i*w/9,h-12);c.stroke()}
-      c.lineWidth=8;c.strokeRect(6,6,w-12,h-12);c.fillStyle='#CDCDCD';c.fillRect(8,8,40,40)});
+    const pdTex=k.canvasTex(256,256,(c,w,h)=>{c.fillStyle='#24344A';c.fillRect(0,0,w,h);c.strokeStyle='#9EABBD';c.lineWidth=3;for(let i=1;i<9;i++){c.beginPath();c.moveTo(i*w/9,12);c.lineTo(i*w/9,h-12);c.stroke()}
+      c.lineWidth=8;c.strokeRect(6,6,w-12,h-12);c.fillStyle='#C9CED6';c.fillRect(8,8,40,40)});
     M.pdSi=k.mat('#ffffff',{map:pdTex,roughness:.18,metalness:.3});
-    const pdBoard=grp(rb(7.4,.6,4.8,.3,k.mat('#262626',{roughness:.35}),3,-6.95,0),rb(4.0,1.0,3.6,.1,M.epoxy,3,-6.15,0),box(.5,1.02,3.62,M.gold,1.25,-6.15,0),box(.5,1.02,3.62,M.gold,4.75,-6.15,0),
+    const pdBoard=grp(rb(7.4,.6,4.8,.3,k.mat('#1B416E',{roughness:.35}),3,-6.95,0),rb(4.0,1.0,3.6,.1,M.epoxy,3,-6.15,0),box(.5,1.02,3.62,M.gold,1.25,-6.15,0),box(.5,1.02,3.62,M.gold,4.75,-6.15,0),
       bond([2.0,-6.42,-1.0],[1.4,-6.4,-1.0],-.18));
     const pdDie=box(2.6,.12,2.6,M.pdSi,3,-6.5,0);
     const flexTex=k.canvasTex(512,96,(c,w,h)=>{c.fillStyle='#B97324';c.fillRect(0,0,w,h);c.strokeStyle='#E2A65A';c.lineWidth=5;for(let i=0;i<5;i++){c.beginPath();c.moveTo(0,12+i*18);c.lineTo(w,12+i*18);c.stroke()}});
     const flex=k.ribbon([[6.4,-6.95,0],[12,-7.35,0],[19,-7.45,0],[21.9,-6.5,0],[22.6,-2.5,0],[22.6,2.5,0],[22.3,6.4,0],[21.1,7.2,0]],4,new T.MeshPhysicalMaterial({map:flexTex,side:T.DoubleSide,roughness:.35,clearcoat:.4,transparent:true,opacity:.94}));
 
     /* ---------- two AAA cells in series, contacts, and wires to the board ---------- */
-    const label=k.canvasTex(512,1024,(c,w,h)=>{c.fillStyle='#898989';c.fillRect(0,0,w,h);c.fillStyle='#000000';c.fillRect(0,0,w,150);c.fillStyle='#696969';c.fillRect(0,150,w,10);
-      c.fillStyle='#F0F0F0';c.save();c.translate(300,620);c.rotate(-Math.PI/2);c.font='600 92px "IBM Plex Sans",sans-serif';c.fillText('AAA',-110,0);c.font='500 56px "IBM Plex Mono",monospace';c.fillText('1.5 V',-90,80);c.restore();
+    const label=k.canvasTex(512,1024,(c,w,h)=>{c.fillStyle='#6F8FAF';c.fillRect(0,0,w,h);c.fillStyle='#0B2A5B';c.fillRect(0,0,w,150);c.fillStyle='#4E6F92';c.fillRect(0,150,w,10);
+      c.fillStyle='#EAF1F8';c.save();c.translate(300,620);c.rotate(-Math.PI/2);c.font='600 92px "IBM Plex Sans",sans-serif';c.fillText('AAA',-110,0);c.font='500 56px "IBM Plex Mono",monospace';c.fillText('1.5 V',-90,80);c.restore();
       c.font='600 80px "IBM Plex Sans",sans-serif';c.fillText('+',220,120)});
     label.wrapS=T.RepeatWrapping;
     const cell=(z,flip)=>{const wrap=P('cellWrap',new T.MeshPhysicalMaterial({map:label,roughness:.32,clearcoat:.6,clearcoatRoughness:.2}));k.cylUV(wrap.geometry,21.55,-21.55);

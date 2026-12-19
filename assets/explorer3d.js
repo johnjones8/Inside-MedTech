@@ -23,7 +23,7 @@ import {OutputPass} from './vendor/three/postprocessing/OutputPass.js';
 import {MeshoptDecoder} from './vendor/meshopt/meshopt_decoder.module.js';
 await MeshoptDecoder.ready;
 
-const HL = new THREE.Color('#C8201E');
+const HL = new THREE.Color('#1C55B0');
 const ease = t => t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
 const smooth = (a,b,t) => {const k=Math.min(1,Math.max(0,(t-a)/(b-a)));return k*k*(3-2*k)};
 
@@ -36,7 +36,7 @@ const kit = {
   /* plastic with a light clear coat, like a molded case */
   plastic:(color,o={})=>new THREE.MeshPhysicalMaterial({color,roughness:.42,clearcoat:.35,clearcoatRoughness:.4,...o}),
   /* clear glass or epoxy: see-through, and clicks pass through it to the part behind */
-  glass:(color='#EFEFEF',o={})=>{const m=new THREE.MeshPhysicalMaterial({color,roughness:.06,metalness:0,transparent:true,opacity:.32,clearcoat:1,depthWrite:false,...o});m.userData.through=true;return m},
+  glass:(color='#E8F1FA',o={})=>{const m=new THREE.MeshPhysicalMaterial({color,roughness:.06,metalness:0,transparent:true,opacity:.32,clearcoat:1,depthWrite:false,...o});m.userData.through=true;return m},
   /* a texture drawn with a 2D canvas: draw(ctx,w,h) */
   canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t},
   /* a round wire along points */
@@ -93,7 +93,7 @@ export function webglOK(){try{const c=document.createElement('canvas');return !!
 export function mountExplorer(el, device, ui={}){
   const W=()=>el.clientWidth, H=()=>el.clientHeight;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setSize(W(),H());renderer.setClearColor('#FFFFFF');
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setSize(W(),H());renderer.setClearColor('#F7F9FC');
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.0;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   const cv=renderer.domElement;cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',device.alt||device.title);el.appendChild(cv);
@@ -103,13 +103,13 @@ export function mountExplorer(el, device, ui={}){
   /* ambient occlusion (soft shading in corners and gaps) on larger screens; phones skip it to stay fast */
   const hiQ=!matchMedia('(pointer:coarse)').matches&&device.ao!==false;let composer=null,gtao=null;
   const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
-  scene.add(new THREE.HemisphereLight('#ffffff','#D1D1D1',.45));
+  scene.add(new THREE.HemisphereLight('#ffffff','#C9D3E0',.45));
   const key=new THREE.DirectionalLight('#ffffff',1.5);key.position.set(50,140,70);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
   Object.assign(key.shadow.camera,{left:-120,right:120,top:120,bottom:-120,near:10,far:400});key.shadow.radius=6;key.shadow.bias=-.0004;key.shadow.normalBias=.6;scene.add(key);
   const fill=new THREE.DirectionalLight('#ffffff',.35);fill.position.set(-80,30,-60);scene.add(fill);
   /* floor: a faint grid like a CAD viewport, and a soft shadow. It drops as the device is pulled apart. */
   const [floorA,floorB]=device.floor||[-40,-100];
-  const floor=new THREE.Group(),grid=new THREE.GridHelper(400,40,'#DDDDDD','#EBEBEB');
+  const floor=new THREE.Group(),grid=new THREE.GridHelper(400,40,'#D5DEE9','#E7ECF3');
   const shadow=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.ShadowMaterial({opacity:.13}));shadow.rotation.x=-Math.PI/2;shadow.receiveShadow=true;
   floor.add(grid,shadow);floor.position.y=floorA;scene.add(floor);
 
@@ -117,11 +117,11 @@ export function mountExplorer(el, device, ui={}){
   const parts=device.build(THREE,kit), meshes={}, root=new THREE.Group();scene.add(root);
   for(const [name,p] of Object.entries(parts)){const o=p.obj;o.name=name;o.userData.part=name;
     o.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.userData.part=name;m.castShadow=!m.material.userData.through;m.userData.base={color:m.material.color.clone(),opacity:m.material.opacity??1,transparent:m.material.transparent};
-      if(p.edges!==false&&!m.material.userData.through&&!m.userData.noEdges){const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,32),new THREE.LineBasicMaterial({color:'#000000',transparent:true,opacity:.28}));e.userData.edge=true;m.add(e)}}});
-    o.traverse(m=>{if(m.isMesh&&!m.userData.edge&&!m.userData.overlay&&!m.userData.xray){const x=new THREE.Mesh(m.geometry,new THREE.MeshBasicMaterial({color:'#C8201E',transparent:true,opacity:.5,depthTest:false,depthWrite:false}));x.renderOrder=10;x.visible=false;x.userData.overlay=true;m.add(x);m.userData.xray=x}});
+      if(p.edges!==false&&!m.material.userData.through&&!m.userData.noEdges){const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,32),new THREE.LineBasicMaterial({color:'#0B2A5B',transparent:true,opacity:.28}));e.userData.edge=true;m.add(e)}}});
+    o.traverse(m=>{if(m.isMesh&&!m.userData.edge&&!m.userData.overlay&&!m.userData.xray){const x=new THREE.Mesh(m.geometry,new THREE.MeshBasicMaterial({color:'#1C55B0',transparent:true,opacity:.5,depthTest:false,depthWrite:false}));x.renderOrder=10;x.visible=false;x.userData.overlay=true;m.add(x);m.userData.xray=x}});
     o.userData.home=o.position.clone();meshes[name]=p;root.add(o)}
   /* exploded-view guide lines: a faint dashed line from each part's original center to where it has moved */
-  const guideMat=new THREE.LineDashedMaterial({color:'#898989',dashSize:1.6,gapSize:1.4,transparent:true,opacity:0});
+  const guideMat=new THREE.LineDashedMaterial({color:'#6F8FAF',dashSize:1.6,gapSize:1.4,transparent:true,opacity:0});
   for(const [name,p] of Object.entries(meshes)){if(!p.explode||p.fade||Math.hypot(...p.explode)<4)continue;
     const c=new THREE.Box3().setFromObject(p.obj).getCenter(new THREE.Vector3());p.homeCenter=c.clone();
     const g=new THREE.BufferGeometry().setFromPoints([c,c.clone()]);p.guide=new THREE.Line(g,guideMat);p.guide.renderOrder=-1;scene.add(p.guide)}
@@ -146,7 +146,7 @@ export function mountExplorer(el, device, ui={}){
       o.traverse(m=>{if(m.isMesh&&!m.userData.overlay){const b=m.userData.base,op=b.opacity*fadeOut*ghost*dim;m.material.opacity=op;const tr=b.transparent||op<.999;if(m.material.transparent!==tr){m.material.transparent=tr;m.material.needsUpdate=true}m.material.depthWrite=op>.5&&!m.material.userData.through;m.castShadow=op>.5&&!m.material.userData.through;
           if(m.material.emissive){if(!m.userData.base.em){m.userData.base.em=m.material.emissive.clone();m.userData.base.ei=m.material.emissiveIntensity}
           const glow=selPart&&!st.iso;m.material.emissive.copy(glow?HL:m.userData.base.em);m.material.emissiveIntensity=glow?.45:m.userData.base.ei}m.visible=op>.01}
-        if(m.userData.edge){m.material.opacity=.28*Math.min(1,fadeOut*(p.ghost?1:1)*dim*(p.ghost?1-.3*st.ghost:1));m.material.color.set(selPart?'#C8201E':'#000000')}
+        if(m.userData.edge){m.material.opacity=.28*Math.min(1,fadeOut*(p.ghost?1:1)*dim*(p.ghost?1-.3*st.ghost:1));m.material.color.set(selPart?'#1C55B0':'#0B2A5B')}
         /* see-through highlight: the selected part shows in cobalt even behind other parts */
         if(m.userData.xray)m.userData.xray.visible=!!selPart&&!st.iso&&fadeOut>.3})}
     guideMat.opacity=.75*smooth(.05,.4,st.explode);floor.position.y=floorA+(floorB-floorA)*smooth(0,1,st.explode);

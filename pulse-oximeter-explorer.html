@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<meta name="description" content="Explore a fingertip pulse oximeter in 3D. Rotate it, open it up, and select each component to see what it does and how it connects to the body."/><meta name="theme-color" content="#000000"/><meta property="og:title" content="Pulse Oximeter Device Explorer | Inside MedTech"/><meta property="og:description" content="A 3D, take-it-apart look inside a fingertip pulse oximeter, from the LEDs to the display."/><meta property="og:type" content="website"/><link rel="canonical" href="https://johnjones8.github.io/Inside-MedTech/pulse-oximeter-explorer.html"/><meta property="og:url" content="https://johnjones8.github.io/Inside-MedTech/pulse-oximeter-explorer.html"/><meta property="og:site_name" content="Inside MedTech"/><meta property="og:image" content="https://johnjones8.github.io/Inside-MedTech/assets/og.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Inside MedTech: How a medical device turns your body into a number"/><meta name="twitter:card" content="summary_large_image"/><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/><title>Pulse Oximeter Device Explorer | Inside MedTech</title>
-<link rel="preload" href="assets/fonts/heros-regular.woff" as="font" type="font/woff" crossorigin/><link rel="preload" href="assets/fonts/heros-cn-bold.woff" as="font" type="font/woff" crossorigin/>
+<meta name="description" content="Explore a fingertip pulse oximeter in 3D. Rotate it, open it up, and select each component to see what it does and how it connects to the body."/><meta name="theme-color" content="#0B2A5B"/><meta property="og:title" content="Pulse Oximeter Device Explorer | Inside MedTech"/><meta property="og:description" content="A 3D, take-it-apart look inside a fingertip pulse oximeter, from the LEDs to the display."/><meta property="og:type" content="website"/><link rel="canonical" href="https://johnjones8.github.io/Inside-MedTech/pulse-oximeter-explorer.html"/><meta property="og:url" content="https://johnjones8.github.io/Inside-MedTech/pulse-oximeter-explorer.html"/><meta property="og:site_name" content="Inside MedTech"/><meta property="og:image" content="https://johnjones8.github.io/Inside-MedTech/assets/og.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Inside MedTech: a finger-clip sensor diagram and a pulse waveform"/><meta name="twitter:card" content="summary_large_image"/><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/><title>Pulse Oximeter Device Explorer | Inside MedTech</title>
+<link rel="preload" href="assets/fonts/archivo.woff" as="font" type="font/woff" crossorigin/><link rel="preload" href="assets/fonts/archivo-expanded.woff" as="font" type="font/woff" crossorigin/>
 <link rel="stylesheet" href="assets/site.css"/>
 <link rel="stylesheet" href="assets/lab.css"/>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
@@ -14,19 +14,19 @@
 .tb .ex output{font:500 .875rem var(--mono);color:var(--atl);min-width:3.2em;text-align:right}
 .tbtn{min-height:40px;padding:0 .9rem;font:600 .9375rem var(--sans);background:#fff;color:var(--cob);border:1.5px solid var(--rule);border-radius:8px;cursor:pointer}
 .tbtn:hover{border-color:var(--cob)}.tbtn[aria-pressed=true]{background:var(--cob);color:#fff;border-color:var(--cob)}.tbtn:disabled{opacity:.45;cursor:default}
-.vp{position:relative;height:clamp(360px,62vh,640px);background:#F9F9F9;touch-action:none}
+.vp{position:relative;height:clamp(360px,62vh,640px);background:#F7F9FC;touch-action:none}
 .vp canvas{display:block;width:100%;height:100%;outline:none}.vp canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--cob)}
 .vp .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;color:var(--mute);font-size:1rem}
 .vtag{position:absolute;transform:translate(-50%,calc(-100% - 7px));background:#fff;border:1.5px solid var(--cob);border-radius:8px;padding:.25rem .6rem;font:600 .875rem var(--sans);color:var(--atl);white-space:nowrap;pointer-events:none}
 .vring{position:absolute;transform:translate(-50%,-50%);border:2px solid var(--cob);border-radius:50%;pointer-events:none}
 /* labels on the model: name and job of each part, joined to it by a leader line */
 .vlabels{position:absolute;inset:0;pointer-events:none}.vlabels .lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.vlabels path{fill:none;stroke:#898989;stroke-width:1}.vlabels circle{fill:#fff;stroke:#000000;stroke-width:1.5}
+.vlabels path{fill:none;stroke:#6F8FAF;stroke-width:1}.vlabels circle{fill:#fff;stroke:#0B2A5B;stroke-width:1.5}
 .vlabels path.on{stroke:var(--cob);stroke-width:1.6}.vlabels circle.on{fill:var(--cob);stroke:var(--cob)}
 .lbl[hidden]{display:none}
 .lbl{position:absolute;pointer-events:auto;max-width:172px;display:flex;flex-direction:column;gap:1px;text-align:left;padding:.28rem .55rem;background:rgba(255,255,255,.94);border:1px solid var(--rule);border-radius:6px;cursor:pointer;color:var(--atl);font:inherit}
 .lbl b{font:600 .8125rem/1.25 var(--sans)}.lbl span{font:400 .75rem/1.3 var(--sans);color:var(--mute)}
-.lbl:hover{border-color:var(--cob)}.lbl.on{background:var(--cob);border-color:var(--cob);color:#fff}.lbl.on span{color:#E4E4E4}
+.lbl:hover{border-color:var(--cob)}.lbl.on{background:var(--cob);border-color:var(--cob);color:#fff}.lbl.on span{color:#DCE6F2}
 @media (max-width:700px){.lbl{max-width:118px;min-height:28px;justify-content:center;padding:.2rem .45rem}.lbl b{font-size:.75rem}.lbl span{display:none}}
 .vtag span{display:block;font:400 .75rem var(--sans);color:var(--mute)}
 .vtag::after{content:"";position:absolute;left:50%;bottom:-7px;width:1.5px;height:7px;background:var(--cob)}
@@ -46,9 +46,9 @@
 .none{color:var(--mute);font-size:.9375rem;margin-top:.8rem}
 @media (max-width:900px){.dx{grid-template-columns:minmax(0,1fr);grid-template-areas:"vp" "panel" "list";grid-template-rows:none}.vpw{position:static}.vp{height:clamp(300px,50vh,460px)}}
 </style></head><body data-page="lab"><a class="skip" href="#main">Skip to content</a><header class="nav" id="site-header"></header><script src="assets/site.js"></script>
-<main id="main" style='--secn:"0.";--fign:"0-"'><noscript><div class="wrap"><p class="nojs">The 3D device explorer needs JavaScript and WebGL. Please turn JavaScript on, or try another browser.</p></div></noscript>
-<header class="wrap head"><nav class="chain small" data-chain="pulse" data-here="pulse-oximeter-explorer.html"></nav><div class="tblock"><div class="secno"><span>Section</span><b>0</b></div><div class="tmain"><h1>The device, part by part</h1><p class="lede">Turn a fingertip pulse oximeter around in 3D, open it up, and select any part to see what it does, how it works, and how it connects to the body.</p>
-<p class="synth"><strong>This is a representative model, not a real product.</strong> It is built from simple shapes to show a typical fingertip design. Sizes are approximate, and real devices differ in layout and parts.</p></div><aside class="goals" aria-labelledby="gl"><h2 id="gl">What you will learn</h2><ul><li>What is inside a fingertip pulse oximeter</li><li>Which parts make light, which detect it, and which turn it into a number</li><li>How the parts are powered and connected</li><li>How the hardware sets up the signal you study in Sections 1 to 5</li></ul></aside></div></header>
+<main id="main"><noscript><div class="wrap"><p class="nojs">The 3D device explorer needs JavaScript and WebGL. Please turn JavaScript on, or try another browser.</p></div></noscript>
+<header class="wrap head"><nav class="chain small" data-chain="pulse" data-here="pulse-oximeter-explorer.html"></nav><p class="kicker">Start here, before the laboratories</p><h1>The device, part by part</h1><p class="lede">Turn a fingertip pulse oximeter around in 3D, open it up, and select any part to see what it does, how it works, and how it connects to the body.</p>
+<p class="synth"><strong>This is a representative model, not a real product.</strong> It is built from simple shapes to show a typical fingertip design. Sizes are approximate, and real devices differ in layout and parts.</p></header>
 
 <section class="wrap" id="explore" aria-labelledby="xh" style="padding-top:clamp(2rem,4vw,3rem)"><h2 class="sr" id="xh">3D device explorer</h2>
 <div class="dx">
