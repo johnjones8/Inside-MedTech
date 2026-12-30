@@ -22,7 +22,7 @@ each page, the thing you can actually change, carries the color and the attentio
 | `--faint` | `#5F6F86` | Small labels and meta (still 5:1 on white) |
 | `--atl` | `#0B2A5B` | Headings, the one dark band on the homepage |
 | `--cob` | `#1C55B0` | Links, controls, selection, the current stage |
-| `--coral` | `#E5604F` | The one main action per page (dark text on it), counted beats, the simulation marker |
+| `--coral` | `#EE5F2A` | The one main action per page (dark text on it), counted beats, the simulation marker |
 | `--n50` to `--n300` | navy-tinted greys | Bench band, hairlines, panel borders |
 | `--sky`, `--blush` | pale tints | Notes and the two homepage panels |
 | `--red` | `#C23B2B` | Charts only: blood with oxygen, the red LED |

@@ -21,7 +21,7 @@ window.IM={analytics:!!GOATCOUNTER,brand:BRAND,feedback:FEEDBACK,pulse:PULSE};
 if(GOATCOUNTER){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+GOATCOUNTER+'.goatcounter.com/count';document.head.appendChild(g)}
 
 const NAV=[['lab','Pulse oximeter','pulse-oximeter.html'],['library','Modules','learning-library.html'],['eng','Concepts','engineering-concepts.html'],['about','About','about.html']];
-const MARK='<svg class="sf-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0B2A5B"/><path d="M6 38h10l5-12 6 24 6-30 5 18h20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="38" r="3" fill="#E5604F"/></svg>';
+const MARK='<svg class="sf-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0B2A5B"/><path d="M6 38h10l5-12 6 24 6-30 5 18h20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="38" r="3" fill="#EE5F2A"/></svg>';
 const page=document.body.dataset.page||'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 

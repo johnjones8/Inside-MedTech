@@ -22,15 +22,15 @@
  --atl:#0B2A5B;          /* navy: headings, the one dark band */
  --cob:#1C55B0;          /* cobalt: links, controls, selection */
  --cobd:#143F86;         /* cobalt, pressed or hovered */
- --coral:#E5604F;        /* the main action, counted beats, the simulation marker */
- --coraldk:#D24F3E;
+ --coral:#EE5F2A;        /* the main action, counted beats, the simulation marker */
+ --coraldk:#E25420;
  --red:#C23B2B;          /* charts: blood with oxygen, the red LED */
  /* neutrals, tinted toward the navy */
  --ink:#0B1B33;          /* primary text */
  --mute:#46576F;         /* secondary text (7:1 on white) */
  --faint:#5F6F86;        /* muted text (5:1 on white) */
  --n50:#F6F8FB;--n100:#EEF2F7;--n200:#DFE5EE;--n300:#C7D1DE;
- --sky:#EAF1FB;--sky2:#D7E4F5;--blush:#FCEDE9;
+ --sky:#EAF1FB;--sky2:#D7E4F5;--blush:#FDEFE9;
  /* names kept from version 2 so page styles keep working */
  --rule:var(--n300);--rule2:var(--n200);--tint:var(--sky);--bench:var(--n50);--bg:#fff;--steel:#7D90AA;--onnavy:#C9D7EA;
  /* type */
