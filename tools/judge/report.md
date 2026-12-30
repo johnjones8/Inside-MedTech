@@ -1,0 +1,168 @@
+# Site judge report
+
+2026-12-29 22:15. Pages: 15 at widths 1440, 820, 390, 320.
+
+Tested 101 button clicks, 227 links, 80 sliders, 72 quiz questions, 0 selects.
+
+**0 failures, 0 warnings.**
+
+## info
+
+- **404.html** (1440) [craft] 32 spacing values off the 4px grid, e.g. section.wrap paddingTop=86.4px; p.tried marginTop=19.2px; code. paddingTop=2.4px; code. paddingRight=6.4px; code. paddingBottom=2.4px; code. paddingLeft=6.4px
+- **404.html** (820) [craft] 34 spacing values off the 4px grid, e.g. section.wrap paddingTop=49.2px; p.tried marginTop=19.2px; code. paddingTop=2.4px; code. paddingRight=6.4px; code. paddingBottom=2.4px; code. paddingLeft=6.4px
+- **404.html** (320/390) [craft] 31 spacing values off the 4px grid, e.g. p.tried marginTop=19.2px; code. paddingTop=2.4px; code. paddingRight=6.4px; code. paddingBottom=2.4px; code. paddingLeft=6.4px; a. paddingTop=13.6px
+- **404.html** (320/390/820/1440) [stats] radii in use: 16px 4px 8px
+- **404.html** (1440) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 39.6 72
+- **404.html** (320/390/820/1440) [stats] text colors in use: 5
+- **404.html** (320/390/820/1440) [stats] z-index values: 30
+- **404.html** (820) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 28 41
+- **404.html** (390) [stats] font sizes in use: 14 15 15.5008 16 17 18 19 28 40
+- **404.html** (320) [stats] font sizes in use: 14 15 15.5008 16 17 18 28 40
+- **about.html** (1440) [craft] 13 spacing values off the 4px grid, e.g. div.prose paddingTop=17.6px; div.prose paddingTop=17.6px; ul.lst marginTop=19.2px; li. paddingTop=11.2px; li. paddingBottom=11.2px; li. paddingTop=11.2px
+- **about.html** (820) [craft] 15 spacing values off the 4px grid, e.g. header.wrap paddingTop=32.8px; section.wrap paddingTop=49.2px; section.wrap paddingTop=49.2px; ul.lst marginTop=19.2px; li. paddingTop=11.2px; li. paddingBottom=11.2px
+- **about.html** (320/390) [craft] 7 spacing values off the 4px grid, e.g. ul.lst marginTop=19.2px; li. paddingTop=11.2px; li. paddingBottom=11.2px; li. paddingTop=11.2px; li. paddingBottom=11.2px; li. paddingTop=11.2px
+- **about.html** (820/1440) [stats] radii in use: 4px 8px
+- **about.html** (1440) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 39.6 72
+- **about.html** (320/390/820/1440) [stats] text colors in use: 5
+- **about.html** (320/390/820/1440) [stats] z-index values: 30
+- **about.html** (820) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 28 41
+- **about.html** (320/390) [stats] radii in use: 8px
+- **about.html** (390) [stats] font sizes in use: 14 15 15.5008 16 17 18 19 28 40
+- **about.html** (320) [stats] font sizes in use: 14 15 15.5008 16 17 18 28 40
+- **engineering-concepts.html** (1440) [craft] 122 spacing values off the 4px grid, e.g. h1. marginTop=19.2px; div.tools paddingTop=17.6px; div.tools paddingBottom=17.6px; div.tools rowGap=19.2px; div.tools columnGap=19.2px; button. paddingRight=14.4px
+- **engineering-concepts.html** (820) [craft] 216 spacing values off the 4px grid, e.g. section.wrap paddingTop=49.2px; h1. marginTop=19.2px; div.tools paddingTop=17.6px; div.tools paddingBottom=17.6px; div.tools rowGap=19.2px; div.tools columnGap=19.2px
+- **engineering-concepts.html** (320/390) [craft] 214 spacing values off the 4px grid, e.g. h1. marginTop=19.2px; div.tools paddingTop=17.6px; div.tools paddingBottom=17.6px; div.tools rowGap=19.2px; div.tools columnGap=19.2px; button. paddingRight=14.4px
+- **engineering-concepts.html** (820/1440) [stats] radii in use: 16px 4px 8px
+- **engineering-concepts.html** (1440) [stats] font sizes in use: 13 14 15 15.5008 17 18 19 20 27.2 72
+- **engineering-concepts.html** (320/390/820/1440) [stats] text colors in use: 6
+- **engineering-concepts.html** (1440) [stats] z-index values: 30 4
+- **engineering-concepts.html** (820) [stats] font sizes in use: 13 14 15 15.5008 17 18 19 20 27.2 41
+- **engineering-concepts.html** (320/390/820) [stats] z-index values: 30
+- **engineering-concepts.html** (320/390) [stats] radii in use: 16px 8px
+- **engineering-concepts.html** (390) [stats] font sizes in use: 13 14 15 15.5008 17 18 19 20 27.2 40
+- **engineering-concepts.html** (320) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 20 27.2 40
+- **engineering-concepts.html#beer-lambert** (1440) [craft] 244 spacing values off the 4px grid, e.g. p.crumb paddingTop=22.4px; a.back marginBottom=4.8px; header. paddingBottom=25.6px; h1. marginTop=12.8px; div. paddingTop=12.8px; div. paddingBottom=14.4px
+- **engineering-concepts.html#beer-lambert** (820) [craft] 262 spacing values off the 4px grid, e.g. p.crumb paddingTop=22.4px; header. paddingBottom=25.6px; h1. marginTop=12.8px; summary. paddingTop=11.2px; summary. paddingBottom=11.2px; a. paddingTop=11.2px
+- **engineering-concepts.html#beer-lambert** (390) [craft] 261 spacing values off the 4px grid, e.g. p.crumb paddingTop=22.4px; header. paddingBottom=25.6px; h1. marginTop=12.8px; summary. paddingTop=11.2px; summary. paddingBottom=11.2px; a. paddingTop=11.2px
+- **engineering-concepts.html#beer-lambert** (390/820/1440) [stats] radii in use: 16px 4px 8px
+- **engineering-concepts.html#beer-lambert** (1440) [stats] font sizes in use: 12 13 13.3333 14 14.5833 14.6667 15 15.5008 16 17 17.5 17.6 18 18.4 18.6667 19 19.2 20 22.4 26.4 51.2
+- **engineering-concepts.html#beer-lambert** (390/820/1440) [stats] text colors in use: 7
+- **engineering-concepts.html#beer-lambert** (390/820/1440) [stats] z-index values: 30
+- **engineering-concepts.html#beer-lambert** (390/820) [stats] font sizes in use: 12 13 13.3333 14 14.5833 14.6667 15 15.5008 16 17 17.5 17.6 18 18.4 18.6667 19 19.2 20 22.4 26.4 33.6
+- **engineering-concepts.html#ppg** (1440) [craft] 322 spacing values off the 4px grid, e.g. p.crumb paddingTop=22.4px; a.back marginBottom=4.8px; header. paddingBottom=25.6px; h1. marginTop=12.8px; div. paddingTop=12.8px; div. paddingBottom=14.4px
+- **engineering-concepts.html#ppg** (820) [craft] 340 spacing values off the 4px grid, e.g. p.crumb paddingTop=22.4px; header. paddingBottom=25.6px; h1. marginTop=12.8px; summary. paddingTop=11.2px; summary. paddingBottom=11.2px; a. paddingTop=11.2px
+- **engineering-concepts.html#ppg** (390) [craft] 339 spacing values off the 4px grid, e.g. p.crumb paddingTop=22.4px; header. paddingBottom=25.6px; h1. marginTop=12.8px; summary. paddingTop=11.2px; summary. paddingBottom=11.2px; a. paddingTop=11.2px
+- **engineering-concepts.html#ppg** (390/820/1440) [stats] radii in use: 16px 4px 8px
+- **engineering-concepts.html#ppg** (1440) [stats] font sizes in use: 12 13 13.3333 14 15 15.5008 16 17 17.5 17.6 18 18.4 18.6667 19 19.2 20 22.4 26.4 51.2
+- **engineering-concepts.html#ppg** (390/820/1440) [stats] text colors in use: 7
+- **engineering-concepts.html#ppg** (390/820/1440) [stats] z-index values: 30
+- **engineering-concepts.html#ppg** (390/820) [stats] font sizes in use: 12 13 13.3333 14 15 15.5008 16 17 17.5 17.6 18 18.4 18.6667 19 19.2 20 22.4 26.4 33.6
+- **engineering-concepts.html#signal-processing** (1440) [craft] 309 spacing values off the 4px grid, e.g. p.crumb paddingTop=22.4px; a.back marginBottom=4.8px; header. paddingBottom=25.6px; h1. marginTop=12.8px; div. paddingTop=12.8px; div. paddingBottom=14.4px
+- **engineering-concepts.html#signal-processing** (820) [craft] 327 spacing values off the 4px grid, e.g. p.crumb paddingTop=22.4px; header. paddingBottom=25.6px; h1. marginTop=12.8px; summary. paddingTop=11.2px; summary. paddingBottom=11.2px; a. paddingTop=11.2px
+- **engineering-concepts.html#signal-processing** (390) [craft] 326 spacing values off the 4px grid, e.g. p.crumb paddingTop=22.4px; header. paddingBottom=25.6px; h1. marginTop=12.8px; summary. paddingTop=11.2px; summary. paddingBottom=11.2px; a. paddingTop=11.2px
+- **engineering-concepts.html#signal-processing** (390/820/1440) [stats] radii in use: 16px 4px 8px
+- **engineering-concepts.html#signal-processing** (1440) [stats] font sizes in use: 12 13 13.3333 14 14.5833 14.6667 15 15.5008 16 17 17.5 17.6 18 18.4 18.6667 19 19.2 20 22.4 26.4 51.2
+- **engineering-concepts.html#signal-processing** (390/820/1440) [stats] text colors in use: 7
+- **engineering-concepts.html#signal-processing** (390/820/1440) [stats] z-index values: 30
+- **engineering-concepts.html#signal-processing** (390/820) [stats] font sizes in use: 12 13 13.3333 14 14.5833 14.6667 15 15.5008 16 17 17.5 17.6 18 18.4 18.6667 19 19.2 20 22.4 26.4 33.6
+- **index.html** (820) [craft] 16 spacing values off the 4px grid, e.g. section.wrap paddingTop=57.4px; section.wrap paddingBottom=41px; section.band paddingTop=41px; section.band paddingBottom=41px; section.wrap paddingTop=65.6px; div.wrap marginTop=65.6px
+- **index.html** (320/390/820/1440) [stats] radii in use: 16px 4px 8px
+- **index.html** (1440) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 18.4 19 20 32 36.8 39.6 52 77.76
+- **index.html** (320/390/820/1440) [stats] text colors in use: 7
+- **index.html** (320/390/820/1440) [stats] z-index values: 30
+- **index.html** (820) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 18.4 19 20 24 25.6 28 44.28 52
+- **index.html** (390) [stats] font sizes in use: 14 15 15.5008 16 17 18 18.4 19 24 25.6 28 41.6 52
+- **index.html** (320) [stats] font sizes in use: 14 15 15.5008 16 17 18 18.4 24 25.6 28 41.6 52
+- **index.html** (320/390/820/1440) [tell] boxed panel inside another boxed panel  `<figure><div id="abs" role="img" aria-label="Chart of how strongly blood with and without oxygen absorbs light`
+- **lab-calibration.html** (320/390/1440) [craft] 1 spacing values off the 4px grid, e.g. p. marginTop=19.2px
+- **lab-calibration.html** (820) [craft] 10 spacing values off the 4px grid, e.g. header.wrap paddingTop=32.8px; nav.chain marginBottom=32.8px; section.bench paddingTop=32.8px; section.bench paddingBottom=41px; section.bench marginTop=41px; section.wrap paddingTop=73.8px
+- **lab-calibration.html** (820/1440) [stats] radii in use: 16px 4px 8px
+- **lab-calibration.html** (1440) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 31.68 36 39.6 72
+- **lab-calibration.html** (320/390/820/1440) [stats] text colors in use: 6
+- **lab-calibration.html** (320/1440) [stats] z-index values: 30
+- **lab-calibration.html** (820) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 24 28 32 41
+- **lab-calibration.html** (390/820) [stats] z-index values: 30 5
+- **lab-calibration.html** (320/390) [stats] radii in use: 16px 8px
+- **lab-calibration.html** (390) [stats] font sizes in use: 12 13 14 15 15.5008 16 17 18 19 20 24 28 32 40
+- **lab-calibration.html** (320) [stats] font sizes in use: 12 13 14 15 15.5008 16 17 18 20 24 28 32 40
+- **lab-filter.html** (1440) [craft] 7 spacing values off the 4px grid, e.g. h4. marginTop=6.4px; h4. paddingTop=14.4px; h4. marginTop=17.6px; div.seg marginTop=6.4px; h4. paddingTop=14.4px; h4. marginTop=17.6px
+- **lab-filter.html** (820) [craft] 11 spacing values off the 4px grid, e.g. header.wrap paddingTop=32.8px; nav.chain marginBottom=32.8px; section.bench paddingTop=32.8px; section.bench paddingBottom=41px; section.bench marginTop=41px; div.seg marginTop=6.4px
+- **lab-filter.html** (320/390) [craft] 2 spacing values off the 4px grid, e.g. div.seg marginTop=6.4px; p. marginTop=19.2px
+- **lab-filter.html** (820/1440) [stats] radii in use: 16px 4px 6px 8px
+- **lab-filter.html** (1440) [stats] font sizes in use: 12 13 14 15 15.5008 16 17 18 19 20 31.68 36 39.6 72
+- **lab-filter.html** (320/390/820/1440) [stats] text colors in use: 6
+- **lab-filter.html** (320/1440) [stats] z-index values: 30
+- **lab-filter.html** (820) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 24 28 32 41
+- **lab-filter.html** (390/820) [stats] z-index values: 30 5
+- **lab-filter.html** (320/390) [stats] radii in use: 16px 6px 8px
+- **lab-filter.html** (390) [stats] font sizes in use: 12 13 14 15 15.5008 16 17 18 19 20 24 28 32 40
+- **lab-filter.html** (320) [stats] font sizes in use: 12 13 14 15 15.5008 16 17 18 20 24 28 32 40
+- **lab-light.html** (320/390/1440) [craft] 11 spacing values off the 4px grid, e.g. div.guide marginTop=3.2px; div.guide marginBottom=6.4px; button. paddingRight=14.4px; button. paddingLeft=14.4px; div.dip paddingTop=8.8px; div.dip paddingRight=11.2px
+- **lab-light.html** (820) [craft] 20 spacing values off the 4px grid, e.g. header.wrap paddingTop=32.8px; nav.chain marginBottom=32.8px; section.bench paddingTop=32.8px; section.bench paddingBottom=41px; section.bench marginTop=41px; div.guide marginTop=3.2px
+- **lab-light.html** (820/1440) [stats] radii in use: 16px 4px 8px
+- **lab-light.html** (1440) [stats] font sizes in use: 13 14 14.1667 15 15.5008 16 17 18 19 20 31.68 36 39.6 72
+- **lab-light.html** (320/390/820/1440) [stats] text colors in use: 6
+- **lab-light.html** (320/390/1440) [stats] z-index values: 30
+- **lab-light.html** (820) [stats] font sizes in use: 13 14 14.1667 15 15.5008 16 17 18 19 20 24 28 32 41
+- **lab-light.html** (820) [stats] z-index values: 30 5
+- **lab-light.html** (320/390) [stats] radii in use: 16px 8px
+- **lab-light.html** (390) [stats] font sizes in use: 12 13 14 14.1667 15 15.5008 16 17 18 19 20 24 28 32 40
+- **lab-light.html** (320) [stats] font sizes in use: 12 13 14 14.1667 15 15.5008 16 17 18 20 24 28 32 40
+- **lab-light.html** (320/390/820/1440) [tell] boxed panel inside another boxed panel  `<div class="dip"><svg id="dip" viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true"><line x1="0"`
+- **lab-noise.html** (320/390/1440) [craft] 1 spacing values off the 4px grid, e.g. p. marginTop=19.2px
+- **lab-noise.html** (820) [craft] 9 spacing values off the 4px grid, e.g. header.wrap paddingTop=32.8px; nav.chain marginBottom=32.8px; section.bench paddingTop=32.8px; section.bench paddingBottom=41px; section.bench marginTop=41px; section.wrap paddingTop=73.8px
+- **lab-noise.html** (1440) [stats] radii in use: 16px 2px 4px 8px
+- **lab-noise.html** (1440) [stats] font sizes in use: 13 14 15 15.5008 16 16.6667 17 18 19 20 31.68 36 39.6 72
+- **lab-noise.html** (320/390/820/1440) [stats] text colors in use: 6
+- **lab-noise.html** (320/1440) [stats] z-index values: 30
+- **lab-noise.html** (820) [stats] radii in use: 16px 4px 8px
+- **lab-noise.html** (820) [stats] font sizes in use: 13 14 15 15.5008 16 16.6667 17 18 19 20 24 28 32 41
+- **lab-noise.html** (390/820) [stats] z-index values: 30 5
+- **lab-noise.html** (320/390) [stats] radii in use: 16px 8px
+- **lab-noise.html** (390) [stats] font sizes in use: 12 13 14 15 15.5008 16 16.6667 17 18 19 20 24 28 32 40
+- **lab-noise.html** (320) [stats] font sizes in use: 12 13 14 15 15.5008 16 16.6667 17 18 20 24 28 32 40
+- **learning-library.html** (1440) [craft] 17 spacing values off the 4px grid, e.g. h2. marginTop=9.6px; p.actions marginTop=19.2px; li. paddingTop=20.8px; li. paddingBottom=20.8px; p. marginTop=4.8px; li. paddingTop=20.8px
+- **learning-library.html** (820) [craft] 34 spacing values off the 4px grid, e.g. header.wrap paddingTop=49.2px; section.bench paddingTop=32.8px; section.bench paddingBottom=41px; section.bench marginTop=73.8px; h2. marginTop=9.6px; p.actions marginTop=19.2px
+- **learning-library.html** (320/390) [craft] 27 spacing values off the 4px grid, e.g. h2. marginTop=9.6px; p.actions marginTop=19.2px; li. paddingTop=20.8px; li. paddingBottom=20.8px; li. rowGap=9.6px; li. columnGap=9.6px
+- **learning-library.html** (820/1440) [stats] radii in use: 4px 8px
+- **learning-library.html** (1440) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 39.6 72
+- **learning-library.html** (320/390/820/1440) [stats] text colors in use: 5
+- **learning-library.html** (320/390/820/1440) [stats] z-index values: 30
+- **learning-library.html** (820) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 28 41
+- **learning-library.html** (320/390) [stats] radii in use: 8px
+- **learning-library.html** (390) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 28 40
+- **learning-library.html** (320) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 20 28 40
+- **ppg-signal-explorer.html** (320/390/1440) [craft] 1 spacing values off the 4px grid, e.g. div.strips marginTop=22.4px
+- **ppg-signal-explorer.html** (820) [craft] 8 spacing values off the 4px grid, e.g. header.wrap paddingTop=32.8px; nav.chain marginBottom=32.8px; section.bench paddingTop=32.8px; section.bench paddingBottom=41px; section.bench marginTop=41px; div.strips marginTop=22.4px
+- **ppg-signal-explorer.html** (820/1440) [stats] radii in use: 16px 4px 6px 8px
+- **ppg-signal-explorer.html** (1440) [stats] font sizes in use: 13 14 15 15.5008 16 17 17.6 18 19 20 31.68 39.6 72
+- **ppg-signal-explorer.html** (320/390/820/1440) [stats] text colors in use: 6
+- **ppg-signal-explorer.html** (320/1440) [stats] z-index values: 30
+- **ppg-signal-explorer.html** (820) [stats] font sizes in use: 13 14 15 15.5008 16 17 17.6 18 19 20 24 28 41
+- **ppg-signal-explorer.html** (390/820) [stats] z-index values: 30 5
+- **ppg-signal-explorer.html** (320/390) [stats] radii in use: 16px 6px 8px
+- **ppg-signal-explorer.html** (390) [stats] font sizes in use: 12 13 14 15 15.5008 16 17 17.6 18 19 20 24 28 40
+- **ppg-signal-explorer.html** (320) [stats] font sizes in use: 12 13 14 15 15.5008 16 17 17.6 18 20 24 28 40
+- **pulse-oximeter-explorer.html** (1440) [craft] 85 spacing values off the 4px grid, e.g. div.dx marginTop=28.8px; div.dx rowGap=19.2px; div.tb paddingTop=11.2px; div.tb paddingRight=12.8px; div.tb paddingBottom=11.2px; div.tb paddingLeft=12.8px
+- **pulse-oximeter-explorer.html** (820) [craft] 89 spacing values off the 4px grid, e.g. header.wrap paddingTop=32.8px; nav.chain marginBottom=32.8px; section.wrap paddingTop=32.8px; div.dx marginTop=28.8px; div.dx rowGap=19.2px; div.tb paddingTop=11.2px
+- **pulse-oximeter-explorer.html** (320/390) [craft] 95 spacing values off the 4px grid, e.g. div.dx marginTop=28.8px; div.dx rowGap=19.2px; div.tb paddingTop=11.2px; div.tb paddingRight=12.8px; div.tb paddingBottom=11.2px; div.tb paddingLeft=12.8px
+- **pulse-oximeter-explorer.html** (820/1440) [stats] radii in use: 16px 4px 6px 8px
+- **pulse-oximeter-explorer.html** (1440) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 33.6 39.6 72
+- **pulse-oximeter-explorer.html** (320/390/820/1440) [stats] text colors in use: 6
+- **pulse-oximeter-explorer.html** (320/390/820/1440) [stats] z-index values: 30
+- **pulse-oximeter-explorer.html** (820) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 25.6 28 41
+- **pulse-oximeter-explorer.html** (320/390) [stats] radii in use: 16px 6px 8px
+- **pulse-oximeter-explorer.html** (390) [stats] font sizes in use: 12 13 14 15 15.5008 16 17 18 19 25.6 28 40
+- **pulse-oximeter-explorer.html** (320) [stats] font sizes in use: 12 13 14 15 15.5008 16 17 18 25.6 28 40
+- **pulse-oximeter.html** (1440) [craft] 15 spacing values off the 4px grid, e.g. li. paddingTop=19.2px; li. paddingBottom=19.2px; p. marginTop=4.8px; li. paddingTop=19.2px; li. paddingBottom=19.2px; p. marginTop=4.8px
+- **pulse-oximeter.html** (820) [craft] 30 spacing values off the 4px grid, e.g. header.wrap paddingTop=32.8px; section.bench paddingTop=32.8px; section.bench paddingBottom=41px; section.bench marginTop=41px; section.wrap paddingTop=73.8px; section.wrap paddingTop=73.8px
+- **pulse-oximeter.html** (320/390) [craft] 20 spacing values off the 4px grid, e.g. li. paddingTop=19.2px; li. paddingBottom=19.2px; li. columnGap=14.4px; p. marginTop=4.8px; li. paddingTop=19.2px; li. paddingBottom=19.2px
+- **pulse-oximeter.html** (820/1440) [stats] radii in use: 16px 4px 8px
+- **pulse-oximeter.html** (1440) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 39.6 72
+- **pulse-oximeter.html** (320/390/820/1440) [stats] text colors in use: 5
+- **pulse-oximeter.html** (320/390/820/1440) [stats] z-index values: 30
+- **pulse-oximeter.html** (820) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 28 41
+- **pulse-oximeter.html** (320/390) [stats] radii in use: 16px 8px
+- **pulse-oximeter.html** (390) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 19 20 28 40
+- **pulse-oximeter.html** (320) [stats] font sizes in use: 13 14 15 15.5008 16 17 18 20 28 40
+

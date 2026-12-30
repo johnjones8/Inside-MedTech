@@ -7,14 +7,14 @@
 <style>
 /* Device explorer layout: a large 3D viewport, with the selected part and the parts list beside it (below it on phones) */
 .dx{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-areas:"vp panel" "vp list";grid-template-rows:auto 1fr;gap:1.2rem 2rem;margin-top:1.8rem;align-items:start}
-.vpw{grid-area:vp;border:1px solid var(--rule);background:#fff;position:sticky;top:5rem}
+.vpw{grid-area:vp;border:1px solid var(--n200);border-radius:var(--r-card);overflow:hidden;background:#fff;position:sticky;top:88px}
 .tb{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.7rem .8rem;border-bottom:1px solid var(--rule)}
 .tb .modes{margin:0}.tb .ex{display:flex;align-items:center;gap:.5rem;flex:1 1 180px;min-width:160px}
 .tb .ex label{font:600 .9375rem var(--text);color:var(--atl)}.tb .ex input{flex:1}
 .tb .ex output{font:500 .875rem var(--mono);color:var(--atl);min-width:3.2em;text-align:right}
-.tbtn{min-height:40px;padding:0 .9rem;font:600 .9375rem var(--sans);background:#fff;color:var(--cob);border:1.5px solid var(--rule);border-radius:8px;cursor:pointer}
-.tbtn:hover{border-color:var(--cob)}.tbtn[aria-pressed=true]{background:var(--cob);color:#fff;border-color:var(--cob)}.tbtn:disabled{opacity:.45;cursor:default}
-.vp{position:relative;height:clamp(360px,62vh,640px);background:#F7F9FC;touch-action:none}
+.tbtn{min-height:40px;padding:0 .9rem;font:600 .9375rem var(--sans);background:#fff;color:var(--cob);border:1px solid var(--n300);border-radius:8px;cursor:pointer}
+.tbtn:hover{background:var(--sky);border-color:var(--sky2)}.tbtn[aria-pressed=true]{background:var(--cob);color:#fff;border-color:var(--cob)}.tbtn:disabled{opacity:.45;cursor:default}
+.vp{position:relative;height:clamp(360px,62vh,640px);background:var(--n50);touch-action:none}
 .vp canvas{display:block;width:100%;height:100%;outline:none}.vp canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--cob)}
 .vp .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;color:var(--mute);font-size:1rem}
 .vtag{position:absolute;transform:translate(-50%,calc(-100% - 7px));background:#fff;border:1.5px solid var(--cob);border-radius:8px;padding:.25rem .6rem;font:600 .875rem var(--sans);color:var(--atl);white-space:nowrap;pointer-events:none}
@@ -27,22 +27,22 @@
 .lbl{position:absolute;pointer-events:auto;max-width:172px;display:flex;flex-direction:column;gap:1px;text-align:left;padding:.28rem .55rem;background:rgba(255,255,255,.94);border:1px solid var(--rule);border-radius:6px;cursor:pointer;color:var(--atl);font:inherit}
 .lbl b{font:600 .8125rem/1.25 var(--sans)}.lbl span{font:400 .75rem/1.3 var(--sans);color:var(--mute)}
 .lbl:hover{border-color:var(--cob)}.lbl.on{background:var(--cob);border-color:var(--cob);color:#fff}.lbl.on span{color:#DCE6F2}
-@media (max-width:700px){.lbl{max-width:118px;min-height:28px;justify-content:center;padding:.2rem .45rem}.lbl b{font-size:.75rem}.lbl span{display:none}}
+@media (max-width:700px){.lbl{max-width:118px;min-height:40px;justify-content:center;padding:.2rem .45rem}.lbl b{font-size:.75rem}.lbl span{display:none}}
 .vtag span{display:block;font:400 .75rem var(--sans);color:var(--mute)}
 .vtag::after{content:"";position:absolute;left:50%;bottom:-7px;width:1.5px;height:7px;background:var(--cob)}
 .vhelp{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:.55rem .8rem;border-top:1px solid var(--rule);font:400 .875rem var(--text);color:var(--mute)}
-.dpanel{grid-area:panel;border-top:2px solid var(--atl);padding-top:1rem}
+.dpanel{grid-area:panel;background:var(--n50);border:1px solid var(--n200);border-radius:var(--r-card);padding:20px 24px 24px}
 .dpanel .st{color:var(--cob)}.dpanel h3{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:.5rem 0 .3rem;line-height:1.1}
 .dpanel .loc{font-size:.9375rem;color:var(--mute)}.dpanel p{margin-top:.8rem}
 .pact{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
 .plist{grid-area:list}
 .plist label{display:block;font:600 .9375rem var(--text);color:var(--atl);margin-bottom:.4rem}
-.plist input[type=search]{width:100%;min-height:44px;padding:0 .8rem;font:400 1rem var(--sans);border:1.5px solid var(--rule);border-radius:8px;color:var(--ink);background:#fff}
+.plist input[type=search]{width:100%;min-height:44px;padding:0 .8rem;font:400 1rem var(--sans);border:1px solid var(--n300);border-radius:8px;color:var(--ink);background:#fff}
 .plist input[type=search]:focus{outline:2px solid var(--cob);outline-offset:1px;border-color:var(--cob)}
 .pg{margin-top:1rem}.pg h4{font:600 .875rem var(--text);color:var(--mute);margin-bottom:.4rem}
 .pg ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
-.pg button{min-height:40px;padding:0 .8rem;font:500 .9375rem var(--sans);background:#fff;color:var(--atl);border:1.5px solid var(--rule);border-radius:8px;cursor:pointer}
-.pg button:hover{border-color:var(--cob)}.pg button[aria-current=true]{background:var(--cob);color:#fff;border-color:var(--cob)}
+.pg button{min-height:40px;padding:0 .8rem;font:500 .9375rem var(--sans);background:#fff;color:var(--atl);border:1px solid var(--n300);border-radius:8px;cursor:pointer}
+.pg button:hover{background:var(--sky);border-color:var(--sky2)}.pg button[aria-current=true]{background:var(--cob);color:#fff;border-color:var(--cob)}
 .none{color:var(--mute);font-size:.9375rem;margin-top:.8rem}
 @media (max-width:900px){.dx{grid-template-columns:minmax(0,1fr);grid-template-areas:"vp" "panel" "list";grid-template-rows:none}.vpw{position:static}.vp{height:clamp(300px,50vh,460px)}}
 </style></head><body data-page="lab"><a class="skip" href="#main">Skip to content</a><header class="nav" id="site-header"></header><script src="assets/site.js"></script>
@@ -59,7 +59,7 @@
    <button type="button" class="tbtn" id="lbls" aria-pressed="true">Labels</button><button type="button" class="tbtn" id="reset">Reset</button>
   </div>
   <div class="vp" id="vp"><div class="msg" id="msg">Loading the 3D model…</div><div class="vlabels" id="vlabels" hidden></div><div class="vring" id="vring" hidden></div><div class="vtag" id="vtag" hidden></div></div>
-  <div class="vhelp" aria-hidden="true"><span id="hlp">Drag to rotate · Scroll to zoom · Right-drag to pan · Arrow keys work too</span><span>Click a part to select it</span></div>
+  <div class="vhelp" aria-hidden="true"><span id="hlp">Drag to rotate, scroll to zoom, right-drag to pan. Arrow keys work too</span><span>Click a part to select it</span></div>
  </div>
  <aside class="dpanel" aria-label="Selected part"><div id="info" aria-live="polite"></div>
   <div class="pact"><button type="button" class="tbtn" id="iso" aria-pressed="false" disabled>Isolate this part</button><button type="button" class="tbtn" id="all" disabled>Show whole device</button></div></aside>
@@ -86,7 +86,7 @@ function show(id,iso){const c=C.find(x=>x.id===id);
 document.querySelectorAll('.pg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(ex)ex.select(b.dataset.id,'list');else show(b.dataset.id)}));
 $('all').onclick=()=>{if(ex){ex.select(null);ex.view(view)}else show(null)};
 show(null);
-if(matchMedia('(pointer:coarse)').matches){$('hlp').textContent='Drag to rotate · Pinch to zoom · Two fingers to pan';$('hlp').nextElementSibling.textContent='Tap a part to select it'}
+if(matchMedia('(pointer:coarse)').matches){$('hlp').textContent='Drag to rotate, pinch to zoom, drag with two fingers to pan';$('hlp').nextElementSibling.textContent='Tap a part to select it'}
 
 const {webglOK,mountExplorer}=await import('./assets/explorer3d.js').catch(()=>({}));
 if(!mountExplorer||!webglOK()){$('msg').textContent='Your browser cannot show the 3D model here. You can still explore every part with the list.';}

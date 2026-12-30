@@ -63,7 +63,7 @@ function render(){const r=Noise.compose(clean,{white:st.white,drift:st.drift,mot
  for(const k of [...LV,'perf']){$(k).value=Math.round(st[k]*100);$('o-'+k).textContent=Math.round(st[k]*100)+'%'}
  $('showc').setAttribute('aria-pressed',st.showc);$('pre').querySelectorAll('button[data-i]').forEach(b=>b.setAttribute('aria-pressed',LV.concat('perf').every(k=>Math.abs(PRE[+b.dataset.i][1][k]-st[k])<1e-9)));
  draw(r);$('chart').setAttribute('aria-label',`Measured PPG signal. ${s===Infinity?'No noise added.':'Signal-to-noise ratio '+f(s,1)+' decibels.'}`);
- $('snrv').textContent=s===Infinity?'No noise':f(s,1)+' dB';$('snrm').textContent=s===Infinity?'SNR: no noise':'SNR '+f(s,1)+' dB';$('snrg').textContent=guide(s);
+ $('snrv').textContent=s===Infinity?'∞ dB':f(s,1)+' dB';$('snrm').textContent=s===Infinity?'SNR ∞ dB':'SNR '+f(s,1)+' dB';$('snrg').textContent=guide(s);
  const tp=LV.reduce((a,k)=>a+r.rmsParts[k]**2,0),names={white:'Electronic noise',drift:'Baseline drift',motion:'Movement',flicker:'Light flicker'};
  $('meas').innerHTML=`<tr><th scope="row">Pulse (signal)</th><td>${f(r.rmsSig,3)}</td><td>—</td></tr>`+LV.map(k=>`<tr><th scope="row">${names[k]}</th><td>${f(r.rmsParts[k],3)}</td><td>${tp>0?Math.round(r.rmsParts[k]**2/tp*100)+'%':'—'}</td></tr>`).join('')+`<tr><th scope="row">Total noise</th><td>${f(r.rmsNoise,3)}</td><td>${tp>0?'100%':'—'}</td></tr>`;
  $('calc').innerHTML=s===Infinity?'SNR = 20 × log<sub>10</sub>(pulse ÷ noise). With no noise the ratio has no limit.':`SNR = 20 × log<sub>10</sub>(${f(r.rmsSig,3)} ÷ ${f(r.rmsNoise,3)}) = 20 × log<sub>10</sub>(${f(r.rmsSig/r.rmsNoise,2)}) = ${f(s,1)} dB`;
